@@ -1,4 +1,4 @@
-const CACHE_NAME = 'clox-app-shell-v1';
+const CACHE_NAME = 'clox-app-shell-v2';
 const SHELL_ASSETS = [
   '/',
   '/index.html',
@@ -31,8 +31,13 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
 
   const url = new URL(request.url);
-  // Never intercept live API proxy calls or external audio streams
-  if (url.pathname.startsWith('/api/') || url.origin !== self.location.origin) {
+  // Never intercept API calls, large binary downloads (.apk), or external origins
+  if (
+    url.pathname.startsWith('/api/') ||
+    url.pathname.startsWith('/downloads/') ||
+    url.pathname.endsWith('.apk') ||
+    url.origin !== self.location.origin
+  ) {
     return;
   }
 

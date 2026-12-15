@@ -3,10 +3,6 @@ import {
   Play,
   Download,
   ArrowRight,
-  Monitor,
-  Smartphone,
-  Globe,
-  Headphones,
   Home,
   Search,
   Library,
@@ -48,12 +44,12 @@ export const LandingPage: React.FC<LandingPageProps> = ({
   const [previewTab, setPreviewTab] = useState<'discover' | 'kinetic'>('discover');
 
   return (
-    <div className="min-h-screen bg-[#09090B] text-[#F4F4F5] font-['Plus_Jakarta_Sans'] antialiased selection:bg-[#0033FF]/30 selection:text-[#99FFE4]">
-      {/* Editorial Header */}
-      <header className="sticky top-0 z-40 border-b border-white/8 bg-[#09090B]/90 backdrop-blur-xl">
+    <div className="min-h-screen bg-[#070709] text-[#F4F4F5] font-['Plus_Jakarta_Sans'] antialiased selection:bg-[#0033FF]/30 selection:text-[#99FFE4]">
+      {/* Minimal Top Navigation */}
+      <header className="sticky top-0 z-40 border-b border-white/[0.06] bg-[#070709]/90 backdrop-blur-xl">
         <div className="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
-          <div className="flex flex-col items-start">
-            <svg viewBox="0 0 210 62" className="h-7 w-auto" fill="none">
+          <div className="flex items-center gap-3">
+            <svg viewBox="0 0 210 62" className="h-6 w-auto" fill="none">
               <mask id="landing-clox-wave">
                 <rect width="210" height="62" fill="white" />
                 <path
@@ -77,10 +73,10 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             </svg>
           </div>
 
-          <nav className="flex items-center gap-2 sm:gap-3">
+          <nav className="flex items-center gap-2 sm:gap-4">
             <button
               onClick={onOpenPlayer}
-              className="px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold text-[#A1A1AA] hover:text-white transition-colors"
+              className="px-3 py-1.5 text-xs sm:text-sm font-medium text-[#A1A1AA] hover:text-white transition-colors"
             >
               Web Player
             </button>
@@ -88,33 +84,32 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               onClick={onOpenDownload}
               className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white hover:bg-zinc-200 text-black text-xs sm:text-sm font-bold transition-all active:scale-95"
             >
-              <Download className="w-3.5 h-3.5" />
               <span>Get the App</span>
             </button>
           </nav>
         </div>
       </header>
 
-      {/* Main Hero */}
-      <main className="max-w-6xl mx-auto px-5 sm:px-8 pt-12 sm:pt-20 pb-20 space-y-16 sm:space-y-24">
+      {/* Main Content */}
+      <main className="max-w-6xl mx-auto px-5 sm:px-8 pt-14 sm:pt-24 pb-24 space-y-20 sm:space-y-28">
+        {/* Hero Section (Restrained Apple-style editorial hierarchy, no AI badge pills) */}
         <section className="max-w-3xl mx-auto text-center space-y-6">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#121216] border border-white/10 text-xs font-medium text-[#A1A1AA]">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#0033FF]" />
-            <span>No ads. Just music.</span>
-          </div>
-
-          <h1 className="text-4xl sm:text-6xl md:text-7xl font-black tracking-tight text-white leading-[1.05]">
-            Music streaming, stripped of every distraction.
-          </h1>
-
-          <p className="text-sm sm:text-lg text-[#8F8F99] max-w-xl mx-auto leading-relaxed">
-            Stream 320kbps audio and kinetic synced lyrics right in your browser, or install Clox on desktop and mobile for an instant standalone experience.
+          <p className="text-xs uppercase tracking-[0.24em] text-[#71717A] font-semibold">
+            No Ads. Just Music.
           </p>
 
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+          <h1 className="text-4xl sm:text-6xl md:text-[68px] font-black tracking-[-0.035em] text-white leading-[1.02]">
+            Pure listening, in your browser or on your device.
+          </h1>
+
+          <p className="text-sm sm:text-lg text-[#8F8F99] max-w-xl mx-auto leading-relaxed font-normal">
+            Stream 320kbps audio with kinetic synced lyrics straight from the web, or install Clox for desktop and mobile.
+          </p>
+
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-3">
             <button
               onClick={onOpenDownload}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-white hover:bg-zinc-200 text-black font-bold text-sm transition-all active:scale-95 shadow-lg"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-white hover:bg-zinc-200 text-black font-bold text-sm transition-all active:scale-95"
             >
               <Download className="w-4 h-4" />
               <span>Download Now</span>
@@ -122,7 +117,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
 
             <button
               onClick={onOpenPlayer}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#141418] hover:bg-[#1C1C22] text-white font-semibold text-sm border border-[#27272A] transition-all active:scale-95"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#121216] hover:bg-[#19191F] text-white font-semibold text-sm border border-white/10 transition-all active:scale-95"
             >
               <Play className="w-4 h-4 fill-white" />
               <span>Listen in Browser</span>
@@ -130,17 +125,19 @@ export const LandingPage: React.FC<LandingPageProps> = ({
           </div>
         </section>
 
-        {/* Live Interactive Product Showcase */}
+        {/* Live Product Showcase */}
         <section className="space-y-4">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-1">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 px-1">
             <div>
-              <h2 className="text-sm font-semibold text-white">Live Interface Preview</h2>
-              <p className="text-xs text-[#8F8F99]">
-                Explore the actual Clox player before installing or launching.
+              <h2 className="text-base font-bold text-white tracking-tight">
+                Inside Clox
+              </h2>
+              <p className="text-xs text-[#71717A] mt-0.5">
+                Interactive preview of the live player interface.
               </p>
             </div>
 
-            <div className="inline-flex items-center gap-1 bg-[#121216] p-1 rounded-full border border-[#27272A] self-start sm:self-auto">
+            <div className="inline-flex items-center gap-1 bg-[#111115] p-1 rounded-full border border-white/10 self-start sm:self-auto">
               <button
                 onClick={() => setPreviewTab('discover')}
                 className={`px-3.5 py-1 rounded-full text-xs font-semibold transition-colors ${
@@ -164,33 +161,31 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             </div>
           </div>
 
-          {/* Realistic Window Frame */}
-          <div className="rounded-2xl overflow-hidden border border-[#27272A] bg-[#09090B] shadow-[0_32px_90px_rgba(0,0,0,0.85)]">
-            {/* Window Titlebar */}
-            <div className="h-10 px-4 bg-[#0D0D10] border-b border-[#1F1F24] flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#27272A]" />
-                <span className="w-2.5 h-2.5 rounded-full bg-[#27272A]" />
-                <span className="w-2.5 h-2.5 rounded-full bg-[#27272A]" />
+          {/* Product Window Frame */}
+          <div className="rounded-2xl overflow-hidden border border-white/10 bg-[#09090B] shadow-[0_32px_100px_rgba(0,0,0,0.9)]">
+            <div className="h-10 px-4 bg-[#0D0D10] border-b border-white/[0.06] flex items-center justify-between">
+              <div className="flex items-center gap-1.5">
+                <span className="w-2.5 h-2.5 rounded-full bg-white/15" />
+                <span className="w-2.5 h-2.5 rounded-full bg-white/15" />
+                <span className="w-2.5 h-2.5 rounded-full bg-white/15" />
               </div>
               <span className="text-[11px] font-mono text-[#71717A]">
-                clox — web & desktop player
+                clox.app
               </span>
               <button
                 onClick={onOpenPlayer}
-                className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#99FFE4] hover:underline"
+                className="inline-flex items-center gap-1 text-[11px] font-semibold text-white/80 hover:text-white transition-colors"
               >
-                <span>Launch</span>
+                <span>Open</span>
                 <ArrowRight className="w-3 h-3" />
               </button>
             </div>
 
-            {/* Preview Body */}
             {previewTab === 'discover' ? (
               <div className="flex flex-col">
                 <div className="flex min-h-[380px] sm:min-h-[430px]">
-                  {/* Mock Sidebar */}
-                  <div className="hidden md:flex w-48 border-r border-[#1F1F24] p-4 flex-col justify-between bg-[#09090B] shrink-0">
+                  {/* Sidebar */}
+                  <div className="hidden md:flex w-48 border-r border-white/[0.06] p-4 flex-col justify-between bg-[#09090B] shrink-0">
                     <div className="space-y-5">
                       <div className="text-lg font-black tracking-tighter text-white">
                         CLOX
@@ -202,21 +197,21 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                         </div>
                         <div
                           onClick={onOpenPlayer}
-                          className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-[#8F8F99] hover:text-white hover:bg-white/5 cursor-pointer"
+                          className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-[#8F8F99] hover:text-white hover:bg-white/5 cursor-pointer transition-colors"
                         >
                           <Search className="w-3.5 h-3.5" />
                           <span>Search</span>
                         </div>
                         <div
                           onClick={onOpenPlayer}
-                          className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-[#8F8F99] hover:text-white hover:bg-white/5 cursor-pointer"
+                          className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-[#8F8F99] hover:text-white hover:bg-white/5 cursor-pointer transition-colors"
                         >
                           <Library className="w-3.5 h-3.5" />
                           <span>Your Library</span>
                         </div>
                         <div
                           onClick={onOpenPlayer}
-                          className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-[#8F8F99] hover:text-white hover:bg-white/5 cursor-pointer"
+                          className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-[#8F8F99] hover:text-white hover:bg-white/5 cursor-pointer transition-colors"
                         >
                           <Heart className="w-3.5 h-3.5 text-[#99FFE4]" />
                           <span>Liked Songs</span>
@@ -224,14 +219,13 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                       </div>
                     </div>
 
-                    <div className="text-[11px] text-[#71717A] border-t border-[#1F1F24] pt-3">
+                    <div className="text-[11px] text-[#71717A] border-t border-white/[0.06] pt-3">
                       320kbps • Zero Ads
                     </div>
                   </div>
 
-                  {/* Mock Main Viewport */}
+                  {/* Main Viewport */}
                   <div className="flex-1 p-5 sm:p-6 space-y-6 bg-[#09090B] overflow-hidden">
-                    {/* Mini Hero Banner */}
                     <div
                       onClick={onOpenPlayer}
                       className="relative rounded-xl overflow-hidden border border-white/10 min-h-[140px] flex items-center justify-end p-5 sm:p-6 cursor-pointer group"
@@ -256,7 +250,6 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                       </div>
                     </div>
 
-                    {/* Shelf Preview */}
                     <div className="space-y-3">
                       <div className="flex items-center justify-between">
                         <span className="text-sm sm:text-base font-bold text-white">
@@ -264,7 +257,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                         </span>
                         <button
                           onClick={onOpenPlayer}
-                          className="text-xs font-semibold text-[#8F8F99] hover:text-white"
+                          className="text-xs font-medium text-[#8F8F99] hover:text-white transition-colors"
                         >
                           Open full player →
                         </button>
@@ -274,12 +267,15 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                           <div
                             key={t.title}
                             onClick={onOpenPlayer}
-                            className="group p-2.5 rounded-lg bg-[#121214] hover:bg-[#18181C] cursor-pointer transition-colors"
+                            className="group p-2.5 rounded-lg bg-[#121215] hover:bg-[#19191E] cursor-pointer transition-colors"
                           >
                             <div className="relative aspect-square rounded-md overflow-hidden bg-[#18181B] mb-2">
                               <img
                                 src={t.art}
                                 alt={t.title}
+                                onError={(e) => {
+                                  (e.currentTarget as HTMLImageElement).src = '/favicon.svg';
+                                }}
                                 className="w-full h-full object-cover"
                               />
                               <div className="absolute left-2 bottom-2 opacity-0 group-hover:opacity-100 transition-opacity">
@@ -301,8 +297,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                   </div>
                 </div>
 
-                {/* Mock Bottom Player Bar */}
-                <div className="h-14 px-4 bg-black border-t border-[#18181B] flex items-center justify-between">
+                <div className="h-14 px-4 bg-black border-t border-white/[0.06] flex items-center justify-between">
                   <div className="flex items-center gap-2.5 min-w-0">
                     <img
                       src={PREVIEW_TRACKS[1].art}
@@ -331,7 +326,6 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 </div>
               </div>
             ) : (
-              /* Kinetic Stage Preview */
               <div
                 onClick={onOpenPlayer}
                 className="relative min-h-[436px] bg-[#050507] flex flex-col items-center justify-center p-6 sm:p-10 cursor-pointer overflow-hidden"
@@ -376,67 +370,39 @@ export const LandingPage: React.FC<LandingPageProps> = ({
           </div>
         </section>
 
-        {/* Clean 3-Column Capabilities */}
-        <section className="grid grid-cols-1 md:grid-cols-3 gap-5">
-          <div className="p-6 rounded-2xl bg-[#101012] border border-[#27272A] space-y-2.5">
-            <Globe className="w-5 h-5 text-[#99FFE4]" />
-            <h3 className="text-base font-bold text-white">Instant Browser Player</h3>
-            <p className="text-xs text-[#8F8F99] leading-relaxed">
-              Open Clox directly in any modern browser with 320kbps audio, smart vibe radio, and zero ads.
+        {/* Editorial Spec Strip (clean typographic grid, zero AI SaaS icon-boxes) */}
+        <section className="grid grid-cols-1 md:grid-cols-3 gap-8 border-t border-white/[0.08] pt-12">
+          <div className="space-y-2">
+            <span className="text-xs font-mono text-[#71717A]">01</span>
+            <h3 className="text-base font-bold text-white">Browser &amp; Offline</h3>
+            <p className="text-xs sm:text-sm text-[#8F8F99] leading-relaxed">
+              Listen instantly in your browser or install Clox on Windows, macOS, Android, and iOS with an offline-ready app shell.
             </p>
           </div>
 
-          <div className="p-6 rounded-2xl bg-[#101012] border border-[#27272A] space-y-2.5">
-            <Monitor className="w-5 h-5 text-[#99FFE4]" />
-            <h3 className="text-base font-bold text-white">Desktop &amp; Mobile Install</h3>
-            <p className="text-xs text-[#8F8F99] leading-relaxed">
-              Install Clox on Windows, macOS, Android, or iOS for a dedicated window and offline app shell.
+          <div className="space-y-2">
+            <span className="text-xs font-mono text-[#71717A]">02</span>
+            <h3 className="text-base font-bold text-white">320kbps &amp; Gapless</h3>
+            <p className="text-xs sm:text-sm text-[#8F8F99] leading-relaxed">
+              Adaptive bitrate streaming, next-track pre-buffering, and smart vibe autoplay that keeps the music moving.
             </p>
           </div>
 
-          <div className="p-6 rounded-2xl bg-[#101012] border border-[#27272A] space-y-2.5">
-            <Headphones className="w-5 h-5 text-[#99FFE4]" />
-            <h3 className="text-base font-bold text-white">Kinetic &amp; Synced Lyrics</h3>
-            <p className="text-xs text-[#8F8F99] leading-relaxed">
-              Switch seamlessly between the centered stage, word-by-word kinetic typography, and scroll lyrics.
+          <div className="space-y-2">
+            <span className="text-xs font-mono text-[#71717A]">03</span>
+            <h3 className="text-base font-bold text-white">Kinetic Lyrics</h3>
+            <p className="text-xs sm:text-sm text-[#8F8F99] leading-relaxed">
+              Word-by-word kinetic stage typography, synced scroll lyrics, and dynamic song-matched edge glow.
             </p>
-          </div>
-        </section>
-
-        {/* Bottom CTA Strip */}
-        <section className="rounded-2xl bg-[#101012] border border-[#27272A] p-7 sm:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-          <div className="space-y-1.5">
-            <h2 className="text-xl sm:text-2xl font-black text-white">
-              Ready to listen?
-            </h2>
-            <p className="text-xs sm:text-sm text-[#8F8F99]">
-              Choose your platform on the download page or jump straight into the web player.
-            </p>
-          </div>
-          <div className="flex flex-wrap items-center gap-3">
-            <button
-              onClick={onOpenDownload}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white hover:bg-zinc-200 text-black text-xs sm:text-sm font-bold transition-all active:scale-95"
-            >
-              <Smartphone className="w-4 h-4" />
-              <span>Download Page</span>
-            </button>
-            <button
-              onClick={onOpenPlayer}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#18181C] hover:bg-[#222228] text-white text-xs sm:text-sm font-semibold border border-[#27272A] transition-all active:scale-95"
-            >
-              <span>Open Web Player</span>
-              <ArrowRight className="w-4 h-4" />
-            </button>
           </div>
         </section>
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-white/8 py-8 px-5 sm:px-8">
+      <footer className="border-t border-white/[0.06] py-8 px-5 sm:px-8">
         <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#71717A]">
           <span>CLOX — NO ADS JUST MUSIC</span>
-          <div className="flex items-center gap-5">
+          <div className="flex items-center gap-6">
             <button onClick={onOpenPlayer} className="hover:text-white transition-colors">
               Web Player
             </button>
