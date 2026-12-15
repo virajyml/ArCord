@@ -22,22 +22,22 @@ const PREVIEW_TRACKS = [
   {
     title: 'hate that i made you love me',
     artist: 'Ariana Grande',
-    art: 'https://c.saavncdn.com/026/hate-that-i-made-you-love-me-English-2026-20260616180049-500x500.jpg',
+    art: 'https://c.saavncdn.com/741/hate-that-i-made-you-love-me-English-2026-20260529103543-500x500.jpg',
   },
   {
     title: 'BIRDS OF A FEATHER',
     artist: 'Billie Eilish',
-    art: 'https://c.saavncdn.com/617/HIT-ME-HARD-AND-SOFT-English-2024-20240517031637-500x500.jpg',
+    art: 'https://c.saavncdn.com/707/HIT-ME-HARD-AND-SOFT-English-2024-20240517063536-500x500.jpg',
   },
   {
     title: 'Espresso',
     artist: 'Sabrina Carpenter',
-    art: 'https://c.saavncdn.com/090/Espresso-English-2024-20240412061213-500x500.jpg',
+    art: 'https://c.saavncdn.com/111/Espresso-English-2024-20240412064803-500x500.jpg',
   },
   {
     title: 'Starboy',
     artist: 'The Weeknd, Daft Punk',
-    art: 'https://c.saavncdn.com/605/The-Highlights-English-2021-20210205051636-500x500.jpg',
+    art: 'https://c.saavncdn.com/396/The-Highlights-English-2021-20240207045714-500x500.jpg',
   },
 ];
 
