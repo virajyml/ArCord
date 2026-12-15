@@ -1,9 +1,11 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Sidebar } from '@/components/Sidebar';
 import { PlayerBar } from '@/components/PlayerBar';
 import { QueueDrawer } from '@/components/QueueDrawer';
 import { FullscreenPlayer } from '@/components/FullscreenPlayer';
 import { MobileNav } from '@/components/MobileNav';
+import { LandingPage } from '@/pages/LandingPage';
+import { DownloadPage } from '@/pages/DownloadPage';
 import { Home } from '@/pages/Home';
 import { Search } from '@/pages/Search';
 import { Library } from '@/pages/Library';
@@ -12,8 +14,20 @@ import { PlaylistDetail } from '@/pages/PlaylistDetail';
 import { ArtistDetail } from '@/pages/ArtistDetail';
 import { AlbumDetail } from '@/pages/AlbumDetail';
 import { useKeyboardShortcuts } from '@/hooks/useKeyboardShortcuts';
+import { isRunningStandalone } from '@/hooks/usePWAInstall';
+
+type SurfaceMode = 'landing' | 'download' | 'player';
+
+function getInitialSurface(): SurfaceMode {
+  if (typeof window === 'undefined') return 'landing';
+  const path = window.location.pathname.toLowerCase();
+  if (path === '/download') return 'download';
+  if (path === '/app' || path === '/player' || isRunningStandalone()) return 'player';
+  return 'landing';
+}
 
 export const App: React.FC = () => {
+  const [surface, setSurface] = useState<SurfaceMode>(getInitialSurface);
   const [currentTab, setCurrentTab] = useState<'home' | 'search' | 'library' | 'liked' | 'playlist' | 'artist' | 'album'>('home');
   const [activePlaylistId, setActivePlaylistId] = useState<string | null>(null);
   const [activeArtistName, setActiveArtistName] = useState<string>('The Weeknd');
@@ -24,9 +38,30 @@ export const App: React.FC = () => {
   const [drawerDefaultTab, setDrawerDefaultTab] = useState<'queue' | 'lyrics'>('queue');
   const [isFullscreen, setIsFullscreen] = useState(false);
 
-  // Keyboard shortcut: Cmd/Ctrl+K or '/' focuses search
+  const navigateSurface = (next: SurfaceMode) => {
+    setSurface(next);
+    if (typeof window !== 'undefined') {
+      const targetPath = next === 'landing' ? '/' : next === 'download' ? '/download' : '/app';
+      if (window.location.pathname !== targetPath) {
+        window.history.pushState({ surface: next }, '', targetPath);
+      }
+      window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+    }
+  };
+
+  useEffect(() => {
+    const onPopState = () => {
+      setSurface(getInitialSurface());
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  // Keyboard shortcut: Cmd/Ctrl+K or '/' focuses search (only in player mode)
   useKeyboardShortcuts(() => {
-    setCurrentTab('search');
+    if (surface === 'player') {
+      setCurrentTab('search');
+    }
   });
 
   const handleSelectTab = (tab: string, meta?: any) => {
@@ -73,6 +108,24 @@ export const App: React.FC = () => {
       setIsQueueOpen(true);
     }
   };
+
+  if (surface === 'landing') {
+    return (
+      <LandingPage
+        onOpenPlayer={() => navigateSurface('player')}
+        onOpenDownload={() => navigateSurface('download')}
+      />
+    );
+  }
+
+  if (surface === 'download') {
+    return (
+      <DownloadPage
+        onBackToLanding={() => navigateSurface('landing')}
+        onOpenPlayer={() => navigateSurface('player')}
+      />
+    );
+  }
 
   return (
     <div className="flex h-screen w-screen overflow-hidden bg-[#09090B] text-[#F4F4F5] font-['Plus_Jakarta_Sans'] antialiased">
