@@ -8,6 +8,7 @@ import {
   Library,
   Heart,
 } from 'lucide-react';
+import { LiquidGlassTabBar } from '@/components/ui/liquid-glass-tab-bar';
 
 interface LandingPageProps {
   onOpenPlayer: () => void;
@@ -399,7 +400,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-white/[0.06] py-8 px-5 sm:px-8">
+      <footer className="border-t border-white/[0.06] pt-8 pb-28 px-5 sm:px-8">
         <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#71717A]">
           <span>CLOX — NO ADS JUST MUSIC</span>
           <div className="flex items-center gap-6">
@@ -412,6 +413,18 @@ export const LandingPage: React.FC<LandingPageProps> = ({
           </div>
         </div>
       </footer>
+
+      {/* Floating Liquid Glass Navigation Bar */}
+      <div className="fixed bottom-3 left-1/2 -translate-x-1/2 z-40 w-[340px] sm:w-[400px] pointer-events-auto">
+        <LiquidGlassTabBar
+          labels={['Overview', 'Player', 'Download']}
+          activeIndex={0}
+          onChange={(idx) => {
+            if (idx === 1) onOpenPlayer();
+            if (idx === 2) onOpenDownload();
+          }}
+        />
+      </div>
     </div>
   );
 };
