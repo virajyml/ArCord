@@ -2,23 +2,6 @@
   "regions": ["bom1"],
   "headers": [
     {
-      "source": "/downloads/(.*)\\.apk",
-      "headers": [
-        {
-          "key": "Content-Disposition",
-          "value": "attachment; filename=\"Clox.apk\""
-        },
-        {
-          "key": "Content-Type",
-          "value": "application/vnd.android.package-archive"
-        },
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=3600"
-        }
-      ]
-    },
-    {
       "source": "/sw.js",
       "headers": [
         {
@@ -34,7 +17,7 @@
       "destination": "/api/saavn-proxy"
     },
     {
-      "source": "/((?!api/|assets/|downloads/|sw\\.js|favicon\\.svg|clox-logo\\.svg|hero-christmas\\.jpg|manifest\\.json|apple-touch-icon\\.png).*)",
+      "source": "/((?!api/|assets/|sw\\.js|favicon\\.svg|clox-logo\\.svg|hero-christmas\\.jpg|manifest\\.json|apple-touch-icon\\.png).*)",
       "destination": "/index.html"
     }
   ]

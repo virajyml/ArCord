@@ -264,11 +264,13 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                         </button>
                       </div>
                       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                        {PREVIEW_TRACKS.map((t) => (
+                        {PREVIEW_TRACKS.map((t, idx) => (
                           <div
                             key={t.title}
                             onClick={onOpenPlayer}
-                            className="group p-2.5 rounded-lg bg-[#121215] hover:bg-[#19191E] cursor-pointer transition-colors"
+                            className={`group p-2.5 rounded-lg bg-[#121215] hover:bg-[#19191E] cursor-pointer transition-colors ${
+                              idx >= 2 ? 'hidden sm:block' : ''
+                            }`}
                           >
                             <div className="relative aspect-square rounded-md overflow-hidden bg-[#18181B] mb-2">
                               <img
@@ -414,8 +416,30 @@ export const LandingPage: React.FC<LandingPageProps> = ({
         </div>
       </footer>
 
-      {/* Floating Liquid Glass Navigation Bar */}
-      <div className="fixed bottom-3 left-1/2 -translate-x-1/2 z-40 w-[340px] sm:w-[400px] pointer-events-auto">
+      {/* Floating Navigation Bar: Clean mobile pill on small screens, LiquidGlassTabBar on sm+ */}
+      <div className="sm:hidden fixed bottom-4 left-4 right-4 z-40">
+        <div className="h-12 rounded-full bg-[#111116]/95 border border-white/10 backdrop-blur-xl px-1.5 flex items-center justify-between shadow-2xl">
+          <button
+            className="flex-1 h-9 rounded-full bg-white text-black text-xs font-bold shadow-sm"
+          >
+            Overview
+          </button>
+          <button
+            onClick={onOpenPlayer}
+            className="flex-1 h-9 rounded-full text-xs font-semibold text-[#A1A1AA] hover:text-white transition-colors"
+          >
+            Player
+          </button>
+          <button
+            onClick={onOpenDownload}
+            className="flex-1 h-9 rounded-full text-xs font-semibold text-[#A1A1AA] hover:text-white transition-colors"
+          >
+            Download
+          </button>
+        </div>
+      </div>
+
+      <div className="hidden sm:block fixed bottom-3 left-1/2 -translate-x-1/2 z-40 w-[400px] pointer-events-auto">
         <LiquidGlassTabBar
           labels={['Overview', 'Player', 'Download']}
           activeIndex={0}
