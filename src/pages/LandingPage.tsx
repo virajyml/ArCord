@@ -7,9 +7,12 @@ import {
   Search,
   Library,
   Heart,
+  Share,
+  X,
 } from 'lucide-react';
-import { LiquidGlassTabBar } from '@/components/ui/liquid-glass-tab-bar';
 import { CardDeal, type DealCard } from '@/components/ui/card-deal';
+import { DownloadShowcase } from '@/components/ui/download-options-section';
+import { usePWAInstall } from '@/hooks/usePWAInstall';
 
 interface LandingPageProps {
   onOpenPlayer: () => void;
@@ -89,7 +92,23 @@ export const LandingPage: React.FC<LandingPageProps> = ({
 }) => {
   const [previewTab, setPreviewTab] = useState<'discover' | 'kinetic'>('discover');
   const [selectedTrackIdx, setSelectedTrackIdx] = useState<number>(1);
+  const [guideMode, setGuideMode] = useState<'none' | 'desktop' | 'mobile'>('none');
+  const { platform, isInstalled, promptInstall } = usePWAInstall();
   const activePreviewTrack = PREVIEW_TRACKS[selectedTrackIdx] ?? PREVIEW_TRACKS[1];
+
+  const handleInstallDesktop = async () => {
+    const outcome = await promptInstall();
+    if (outcome === 'unavailable') {
+      setGuideMode('desktop');
+    }
+  };
+
+  const handleInstallMobile = async () => {
+    const outcome = await promptInstall();
+    if (outcome === 'unavailable') {
+      setGuideMode('mobile');
+    }
+  };
 
   return (
     <div className="relative min-h-screen overflow-x-clip bg-[#070709] text-[#F4F4F5] font-['Plus_Jakarta_Sans'] antialiased selection:bg-[#0033FF]/35 selection:text-[#99FFE4]">
@@ -138,16 +157,16 @@ export const LandingPage: React.FC<LandingPageProps> = ({
 
         {/* Kinetic Lyrics Layer in the Back */}
         <div
-          className="absolute inset-x-0 top-20 sm:top-24 flex flex-col gap-5 sm:gap-7 items-center overflow-hidden"
+          className="absolute inset-x-0 top-20 sm:top-24 flex flex-col gap-5 sm:gap-7 items-center overflow-hidden opacity-55 sm:opacity-100"
           style={{
             maskImage:
-              'radial-gradient(ellipse 82% 72% at 50% 45%, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.95) 55%, transparent 92%)',
+              'radial-gradient(ellipse 82% 72% at 50% 45%, rgba(0,0,0,0.4) 0%, rgba(0,0,0,0.95) 55%, transparent 92%)',
             WebkitMaskImage:
-              'radial-gradient(ellipse 82% 72% at 50% 45%, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.95) 55%, transparent 92%)',
+              'radial-gradient(ellipse 82% 72% at 50% 45%, rgba(0,0,0,0.4) 0%, rgba(0,0,0,0.95) 55%, transparent 92%)',
           }}
         >
           <div
-            className="whitespace-nowrap flex items-center gap-6 text-2xl sm:text-5xl font-black tracking-tight text-white/[0.06]"
+            className="whitespace-nowrap flex items-center gap-6 text-xl sm:text-5xl font-black tracking-tight text-white/[0.06]"
             style={{ animation: 'cloxKineticDrift 18s ease-in-out infinite' }}
           >
             <span>And if I&apos;m turnin&apos; blue</span>
@@ -158,7 +177,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
           </div>
 
           <div
-            className="whitespace-nowrap flex items-center gap-6 text-2xl sm:text-5xl font-black tracking-tight text-white/[0.05]"
+            className="whitespace-nowrap flex items-center gap-6 text-xl sm:text-5xl font-black tracking-tight text-white/[0.05]"
             style={{ animation: 'cloxKineticDriftRev 22s ease-in-out infinite' }}
           >
             <span>Now he&apos;s thinkin&apos; &apos;bout me</span>
@@ -169,7 +188,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
           </div>
 
           <div
-            className="whitespace-nowrap flex items-center gap-6 text-xl sm:text-4xl font-black tracking-tight text-white/[0.05]"
+            className="whitespace-nowrap flex items-center gap-6 text-lg sm:text-4xl font-black tracking-tight text-white/[0.05]"
             style={{ animation: 'cloxKineticDrift 20s ease-in-out infinite' }}
           >
             <span>Look what you&apos;ve done</span>
@@ -180,76 +199,76 @@ export const LandingPage: React.FC<LandingPageProps> = ({
           </div>
         </div>
 
-        {/* Floating Song Artwork Cards on Left & Right Flanks */}
-        <div className="hidden sm:block max-w-6xl mx-auto relative h-full">
+        {/* Floating Song Artwork Cards on Left & Right Flanks (Mobile + Desktop) */}
+        <div className="max-w-6xl mx-auto relative h-full">
           {/* Top-Left Song Card */}
           <div
-            className="absolute top-28 left-2 lg:left-6 w-32 lg:w-40 rounded-2xl p-2 bg-[#0D0F18]/75 border border-[#0033FF]/30 backdrop-blur-md opacity-35 shadow-[0_20px_50px_rgba(0,0,0,0.7)]"
+            className="absolute top-20 sm:top-28 -left-3 sm:left-2 lg:left-6 w-20 sm:w-32 lg:w-40 rounded-xl sm:rounded-2xl p-1.5 sm:p-2 bg-[#0D0F18]/75 border border-[#0033FF]/30 backdrop-blur-md opacity-30 sm:opacity-35 shadow-[0_20px_50px_rgba(0,0,0,0.7)]"
             style={{ animation: 'cloxFloatSlow 7s ease-in-out infinite' }}
           >
             <img
               src={PREVIEW_TRACKS[1].art}
               alt={PREVIEW_TRACKS[1].title}
-              className="w-full aspect-square rounded-xl object-cover mb-1.5"
+              className="w-full aspect-square rounded-lg sm:rounded-xl object-cover mb-1 sm:mb-1.5"
             />
-            <div className="text-[10px] font-bold text-white truncate">
+            <div className="text-[8px] sm:text-[10px] font-bold text-white truncate">
               {PREVIEW_TRACKS[1].title}
             </div>
-            <div className="text-[9px] text-[#99FFE4]/80 truncate">
+            <div className="text-[7px] sm:text-[9px] text-[#99FFE4]/80 truncate">
               {PREVIEW_TRACKS[1].artist}
             </div>
           </div>
 
           {/* Bottom-Left Song Card */}
           <div
-            className="hidden md:block absolute top-[350px] left-10 lg:left-16 w-28 lg:w-32 rounded-2xl p-2 bg-[#0D0F18]/70 border border-white/10 backdrop-blur-md opacity-25 shadow-[0_20px_50px_rgba(0,0,0,0.7)]"
+            className="absolute top-[330px] sm:top-[350px] -left-2 sm:left-10 lg:left-16 w-20 sm:w-28 lg:w-32 rounded-xl sm:rounded-2xl p-1.5 sm:p-2 bg-[#0D0F18]/70 border border-white/10 backdrop-blur-md opacity-25 shadow-[0_20px_50px_rgba(0,0,0,0.7)]"
             style={{ animation: 'cloxFloatAlt 8.5s ease-in-out infinite' }}
           >
             <img
               src={PREVIEW_TRACKS[0].art}
               alt={PREVIEW_TRACKS[0].title}
-              className="w-full aspect-square rounded-xl object-cover mb-1.5"
+              className="w-full aspect-square rounded-lg sm:rounded-xl object-cover mb-1 sm:mb-1.5"
             />
-            <div className="text-[10px] font-bold text-white truncate">
+            <div className="text-[8px] sm:text-[10px] font-bold text-white truncate">
               {PREVIEW_TRACKS[0].title}
             </div>
-            <div className="text-[9px] text-[#8F8F99] truncate">
+            <div className="text-[7px] sm:text-[9px] text-[#8F8F99] truncate">
               {PREVIEW_TRACKS[0].artist}
             </div>
           </div>
 
           {/* Top-Right Song Card */}
           <div
-            className="absolute top-28 right-2 lg:right-6 w-32 lg:w-40 rounded-2xl p-2 bg-[#0D0F18]/75 border border-[#99FFE4]/25 backdrop-blur-md opacity-35 shadow-[0_20px_50px_rgba(0,0,0,0.7)]"
+            className="absolute top-20 sm:top-28 -right-3 sm:right-2 lg:right-6 w-20 sm:w-32 lg:w-40 rounded-xl sm:rounded-2xl p-1.5 sm:p-2 bg-[#0D0F18]/75 border border-[#99FFE4]/25 backdrop-blur-md opacity-30 sm:opacity-35 shadow-[0_20px_50px_rgba(0,0,0,0.7)]"
             style={{ animation: 'cloxFloatAlt 7.5s ease-in-out infinite' }}
           >
             <img
               src={PREVIEW_TRACKS[2].art}
               alt={PREVIEW_TRACKS[2].title}
-              className="w-full aspect-square rounded-xl object-cover mb-1.5"
+              className="w-full aspect-square rounded-lg sm:rounded-xl object-cover mb-1 sm:mb-1.5"
             />
-            <div className="text-[10px] font-bold text-white truncate">
+            <div className="text-[8px] sm:text-[10px] font-bold text-white truncate">
               {PREVIEW_TRACKS[2].title}
             </div>
-            <div className="text-[9px] text-[#99FFE4]/80 truncate">
+            <div className="text-[7px] sm:text-[9px] text-[#99FFE4]/80 truncate">
               {PREVIEW_TRACKS[2].artist}
             </div>
           </div>
 
           {/* Bottom-Right Song Card */}
           <div
-            className="hidden md:block absolute top-[350px] right-10 lg:right-16 w-28 lg:w-32 rounded-2xl p-2 bg-[#0D0F18]/70 border border-[#0033FF]/25 backdrop-blur-md opacity-25 shadow-[0_20px_50px_rgba(0,0,0,0.7)]"
+            className="absolute top-[330px] sm:top-[350px] -right-2 sm:right-10 lg:right-16 w-20 sm:w-28 lg:w-32 rounded-xl sm:rounded-2xl p-1.5 sm:p-2 bg-[#0D0F18]/70 border border-[#0033FF]/25 backdrop-blur-md opacity-25 shadow-[0_20px_50px_rgba(0,0,0,0.7)]"
             style={{ animation: 'cloxFloatSlow 9s ease-in-out infinite' }}
           >
             <img
               src={PREVIEW_TRACKS[3].art}
               alt={PREVIEW_TRACKS[3].title}
-              className="w-full aspect-square rounded-xl object-cover mb-1.5"
+              className="w-full aspect-square rounded-lg sm:rounded-xl object-cover mb-1 sm:mb-1.5"
             />
-            <div className="text-[10px] font-bold text-white truncate">
+            <div className="text-[8px] sm:text-[10px] font-bold text-white truncate">
               {PREVIEW_TRACKS[3].title}
             </div>
-            <div className="text-[9px] text-[#8F8F99] truncate">
+            <div className="text-[7px] sm:text-[9px] text-[#8F8F99] truncate">
               {PREVIEW_TRACKS[3].artist}
             </div>
           </div>
@@ -326,38 +345,27 @@ export const LandingPage: React.FC<LandingPageProps> = ({
           </div>
 
           <nav className="flex items-center">
-            {/* Compact Mobile Top Pill */}
-            <div className="sm:hidden h-9 rounded-full bg-[#111116]/95 border border-white/10 px-1 flex items-center gap-0.5">
+            <div className="h-10 rounded-full bg-[#0D0F17]/90 border border-white/[0.1] backdrop-blur-xl p-1 flex items-center gap-0.5 shadow-[0_8px_28px_rgba(0,0,0,0.5)]">
               <button
-                className="px-2.5 h-7 rounded-full bg-[#0033FF] text-white text-[11px] font-bold"
+                className="inline-flex items-center gap-1.5 px-3 sm:px-4 h-8 rounded-full bg-white text-black text-[11px] sm:text-xs font-bold shadow-sm transition-all"
               >
-                Overview
+                <Home className="hidden sm:inline w-3.5 h-3.5" />
+                <span>Overview</span>
               </button>
               <button
                 onClick={onOpenPlayer}
-                className="px-2.5 h-7 rounded-full text-[11px] font-semibold text-[#A1A1AA] hover:text-white transition-colors"
+                className="inline-flex items-center gap-1.5 px-3 sm:px-4 h-8 rounded-full text-[11px] sm:text-xs font-semibold text-[#A1A1AA] hover:text-white hover:bg-white/[0.06] transition-all"
               >
-                Player
+                <Play className="hidden sm:inline w-3.5 h-3.5" />
+                <span>Player</span>
               </button>
               <button
                 onClick={onOpenDownload}
-                className="px-2.5 h-7 rounded-full text-[11px] font-semibold text-[#A1A1AA] hover:text-white transition-colors"
+                className="inline-flex items-center gap-1.5 px-3 sm:px-4 h-8 rounded-full text-[11px] sm:text-xs font-semibold text-[#A1A1AA] hover:text-white hover:bg-white/[0.06] transition-all"
               >
-                Get App
+                <Download className="hidden sm:inline w-3.5 h-3.5" />
+                <span>Get App</span>
               </button>
-            </div>
-
-            {/* Liquid Glass Tab Bar in Top Header */}
-            <div className="hidden sm:block w-[270px]">
-              <LiquidGlassTabBar
-                className="!h-[60px]"
-                labels={['Overview', 'Player', 'Get App']}
-                activeIndex={0}
-                onChange={(idx) => {
-                  if (idx === 1) onOpenPlayer();
-                  if (idx === 2) onOpenDownload();
-                }}
-              />
             </div>
           </nav>
         </div>
@@ -677,6 +685,53 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             )}
             </div>
           </div>
+        </section>
+
+        {/* Downloads Section (before CardDeal) */}
+        <section id="downloads" className="pt-4 space-y-6">
+          <DownloadShowcase
+            onOpenPlayer={onOpenPlayer}
+            onInstallDesktop={handleInstallDesktop}
+            onInstallMobile={handleInstallMobile}
+            detectedPlatform={platform}
+            isInstalled={isInstalled}
+          />
+
+          {guideMode !== 'none' && (
+            <div className="max-w-xl mx-auto p-4 rounded-2xl bg-[#111116] border border-white/15 flex items-start justify-between gap-4">
+              <div className="text-xs text-[#D4D4D8] space-y-1 leading-relaxed">
+                <div className="font-semibold text-white flex items-center gap-1.5">
+                  <Share className="w-3.5 h-3.5 text-[#99FFE4]" />
+                  <span>
+                    {guideMode === 'desktop' ? 'Install Desktop App' : 'Install Mobile Web App'}
+                  </span>
+                </div>
+                {guideMode === 'desktop' ? (
+                  <p>
+                    {platform === 'mac'
+                      ? 'In Chrome/Edge click the Install icon in the address bar, or in Safari choose File → Add to Dock.'
+                      : 'In Chrome or Edge, click the Install Clox icon on the right side of your address bar.'}
+                  </p>
+                ) : platform === 'ios' ? (
+                  <p>
+                    In Safari, tap the <strong>Share</strong> button at the bottom and choose{' '}
+                    <strong>Add to Home Screen</strong>.
+                  </p>
+                ) : (
+                  <p>
+                    Open your browser menu (<strong>⋮</strong>) and tap{' '}
+                    <strong>Install app</strong> or <strong>Add to Home screen</strong>.
+                  </p>
+                )}
+              </div>
+              <button
+                onClick={() => setGuideMode('none')}
+                className="p-1 text-[#71717A] hover:text-white shrink-0"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+          )}
         </section>
       </main>
 
