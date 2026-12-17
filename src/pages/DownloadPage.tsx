@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowLeft, Play, Share, X } from 'lucide-react';
+import { ArrowLeft, Share, X } from 'lucide-react';
 import { usePWAInstall, type DetectedPlatform } from '@/hooks/usePWAInstall';
 import { DownloadShowcase } from '@/components/ui/download-options-section';
 import { LiquidGlassTabBar } from '@/components/ui/liquid-glass-tab-bar';
@@ -39,7 +39,7 @@ export const DownloadPage: React.FC<DownloadPageProps> = ({
   };
 
   return (
-    <div className="min-h-screen bg-[#070709] text-[#F4F4F5] font-['Plus_Jakarta_Sans'] antialiased pb-28">
+    <div className="min-h-screen bg-[#070709] text-[#F4F4F5] font-['Plus_Jakarta_Sans'] antialiased pb-12">
       {/* Header */}
       <header className="border-b border-white/[0.06] bg-[#070709]/90 backdrop-blur-xl sticky top-0 z-30">
         <div className="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
@@ -48,20 +48,46 @@ export const DownloadPage: React.FC<DownloadPageProps> = ({
             className="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-[#A1A1AA] hover:text-white transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
-            <span>Back to Clox</span>
+            <span className="hidden xs:inline sm:inline">Back to Clox</span>
           </button>
 
-          <span className="text-[11px] font-mono text-[#71717A] hidden sm:inline">
+          <span className="text-[11px] font-mono text-[#71717A] hidden md:inline">
             Detected: {PLATFORM_LABELS[platform]}
           </span>
 
-          <button
-            onClick={onOpenPlayer}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#121216] hover:bg-[#19191F] border border-white/10 text-xs font-semibold text-white transition-colors"
-          >
-            <Play className="w-3.5 h-3.5 fill-white" />
-            <span>Open Web Player</span>
-          </button>
+          <nav className="flex items-center">
+            <div className="sm:hidden h-9 rounded-full bg-[#111116]/95 border border-white/10 px-1 flex items-center gap-0.5">
+              <button
+                onClick={onBackToLanding}
+                className="px-2.5 h-7 rounded-full text-[11px] font-semibold text-[#A1A1AA] hover:text-white transition-colors"
+              >
+                Overview
+              </button>
+              <button
+                onClick={onOpenPlayer}
+                className="px-2.5 h-7 rounded-full text-[11px] font-semibold text-[#A1A1AA] hover:text-white transition-colors"
+              >
+                Player
+              </button>
+              <button
+                className="px-2.5 h-7 rounded-full bg-[#0033FF] text-white text-[11px] font-bold"
+              >
+                Get App
+              </button>
+            </div>
+
+            <div className="hidden sm:block w-[270px]">
+              <LiquidGlassTabBar
+                className="!h-[60px]"
+                labels={['Overview', 'Player', 'Get App']}
+                activeIndex={2}
+                onChange={(idx) => {
+                  if (idx === 0) onBackToLanding();
+                  if (idx === 1) onOpenPlayer();
+                }}
+              />
+            </div>
+          </nav>
         </div>
       </header>
 
@@ -111,40 +137,6 @@ export const DownloadPage: React.FC<DownloadPageProps> = ({
           </div>
         )}
       </main>
-
-      {/* Floating Navigation Bar: Clean mobile pill on small screens, LiquidGlassTabBar on sm+ */}
-      <div className="sm:hidden fixed bottom-4 left-4 right-4 z-40">
-        <div className="h-12 rounded-full bg-[#111116]/95 border border-white/10 backdrop-blur-xl px-1.5 flex items-center justify-between shadow-2xl">
-          <button
-            onClick={onBackToLanding}
-            className="flex-1 h-9 rounded-full text-xs font-semibold text-[#A1A1AA] hover:text-white transition-colors"
-          >
-            Overview
-          </button>
-          <button
-            onClick={onOpenPlayer}
-            className="flex-1 h-9 rounded-full text-xs font-semibold text-[#A1A1AA] hover:text-white transition-colors"
-          >
-            Player
-          </button>
-          <button
-            className="flex-1 h-9 rounded-full bg-white text-black text-xs font-bold shadow-sm"
-          >
-            Download
-          </button>
-        </div>
-      </div>
-
-      <div className="hidden sm:block fixed bottom-3 left-1/2 -translate-x-1/2 z-40 w-[400px] pointer-events-auto">
-        <LiquidGlassTabBar
-          labels={['Overview', 'Player', 'Download']}
-          activeIndex={2}
-          onChange={(idx) => {
-            if (idx === 0) onBackToLanding();
-            if (idx === 1) onOpenPlayer();
-          }}
-        />
-      </div>
     </div>
   );
 };
