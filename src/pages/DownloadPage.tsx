@@ -104,8 +104,8 @@ export const DownloadPage: React.FC<DownloadPageProps> = ({
               {guideMode === 'desktop' ? (
                 <p>
                   {platform === 'mac'
-                    ? 'In Chrome/Edge click the Install icon in the address bar, or in Safari choose File → Add to Dock.'
-                    : 'In Chrome or Edge, click the Install Clox icon on the right side of your address bar.'}
+                    ? 'In Brave, Chrome, or Edge click the Install icon in the address bar (or Menu → Save and share → Install Clox). In Safari choose File → Add to Dock.'
+                    : 'In Brave, Chrome, or Edge, click the Install Clox icon on the right side of your address bar (or Menu → Cast, save, and share → Install Clox).'}
                 </p>
               ) : platform === 'ios' ? (
                 <p>
