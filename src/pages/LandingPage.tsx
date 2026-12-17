@@ -9,6 +9,7 @@ import {
   Heart,
 } from 'lucide-react';
 import { LiquidGlassTabBar } from '@/components/ui/liquid-glass-tab-bar';
+import { CardDeal, type DealCard } from '@/components/ui/card-deal';
 
 interface LandingPageProps {
   onOpenPlayer: () => void;
@@ -37,6 +38,50 @@ const PREVIEW_TRACKS = [
     art: 'https://c.saavncdn.com/396/The-Highlights-English-2021-20240207045714-500x500.jpg',
   },
 ];
+
+const DEAL_ITEMS = [
+  {
+    index: '01',
+    title: 'Browser & Offline',
+    line: 'Listen instantly in your browser or install Clox as a lightweight web app.',
+  },
+  {
+    index: '02',
+    title: '320kbps & Gapless',
+    line: 'Adaptive master bitrate streaming, next-track pre-buffering, and smart vibe autoplay.',
+  },
+  {
+    index: '03',
+    title: 'Kinetic Stage',
+    line: 'Word-by-word kinetic typography, synced lyrics, and dynamic song-matched edge glow.',
+  },
+  {
+    index: '04',
+    title: 'Zero Ads. Pure Sync.',
+    line: 'Instant Google or guest sync for liked songs, playlists, and listening history.',
+  },
+];
+
+const DEAL_CARDS: DealCard[] = DEAL_ITEMS.map((item) => ({
+  label: `${item.title}: ${item.line}`,
+  content: (
+    <div className="h-full w-full bg-[var(--deal-bg,#101118)] text-[var(--deal-ink,#F4F4F5)] border border-white/[0.08] [container-type:size]">
+      <div className="flex h-full flex-col justify-between p-[6cqw]">
+        <div className="flex items-start justify-between gap-4">
+          <span className="text-[7.2cqw] leading-none font-bold tracking-[-0.03em]">
+            {item.title}
+          </span>
+          <span className="text-[3.4cqw] font-mono text-[var(--deal-mute,#99FFE4)]">
+            {item.index}
+          </span>
+        </div>
+        <span className="max-w-[76%] text-[3.8cqw] leading-[1.35] text-[var(--deal-mute,#8F8F99)]">
+          {item.line}
+        </span>
+      </div>
+    </div>
+  ),
+}));
 
 export const LandingPage: React.FC<LandingPageProps> = ({
   onOpenPlayer,
@@ -319,7 +364,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
       </header>
 
       {/* Main Content */}
-      <main className="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 pt-12 sm:pt-20 pb-24 space-y-16 sm:space-y-24">
+      <main className="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 pt-12 sm:pt-20 pb-10 space-y-16 sm:space-y-24">
         {/* Hero Section */}
         <section className="max-w-3xl mx-auto text-center space-y-6">
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#0F1220]/90 border border-[#0033FF]/35 text-[11px] uppercase tracking-[0.22em] text-[#99FFE4] font-semibold shadow-[0_0_20px_rgba(0,51,255,0.18)]">
@@ -633,34 +678,38 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             </div>
           </div>
         </section>
-
-        {/* Editorial Spec Strip */}
-        <section className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
-          <div className="rounded-2xl bg-[#0C0D12]/90 border border-white/[0.08] hover:border-[#0033FF]/45 p-6 space-y-2.5 transition-colors">
-            <span className="inline-block text-xs font-mono font-semibold text-[#99FFE4]">01</span>
-            <h3 className="text-base font-bold text-white">Browser &amp; Offline</h3>
-            <p className="text-xs sm:text-sm text-[#8F8F99] leading-relaxed">
-              Listen instantly in your browser or install Clox on Windows, macOS, Android, and iOS with an offline-ready app shell.
-            </p>
-          </div>
-
-          <div className="rounded-2xl bg-[#0C0D12]/90 border border-white/[0.08] hover:border-[#0033FF]/45 p-6 space-y-2.5 transition-colors">
-            <span className="inline-block text-xs font-mono font-semibold text-[#668CFF]">02</span>
-            <h3 className="text-base font-bold text-white">320kbps &amp; Gapless</h3>
-            <p className="text-xs sm:text-sm text-[#8F8F99] leading-relaxed">
-              Adaptive bitrate streaming, next-track pre-buffering, and smart vibe autoplay that keeps the music moving.
-            </p>
-          </div>
-
-          <div className="rounded-2xl bg-[#0C0D12]/90 border border-white/[0.08] hover:border-[#0033FF]/45 p-6 space-y-2.5 transition-colors">
-            <span className="inline-block text-xs font-mono font-semibold text-[#99FFE4]">03</span>
-            <h3 className="text-base font-bold text-white">Kinetic Lyrics</h3>
-            <p className="text-xs sm:text-sm text-[#8F8F99] leading-relaxed">
-              Word-by-word kinetic stage typography, synced scroll lyrics, and dynamic song-matched edge glow.
-            </p>
-          </div>
-        </section>
       </main>
+
+      {/* Scroll-Driven CardDeal Showcase */}
+      <CardDeal cards={DEAL_CARDS} tint="#0033FF" tintInk="#ffffff" curl={100}>
+        <div className="absolute inset-0 bg-[#070709]" />
+        <div
+          className="absolute inset-x-[-20%] bottom-0 h-[110svh]"
+          style={{
+            opacity: 'calc(0.08 + var(--form) * 0.92)',
+            translate: '0 calc((1 - var(--form)) * 18svh)',
+          }}
+        >
+          <div className="absolute inset-0 bg-[radial-gradient(55%_62%_at_50%_100%,#dfe7ff_0%,#7d9bff_16%,#2f63ff_32%,#0033FF_46%,#061d75_64%,#050b24_82%,transparent_96%)]" />
+        </div>
+        <div
+          className="absolute inset-x-0 bottom-0 h-[24svh] bg-[linear-gradient(180deg,rgba(7,7,9,0)_0%,rgba(7,7,9,0.25)_35%,rgba(7,7,9,0.75)_72%,#070709_100%)]"
+          style={{ opacity: 'clamp(0, (var(--form) - 0.6) * 2.5, 1)' }}
+        />
+        <div className="pointer-events-none absolute inset-0 flex items-center justify-center px-5 pb-[6svh] text-center">
+          <h2
+            className="text-[clamp(2.2rem,5.5vw,4.25rem)] leading-[1.04] font-black tracking-[-0.035em] text-balance text-white"
+            style={{
+              opacity: 'clamp(0, 1 - (var(--p) - 0.01) * 11, 1)',
+              translate: '0 calc(clamp(0, var(--p) - 0.01, 0.1) * -60svh)',
+              filter: 'blur(calc(clamp(0, var(--p) - 0.01, 0.1) * 60px))',
+            }}
+          >
+            <span className="block">Four Things, Done Well.</span>
+            <span className="block text-white/55">Scroll to Explore Clox.</span>
+          </h2>
+        </div>
+      </CardDeal>
 
       {/* Footer */}
       <footer className="border-t border-white/[0.06] pt-8 pb-12 px-5 sm:px-8">
