@@ -48,24 +48,199 @@ export const LandingPage: React.FC<LandingPageProps> = ({
 
   return (
     <div className="relative min-h-screen overflow-x-clip bg-[#070709] text-[#F4F4F5] font-['Plus_Jakarta_Sans'] antialiased selection:bg-[#0033FF]/35 selection:text-[#99FFE4]">
-      {/* Atmospheric Obsidian + Electric Cobalt + Mint Shade Backdrop */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-[760px] overflow-hidden">
+      <style>{`
+        @keyframes cloxFloatSlow {
+          0%, 100% { transform: translateY(0px) rotate(-6deg); }
+          50% { transform: translateY(-10px) rotate(-4deg); }
+        }
+        @keyframes cloxFloatAlt {
+          0%, 100% { transform: translateY(0px) rotate(6deg); }
+          50% { transform: translateY(10px) rotate(4deg); }
+        }
+        @keyframes cloxKineticDrift {
+          0% { transform: translateX(0%); }
+          50% { transform: translateX(-4%); }
+          100% { transform: translateX(0%); }
+        }
+        @keyframes cloxKineticDriftRev {
+          0% { transform: translateX(-3%); }
+          50% { transform: translateX(2%); }
+          100% { transform: translateX(-3%); }
+        }
+        @keyframes cloxPulseBar {
+          0%, 100% { transform: scaleY(0.32); opacity: 0.35; }
+          50% { transform: scaleY(1); opacity: 0.9; }
+        }
+      `}</style>
+
+      {/* Atmospheric Obsidian + Songs + Kinetic Energy + Kinetic Lyrics Hero Backdrop */}
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-[780px] overflow-hidden select-none">
+        {/* Electric Cobalt + Mint Glow */}
         <div
-          className="absolute -top-44 left-1/2 -translate-x-1/2 w-[980px] h-[520px] rounded-full opacity-55 blur-[130px]"
+          className="absolute -top-44 left-1/2 -translate-x-1/2 w-[1040px] h-[540px] rounded-full opacity-60 blur-[130px]"
           style={{
             background:
-              'radial-gradient(circle at 50% 40%, rgba(0, 51, 255, 0.55) 0%, rgba(0, 51, 255, 0.16) 45%, transparent 75%)',
+              'radial-gradient(circle at 50% 40%, rgba(0, 51, 255, 0.58) 0%, rgba(0, 51, 255, 0.18) 45%, transparent 75%)',
           }}
         />
         <div
-          className="absolute top-28 left-1/2 -translate-x-[15%] w-[520px] h-[300px] rounded-full opacity-25 blur-[120px]"
+          className="absolute top-32 left-1/2 -translate-x-[15%] w-[540px] h-[300px] rounded-full opacity-25 blur-[120px]"
           style={{
             background:
-              'radial-gradient(circle, rgba(153, 255, 228, 0.35) 0%, transparent 70%)',
+              'radial-gradient(circle, rgba(153, 255, 228, 0.38) 0%, transparent 70%)',
           }}
         />
+
+        {/* Kinetic Lyrics Layer in the Back */}
         <div
-          className="absolute inset-0 opacity-[0.18]"
+          className="absolute inset-x-0 top-20 sm:top-24 flex flex-col gap-5 sm:gap-7 items-center overflow-hidden"
+          style={{
+            maskImage:
+              'radial-gradient(ellipse 82% 72% at 50% 45%, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.95) 55%, transparent 92%)',
+            WebkitMaskImage:
+              'radial-gradient(ellipse 82% 72% at 50% 45%, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.95) 55%, transparent 92%)',
+          }}
+        >
+          <div
+            className="whitespace-nowrap flex items-center gap-6 text-2xl sm:text-5xl font-black tracking-tight text-white/[0.06]"
+            style={{ animation: 'cloxKineticDrift 18s ease-in-out infinite' }}
+          >
+            <span>And if I&apos;m turnin&apos; blue</span>
+            <span className="px-3 py-0.5 rounded-xl bg-[#0033FF]/25 text-white/30 border border-[#0033FF]/30">
+              Birds of a feather
+            </span>
+            <span>we should stick together</span>
+          </div>
+
+          <div
+            className="whitespace-nowrap flex items-center gap-6 text-2xl sm:text-5xl font-black tracking-tight text-white/[0.05]"
+            style={{ animation: 'cloxKineticDriftRev 22s ease-in-out infinite' }}
+          >
+            <span>Now he&apos;s thinkin&apos; &apos;bout me</span>
+            <span className="px-3 py-0.5 rounded-xl bg-[#99FFE4]/10 text-[#99FFE4]/30 border border-[#99FFE4]/20">
+              that&apos;s that me espresso
+            </span>
+            <span>every night, oh</span>
+          </div>
+
+          <div
+            className="whitespace-nowrap flex items-center gap-6 text-xl sm:text-4xl font-black tracking-tight text-white/[0.05]"
+            style={{ animation: 'cloxKineticDrift 20s ease-in-out infinite' }}
+          >
+            <span>Look what you&apos;ve done</span>
+            <span className="px-3 py-0.5 rounded-xl bg-[#0033FF]/20 text-white/25 border border-[#0033FF]/25">
+              Starboy
+            </span>
+            <span>I&apos;m a motherfuckin&apos; starboy</span>
+          </div>
+        </div>
+
+        {/* Floating Song Artwork Cards on Left & Right Flanks */}
+        <div className="hidden sm:block max-w-6xl mx-auto relative h-full">
+          {/* Top-Left Song Card */}
+          <div
+            className="absolute top-28 left-2 lg:left-6 w-32 lg:w-40 rounded-2xl p-2 bg-[#0D0F18]/75 border border-[#0033FF]/30 backdrop-blur-md opacity-35 shadow-[0_20px_50px_rgba(0,0,0,0.7)]"
+            style={{ animation: 'cloxFloatSlow 7s ease-in-out infinite' }}
+          >
+            <img
+              src={PREVIEW_TRACKS[1].art}
+              alt={PREVIEW_TRACKS[1].title}
+              className="w-full aspect-square rounded-xl object-cover mb-1.5"
+            />
+            <div className="text-[10px] font-bold text-white truncate">
+              {PREVIEW_TRACKS[1].title}
+            </div>
+            <div className="text-[9px] text-[#99FFE4]/80 truncate">
+              {PREVIEW_TRACKS[1].artist}
+            </div>
+          </div>
+
+          {/* Bottom-Left Song Card */}
+          <div
+            className="hidden md:block absolute top-[350px] left-10 lg:left-16 w-28 lg:w-32 rounded-2xl p-2 bg-[#0D0F18]/70 border border-white/10 backdrop-blur-md opacity-25 shadow-[0_20px_50px_rgba(0,0,0,0.7)]"
+            style={{ animation: 'cloxFloatAlt 8.5s ease-in-out infinite' }}
+          >
+            <img
+              src={PREVIEW_TRACKS[0].art}
+              alt={PREVIEW_TRACKS[0].title}
+              className="w-full aspect-square rounded-xl object-cover mb-1.5"
+            />
+            <div className="text-[10px] font-bold text-white truncate">
+              {PREVIEW_TRACKS[0].title}
+            </div>
+            <div className="text-[9px] text-[#8F8F99] truncate">
+              {PREVIEW_TRACKS[0].artist}
+            </div>
+          </div>
+
+          {/* Top-Right Song Card */}
+          <div
+            className="absolute top-28 right-2 lg:right-6 w-32 lg:w-40 rounded-2xl p-2 bg-[#0D0F18]/75 border border-[#99FFE4]/25 backdrop-blur-md opacity-35 shadow-[0_20px_50px_rgba(0,0,0,0.7)]"
+            style={{ animation: 'cloxFloatAlt 7.5s ease-in-out infinite' }}
+          >
+            <img
+              src={PREVIEW_TRACKS[2].art}
+              alt={PREVIEW_TRACKS[2].title}
+              className="w-full aspect-square rounded-xl object-cover mb-1.5"
+            />
+            <div className="text-[10px] font-bold text-white truncate">
+              {PREVIEW_TRACKS[2].title}
+            </div>
+            <div className="text-[9px] text-[#99FFE4]/80 truncate">
+              {PREVIEW_TRACKS[2].artist}
+            </div>
+          </div>
+
+          {/* Bottom-Right Song Card */}
+          <div
+            className="hidden md:block absolute top-[350px] right-10 lg:right-16 w-28 lg:w-32 rounded-2xl p-2 bg-[#0D0F18]/70 border border-[#0033FF]/25 backdrop-blur-md opacity-25 shadow-[0_20px_50px_rgba(0,0,0,0.7)]"
+            style={{ animation: 'cloxFloatSlow 9s ease-in-out infinite' }}
+          >
+            <img
+              src={PREVIEW_TRACKS[3].art}
+              alt={PREVIEW_TRACKS[3].title}
+              className="w-full aspect-square rounded-xl object-cover mb-1.5"
+            />
+            <div className="text-[10px] font-bold text-white truncate">
+              {PREVIEW_TRACKS[3].title}
+            </div>
+            <div className="text-[9px] text-[#8F8F99] truncate">
+              {PREVIEW_TRACKS[3].artist}
+            </div>
+          </div>
+        </div>
+
+        {/* Kinetic Energy Frequency Bars */}
+        <div
+          className="absolute top-[430px] sm:top-[485px] left-1/2 -translate-x-1/2 flex items-end justify-center gap-1.5 sm:gap-2 h-16 opacity-35"
+          style={{
+            maskImage: 'linear-gradient(90deg, transparent 0%, black 20%, black 80%, transparent 100%)',
+            WebkitMaskImage:
+              'linear-gradient(90deg, transparent 0%, black 20%, black 80%, transparent 100%)',
+          }}
+        >
+          {[
+            26, 44, 62, 34, 78, 52, 92, 48, 70, 96, 56, 84, 42, 88, 64, 94, 50,
+            76, 38, 82, 54, 68, 36, 48,
+          ].map((h, i) => (
+            <span
+              key={i}
+              className="w-1 sm:w-1.5 rounded-full origin-bottom"
+              style={{
+                height: `${h}%`,
+                background:
+                  i % 3 === 0
+                    ? 'linear-gradient(to top, #0033FF, #99FFE4)'
+                    : 'linear-gradient(to top, #0033FF, #668CFF)',
+                animation: `cloxPulseBar ${1.1 + (i % 5) * 0.22}s ease-in-out ${(i % 7) * 0.12}s infinite`,
+              }}
+            />
+          ))}
+        </div>
+
+        {/* Subtle Grid Overlay */}
+        <div
+          className="absolute inset-0 opacity-[0.14]"
           style={{
             backgroundImage:
               'linear-gradient(to right, rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.04) 1px, transparent 1px)',
