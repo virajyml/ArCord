@@ -37,7 +37,7 @@ type Props = {
   className?: string;
 };
 
-const SEG = 24; // strips per card, so the curl reads as one smooth bend
+const SEG = 10; // strips per card, balanced for smooth curl and 60fps performance
 const HALF = SEG / 2;
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const smooth = (t: number) => t * t * (3 - 2 * t);
@@ -140,7 +140,7 @@ export function CardDeal({
   columns = 2,
   aspect = 0.6,
   radius = 24,
-  length = 3.2,
+  length = 2.3,
   tint = "#0033FF",
   tintInk = "#ffffff",
   curl = 100,
@@ -367,6 +367,7 @@ export function CardDeal({
         className="sticky top-0 h-[100svh] overflow-hidden"
         style={
           {
+            contain: "layout style",
             "--tint": tint,
             "--tint-ink": tintInk,
             "--shade": "#040a26",

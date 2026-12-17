@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { ArrowLeft, Download, Home, Play, Share, X } from 'lucide-react';
 import { usePWAInstall, type DetectedPlatform } from '@/hooks/usePWAInstall';
 import { DownloadShowcase } from '@/components/ui/download-options-section';
+import { FooterWordmark } from '@/components/ui/prestige-footer-wordmark';
 
 interface DownloadPageProps {
   onBackToLanding: () => void;
@@ -127,6 +128,43 @@ export const DownloadPage: React.FC<DownloadPageProps> = ({
           </div>
         )}
       </main>
+
+      <FooterWordmark
+        groups={[
+          {
+            title: 'Product',
+            links: [
+              { label: 'Overview', href: '#overview', onClick: onBackToLanding },
+              { label: 'Web Player', href: '#player', onClick: onOpenPlayer },
+              { label: 'Kinetic Stage', href: '#player', badge: 'Live', onClick: onOpenPlayer },
+            ],
+          },
+          {
+            title: 'Platforms',
+            links: [
+              { label: 'Windows & Mac', href: '#desktop' },
+              { label: 'iPhone & iPad', href: '#mobile' },
+              { label: 'Android App', href: '#mobile' },
+            ],
+          },
+          {
+            title: 'Experience',
+            links: [
+              { label: '320kbps Audio', href: '#player', onClick: onOpenPlayer },
+              { label: 'Synced Lyrics', href: '#player', onClick: onOpenPlayer },
+              { label: 'Offline Shell', href: '#mobile' },
+            ],
+          },
+          {
+            title: 'Legal',
+            links: [
+              { label: 'Privacy', href: '#' },
+              { label: 'Terms', href: '#' },
+              { label: 'Zero Ads', href: '#' },
+            ],
+          },
+        ]}
+      />
     </div>
   );
 };

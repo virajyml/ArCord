@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { CardDeal, type DealCard } from '@/components/ui/card-deal';
 import { DownloadShowcase } from '@/components/ui/download-options-section';
+import { FooterWordmark } from '@/components/ui/prestige-footer-wordmark';
 import { usePWAInstall } from '@/hooks/usePWAInstall';
 
 interface LandingPageProps {
@@ -767,19 +768,45 @@ export const LandingPage: React.FC<LandingPageProps> = ({
       </CardDeal>
 
       {/* Footer */}
-      <footer className="border-t border-white/[0.06] pt-8 pb-12 px-5 sm:px-8">
-        <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#71717A]">
-          <span>CLOX — NO ADS JUST MUSIC</span>
-          <div className="flex items-center gap-6">
-            <button onClick={onOpenPlayer} className="hover:text-white transition-colors">
-              Web Player
-            </button>
-            <button onClick={onOpenDownload} className="hover:text-white transition-colors">
-              Download
-            </button>
-          </div>
-        </div>
-      </footer>
+      <FooterWordmark
+        groups={[
+          {
+            title: 'Product',
+            links: [
+              { label: 'Web Player', href: '#player', onClick: onOpenPlayer },
+              { label: 'Downloads', href: '#downloads', onClick: onOpenDownload },
+              { label: 'Kinetic Stage', href: '#inside-clox', badge: 'Live', onClick: onOpenPlayer },
+              { label: '320kbps Audio', href: '#inside-clox', onClick: onOpenPlayer },
+            ],
+          },
+          {
+            title: 'Platforms',
+            links: [
+              { label: 'Windows & Mac', href: '#downloads', onClick: onOpenDownload },
+              { label: 'iPhone & iPad', href: '#downloads', onClick: onOpenDownload },
+              { label: 'Android App', href: '#downloads', onClick: onOpenDownload },
+              { label: 'Browser Player', href: '#player', onClick: onOpenPlayer },
+            ],
+          },
+          {
+            title: 'Experience',
+            links: [
+              { label: 'Synced Lyrics', href: '#inside-clox', onClick: onOpenPlayer },
+              { label: 'Smart Queue', href: '#player', onClick: onOpenPlayer },
+              { label: 'Liked Songs', href: '#player', onClick: onOpenPlayer },
+              { label: 'Playlists', href: '#player', onClick: onOpenPlayer },
+            ],
+          },
+          {
+            title: 'Legal',
+            links: [
+              { label: 'Privacy', href: '#' },
+              { label: 'Terms', href: '#' },
+              { label: 'Zero Ads', href: '#' },
+            ],
+          },
+        ]}
+      />
     </div>
   );
 };
