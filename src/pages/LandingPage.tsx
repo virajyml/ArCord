@@ -43,11 +43,42 @@ export const LandingPage: React.FC<LandingPageProps> = ({
   onOpenDownload,
 }) => {
   const [previewTab, setPreviewTab] = useState<'discover' | 'kinetic'>('discover');
+  const [selectedTrackIdx, setSelectedTrackIdx] = useState<number>(1);
+  const activePreviewTrack = PREVIEW_TRACKS[selectedTrackIdx] ?? PREVIEW_TRACKS[1];
 
   return (
-    <div className="min-h-screen bg-[#070709] text-[#F4F4F5] font-['Plus_Jakarta_Sans'] antialiased selection:bg-[#0033FF]/30 selection:text-[#99FFE4]">
+    <div className="relative min-h-screen overflow-x-clip bg-[#070709] text-[#F4F4F5] font-['Plus_Jakarta_Sans'] antialiased selection:bg-[#0033FF]/35 selection:text-[#99FFE4]">
+      {/* Atmospheric Obsidian + Electric Cobalt + Mint Shade Backdrop */}
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-[760px] overflow-hidden">
+        <div
+          className="absolute -top-44 left-1/2 -translate-x-1/2 w-[980px] h-[520px] rounded-full opacity-55 blur-[130px]"
+          style={{
+            background:
+              'radial-gradient(circle at 50% 40%, rgba(0, 51, 255, 0.55) 0%, rgba(0, 51, 255, 0.16) 45%, transparent 75%)',
+          }}
+        />
+        <div
+          className="absolute top-28 left-1/2 -translate-x-[15%] w-[520px] h-[300px] rounded-full opacity-25 blur-[120px]"
+          style={{
+            background:
+              'radial-gradient(circle, rgba(153, 255, 228, 0.35) 0%, transparent 70%)',
+          }}
+        />
+        <div
+          className="absolute inset-0 opacity-[0.18]"
+          style={{
+            backgroundImage:
+              'linear-gradient(to right, rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.04) 1px, transparent 1px)',
+            backgroundSize: '64px 64px',
+            maskImage: 'radial-gradient(ellipse 75% 60% at 50% 25%, black 20%, transparent 80%)',
+            WebkitMaskImage:
+              'radial-gradient(ellipse 75% 60% at 50% 25%, black 20%, transparent 80%)',
+          }}
+        />
+      </div>
+
       {/* Minimal Top Navigation */}
-      <header className="sticky top-0 z-40 border-b border-white/[0.06] bg-[#070709]/90 backdrop-blur-xl">
+      <header className="sticky top-0 z-40 border-b border-white/[0.07] bg-[#070709]/80 backdrop-blur-xl">
         <div className="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <svg viewBox="0 0 210 62" className="h-6 w-auto" fill="none">
@@ -74,16 +105,16 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             </svg>
           </div>
 
-          <nav className="flex items-center gap-2 sm:gap-4">
+          <nav className="flex items-center gap-2 sm:gap-3">
             <button
               onClick={onOpenPlayer}
-              className="px-3 py-1.5 text-xs sm:text-sm font-medium text-[#A1A1AA] hover:text-white transition-colors"
+              className="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium text-[#A1A1AA] hover:text-white hover:bg-white/[0.05] transition-colors"
             >
               Web Player
             </button>
             <button
               onClick={onOpenDownload}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white hover:bg-zinc-200 text-black text-xs sm:text-sm font-bold transition-all active:scale-95"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#0033FF] hover:bg-[#1947FF] text-white text-xs sm:text-sm font-bold shadow-[0_0_24px_rgba(0,51,255,0.45)] transition-all active:scale-95"
             >
               <span>Get the App</span>
             </button>
@@ -92,35 +123,39 @@ export const LandingPage: React.FC<LandingPageProps> = ({
       </header>
 
       {/* Main Content */}
-      <main className="max-w-6xl mx-auto px-5 sm:px-8 pt-14 sm:pt-24 pb-24 space-y-20 sm:space-y-28">
-        {/* Hero Section (Restrained Apple-style editorial hierarchy, no AI badge pills) */}
+      <main className="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 pt-12 sm:pt-20 pb-24 space-y-16 sm:space-y-24">
+        {/* Hero Section */}
         <section className="max-w-3xl mx-auto text-center space-y-6">
-          <p className="text-xs uppercase tracking-[0.24em] text-[#71717A] font-semibold">
-            No Ads. Just Music.
-          </p>
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#0F1220]/90 border border-[#0033FF]/35 text-[11px] uppercase tracking-[0.22em] text-[#99FFE4] font-semibold shadow-[0_0_20px_rgba(0,51,255,0.18)]">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#99FFE4]" />
+            <span>No Ads. Just Music.</span>
+          </div>
 
-          <h1 className="text-4xl sm:text-6xl md:text-[68px] font-black tracking-[-0.035em] text-white leading-[1.02]">
-            Pure listening, in your browser or on your device.
+          <h1 className="text-[38px] sm:text-6xl md:text-[70px] font-black tracking-[-0.038em] leading-[1.02] text-white">
+            Pure listening,{' '}
+            <span className="bg-gradient-to-r from-white via-[#B8CCFF] to-[#99FFE4] bg-clip-text text-transparent">
+              everywhere you play.
+            </span>
           </h1>
 
-          <p className="text-sm sm:text-lg text-[#8F8F99] max-w-xl mx-auto leading-relaxed font-normal">
-            Stream 320kbps audio with kinetic synced lyrics straight from the web, or install Clox for desktop and mobile.
+          <p className="text-sm sm:text-lg text-[#9A9AA6] max-w-xl mx-auto leading-relaxed font-normal">
+            Stream 320kbps audio with kinetic synced lyrics straight from your browser, or install Clox as a lightweight app on mobile and desktop.
           </p>
 
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-3">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
             <button
               onClick={onOpenDownload}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-white hover:bg-zinc-200 text-black font-bold text-sm transition-all active:scale-95"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#0033FF] hover:bg-[#1947FF] text-white font-bold text-sm shadow-[0_10px_34px_rgba(0,51,255,0.45)] transition-all active:scale-95"
             >
               <Download className="w-4 h-4" />
-              <span>Download Now</span>
+              <span>Install App</span>
             </button>
 
             <button
               onClick={onOpenPlayer}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#121216] hover:bg-[#19191F] text-white font-semibold text-sm border border-white/10 transition-all active:scale-95"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#111218]/90 hover:bg-[#171923] text-white font-semibold text-sm border border-white/15 hover:border-[#99FFE4]/40 transition-all active:scale-95"
             >
-              <Play className="w-4 h-4 fill-white" />
+              <Play className="w-4 h-4 fill-[#99FFE4] text-[#99FFE4]" />
               <span>Listen in Browser</span>
             </button>
           </div>
@@ -163,19 +198,27 @@ export const LandingPage: React.FC<LandingPageProps> = ({
           </div>
 
           {/* Product Window Frame */}
-          <div className="rounded-2xl overflow-hidden border border-white/10 bg-[#09090B] shadow-[0_32px_100px_rgba(0,0,0,0.9)]">
-            <div className="h-10 px-4 bg-[#0D0D10] border-b border-white/[0.06] flex items-center justify-between">
+          <div className="relative">
+            <div
+              className="pointer-events-none absolute -inset-px rounded-2xl opacity-60"
+              style={{
+                background:
+                  'linear-gradient(135deg, rgba(0, 51, 255, 0.45) 0%, rgba(255, 255, 255, 0.08) 45%, rgba(153, 255, 228, 0.25) 100%)',
+              }}
+            />
+            <div className="relative rounded-2xl overflow-hidden bg-[#09090B] shadow-[0_32px_100px_rgba(0,0,0,0.92),0_0_60px_rgba(0,51,255,0.14)]">
+            <div className="h-10 px-4 bg-[#0D0D12] border-b border-white/[0.07] flex items-center justify-between">
               <div className="flex items-center gap-1.5">
                 <span className="w-2.5 h-2.5 rounded-full bg-white/15" />
                 <span className="w-2.5 h-2.5 rounded-full bg-white/15" />
                 <span className="w-2.5 h-2.5 rounded-full bg-white/15" />
               </div>
-              <span className="text-[11px] font-mono text-[#71717A]">
+              <span className="text-[11px] font-mono text-[#8F8F99]">
                 clox.app
               </span>
               <button
                 onClick={onOpenPlayer}
-                className="inline-flex items-center gap-1 text-[11px] font-semibold text-white/80 hover:text-white transition-colors"
+                className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#99FFE4] hover:text-white transition-colors"
               >
                 <span>Open</span>
                 <ArrowRight className="w-3 h-3" />
@@ -264,37 +307,52 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                         </button>
                       </div>
                       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                        {PREVIEW_TRACKS.map((t, idx) => (
-                          <div
-                            key={t.title}
-                            onClick={onOpenPlayer}
-                            className={`group p-2.5 rounded-lg bg-[#121215] hover:bg-[#19191E] cursor-pointer transition-colors ${
-                              idx >= 2 ? 'hidden sm:block' : ''
-                            }`}
-                          >
-                            <div className="relative aspect-square rounded-md overflow-hidden bg-[#18181B] mb-2">
-                              <img
-                                src={t.art}
-                                alt={t.title}
-                                onError={(e) => {
-                                  (e.currentTarget as HTMLImageElement).src = '/favicon.svg';
-                                }}
-                                className="w-full h-full object-cover"
-                              />
-                              <div className="absolute left-2 bottom-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                                <div className="w-8 h-8 rounded-full bg-white text-black flex items-center justify-center shadow-lg">
-                                  <Play className="w-3.5 h-3.5 fill-black ml-0.5" />
-                                </div>
+                        {PREVIEW_TRACKS.map((t, idx) => {
+                          const isSelected = idx === selectedTrackIdx;
+                          return (
+                            <div
+                              key={t.title}
+                              onClick={() => setSelectedTrackIdx(idx)}
+                              className={`group p-2.5 rounded-lg cursor-pointer transition-all border ${
+                                isSelected
+                                  ? 'bg-[#151824] border-[#0033FF]/55 shadow-[0_0_20px_rgba(0,51,255,0.16)]'
+                                  : 'bg-[#121215] border-transparent hover:bg-[#19191E] hover:border-white/10'
+                              } ${idx >= 2 ? 'hidden sm:block' : ''}`}
+                            >
+                              <div className="relative aspect-square rounded-md overflow-hidden bg-[#18181B] mb-2">
+                                <img
+                                  src={t.art}
+                                  alt={t.title}
+                                  onError={(e) => {
+                                    (e.currentTarget as HTMLImageElement).src = '/favicon.svg';
+                                  }}
+                                  className="w-full h-full object-cover"
+                                />
+                                <button
+                                  type="button"
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    onOpenPlayer();
+                                  }}
+                                  className={`absolute left-2 bottom-2 transition-opacity ${
+                                    isSelected ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'
+                                  }`}
+                                  aria-label={`Play ${t.title}`}
+                                >
+                                  <div className="w-8 h-8 rounded-full bg-[#0033FF] text-white flex items-center justify-center shadow-lg">
+                                    <Play className="w-3.5 h-3.5 fill-white ml-0.5" />
+                                  </div>
+                                </button>
+                              </div>
+                              <div className="text-xs font-semibold text-white truncate">
+                                {t.title}
+                              </div>
+                              <div className="text-[11px] text-[#8F8F99] truncate">
+                                {t.artist}
                               </div>
                             </div>
-                            <div className="text-xs font-semibold text-white truncate">
-                              {t.title}
-                            </div>
-                            <div className="text-[11px] text-[#8F8F99] truncate">
-                              {t.artist}
-                            </div>
-                          </div>
-                        ))}
+                          );
+                        })}
                       </div>
                     </div>
                   </div>
@@ -303,27 +361,30 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 <div className="h-14 px-4 bg-black border-t border-white/[0.06] flex items-center justify-between">
                   <div className="flex items-center gap-2.5 min-w-0">
                     <img
-                      src={PREVIEW_TRACKS[1].art}
-                      alt={PREVIEW_TRACKS[1].title}
+                      src={activePreviewTrack.art}
+                      alt={activePreviewTrack.title}
+                      onError={(e) => {
+                        (e.currentTarget as HTMLImageElement).src = '/favicon.svg';
+                      }}
                       className="w-9 h-9 rounded object-cover"
                     />
                     <div className="min-w-0">
                       <div className="text-xs font-semibold text-white truncate">
-                        {PREVIEW_TRACKS[1].title}
+                        {activePreviewTrack.title}
                       </div>
                       <div className="text-[10px] text-[#8F8F99] truncate">
-                        {PREVIEW_TRACKS[1].artist}
+                        {activePreviewTrack.artist}
                       </div>
                     </div>
                   </div>
                   <button
                     onClick={onOpenPlayer}
-                    className="w-8 h-8 rounded-full bg-white text-black flex items-center justify-center hover:scale-105 transition-transform"
+                    className="w-8 h-8 rounded-full bg-[#0033FF] text-white flex items-center justify-center hover:scale-105 shadow-[0_0_18px_rgba(0,51,255,0.45)] transition-transform"
                     title="Open Player"
                   >
-                    <Play className="w-3.5 h-3.5 fill-black ml-0.5" />
+                    <Play className="w-3.5 h-3.5 fill-white ml-0.5" />
                   </button>
-                  <div className="hidden sm:block text-[11px] font-mono text-[#8F8F99]">
+                  <div className="hidden sm:block text-[11px] font-mono text-[#99FFE4]">
                     320k
                   </div>
                 </div>
@@ -342,57 +403,61 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 <div className="w-full max-w-3xl grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
                   <div className="md:col-span-5 flex flex-col items-center text-center">
                     <img
-                      src={PREVIEW_TRACKS[1].art}
-                      alt={PREVIEW_TRACKS[1].title}
+                      src={activePreviewTrack.art}
+                      alt={activePreviewTrack.title}
+                      onError={(e) => {
+                        (e.currentTarget as HTMLImageElement).src = '/favicon.svg';
+                      }}
                       className="w-48 h-48 sm:w-56 sm:h-56 rounded-2xl object-cover shadow-2xl border border-white/15 mb-4"
                     />
                     <div className="text-lg font-black text-white">
-                      {PREVIEW_TRACKS[1].title}
+                      {activePreviewTrack.title}
                     </div>
-                    <div className="text-xs text-white/65">Billie Eilish</div>
+                    <div className="text-xs text-white/65">{activePreviewTrack.artist}</div>
                   </div>
                   <div className="md:col-span-7 flex flex-col items-center md:items-start text-center md:text-left space-y-3">
                     <span className="text-sm font-bold text-white/30">
                       And if I&apos;m turnin&apos; blue, please don&apos;t save me
                     </span>
                     <div className="flex flex-wrap justify-center md:justify-start gap-2.5">
-                      <span className="px-3 py-1 rounded-lg bg-[#0033FF] text-white text-2xl sm:text-4xl font-black">
+                      <span className="px-3 py-1 rounded-lg bg-[#0033FF] text-white text-2xl sm:text-4xl font-black shadow-[0_0_24px_rgba(0,51,255,0.5)]">
                         Birds
                       </span>
                       <span className="text-white text-2xl sm:text-4xl font-black">
                         of a feather
                       </span>
                     </div>
-                    <span className="text-sm font-bold text-white/45">
+                    <span className="text-sm font-bold text-[#99FFE4]/70">
                       we should stick together, I know
                     </span>
                   </div>
                 </div>
               </div>
             )}
+            </div>
           </div>
         </section>
 
-        {/* Editorial Spec Strip (clean typographic grid, zero AI SaaS icon-boxes) */}
-        <section className="grid grid-cols-1 md:grid-cols-3 gap-8 border-t border-white/[0.08] pt-12">
-          <div className="space-y-2">
-            <span className="text-xs font-mono text-[#71717A]">01</span>
+        {/* Editorial Spec Strip */}
+        <section className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
+          <div className="rounded-2xl bg-[#0C0D12]/90 border border-white/[0.08] hover:border-[#0033FF]/45 p-6 space-y-2.5 transition-colors">
+            <span className="inline-block text-xs font-mono font-semibold text-[#99FFE4]">01</span>
             <h3 className="text-base font-bold text-white">Browser &amp; Offline</h3>
             <p className="text-xs sm:text-sm text-[#8F8F99] leading-relaxed">
               Listen instantly in your browser or install Clox on Windows, macOS, Android, and iOS with an offline-ready app shell.
             </p>
           </div>
 
-          <div className="space-y-2">
-            <span className="text-xs font-mono text-[#71717A]">02</span>
+          <div className="rounded-2xl bg-[#0C0D12]/90 border border-white/[0.08] hover:border-[#0033FF]/45 p-6 space-y-2.5 transition-colors">
+            <span className="inline-block text-xs font-mono font-semibold text-[#668CFF]">02</span>
             <h3 className="text-base font-bold text-white">320kbps &amp; Gapless</h3>
             <p className="text-xs sm:text-sm text-[#8F8F99] leading-relaxed">
               Adaptive bitrate streaming, next-track pre-buffering, and smart vibe autoplay that keeps the music moving.
             </p>
           </div>
 
-          <div className="space-y-2">
-            <span className="text-xs font-mono text-[#71717A]">03</span>
+          <div className="rounded-2xl bg-[#0C0D12]/90 border border-white/[0.08] hover:border-[#0033FF]/45 p-6 space-y-2.5 transition-colors">
+            <span className="inline-block text-xs font-mono font-semibold text-[#99FFE4]">03</span>
             <h3 className="text-base font-bold text-white">Kinetic Lyrics</h3>
             <p className="text-xs sm:text-sm text-[#8F8F99] leading-relaxed">
               Word-by-word kinetic stage typography, synced scroll lyrics, and dynamic song-matched edge glow.
