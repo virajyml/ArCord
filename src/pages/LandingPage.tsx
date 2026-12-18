@@ -377,12 +377,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
       {/* Main Content */}
       <main className="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 pt-12 sm:pt-20 pb-10 space-y-16 sm:space-y-24">
         {/* Hero Section */}
-        <section className="max-w-3xl mx-auto text-center space-y-6">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#0F1220]/90 border border-[#0033FF]/35 text-[11px] uppercase tracking-[0.22em] text-[#99FFE4] font-semibold shadow-[0_0_20px_rgba(0,51,255,0.18)]">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#99FFE4]" />
-            <span>No Ads. Just Music.</span>
-          </div>
-
+        <section className="max-w-3xl mx-auto text-center space-y-6 pt-4">
           <h1 className="text-[38px] sm:text-6xl md:text-[70px] font-black tracking-[-0.038em] leading-[1.02] text-white">
             Pure listening,{' '}
             <span className="bg-gradient-to-r from-white via-[#B8CCFF] to-[#99FFE4] bg-clip-text text-transparent">
