@@ -110,7 +110,9 @@ export const Search: React.FC<SearchProps> = ({ initialQuery = '', onSelectArtis
     setLoading(true);
     const timer = setTimeout(async () => {
       try {
-        let tracks = await musicEngine.searchTracks(trimmed, 1, 25);
+        let tracks = musicEngine.isGenreName(trimmed)
+          ? await musicEngine.searchGenreTracks(trimmed)
+          : await musicEngine.searchTracks(trimmed, 1, 25);
         // If compilation duplicates collapsed results to just a few tracks, enrich with more songs by the top artist
         if (tracks.length > 0 && tracks.length < 6) {
           const primaryArtist = tracks[0].artist.split(',')[0].trim();

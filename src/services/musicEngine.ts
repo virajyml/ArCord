@@ -185,6 +185,25 @@ function getRelatedArtists(artistName: string): string[] {
   return [];
 }
 
+const GENRE_SEEDS: Record<string, string[]> = {
+  rock: ['Queen', 'Arctic Monkeys', 'Linkin Park', 'Nirvana'],
+  electronic: ['Daft Punk', 'Fred again', 'Calvin Harris', 'Disclosure'],
+  alternative: ['Radiohead', 'Tame Impala', 'Gorillaz', 'The Neighbourhood'],
+  pop: ['Sabrina Carpenter', 'Billie Eilish', 'Dua Lipa', 'The Weeknd'],
+  indie: ['Cigarettes After Sex', 'Clairo', 'Mac DeMarco', 'Vance Joy'],
+  metal: ['Metallica', 'Slipknot', 'System Of A Down', 'Avenged Sevenfold'],
+  jazz: ['Frank Sinatra', 'Norah Jones', 'Laufey', 'Miles Davis'],
+  ambient: ['Ludovico Einaudi', 'Max Richter', 'Brian Eno', 'Olafur Arnalds'],
+  folk: ['Noah Kahan', 'Hozier', 'Fleet Foxes', 'The Lumineers'],
+  punk: ['Green Day', 'Blink-182', 'Paramore', 'My Chemical Romance'],
+  'hard rock': ['AC/DC', 'Guns N Roses', 'Foo Fighters', 'Led Zeppelin'],
+  'black metal': ['Metallica', 'Bring Me The Horizon', 'Deftones', 'Tool'],
+  'singer & songwriter': ['Ed Sheeran', 'Taylor Swift', 'John Mayer', 'Adele'],
+  dance: ['David Guetta', 'Avicii', 'Tiesto', 'Swedish House Mafia'],
+  'death metal': ['Slipknot', 'Korn', 'Lamb of God', 'Gojira'],
+  'hip-hop': ['Kendrick Lamar', 'Drake', 'Travis Scott', 'Eminem'],
+};
+
 export const musicEngine = {
   /**
    * Fetch diverse tracks across multiple queries guaranteeing 1 track per artist
@@ -238,6 +257,48 @@ export const musicEngine = {
           t.artist.toLowerCase().includes(trimmed.toLowerCase()) ||
           t.album.toLowerCase().includes(trimmed.toLowerCase())
       );
+    }
+  },
+
+  /**
+   * Check if a query matches one of the curated genres/niches
+   */
+  isGenreName(query: string): boolean {
+    const key = query.trim().toLowerCase();
+    return key in GENRE_SEEDS;
+  },
+
+  /**
+   * Fetch real tracks belonging to a genre/niche instead of literal title matches
+   */
+  async searchGenreTracks(genreName: string): Promise<Track[]> {
+    const key = genreName.trim().toLowerCase();
+    const seeds = GENRE_SEEDS[key];
+    if (!seeds) return this.searchTracks(genreName, 1, 25);
+
+    const cacheKey = `genre_${key}`;
+    const cached = getCached<Track[]>(cacheKey);
+    if (cached && cached.length > 0) return cached;
+
+    try {
+      const batches = await Promise.all(
+        seeds.map((artist) => this.searchTracks(artist, 1, 6))
+      );
+      const interleaved: Track[] = [];
+      const maxLen = Math.max(...batches.map((b) => b.length), 0);
+      for (let i = 0; i < maxLen; i++) {
+        for (const batch of batches) {
+          if (batch[i]) interleaved.push(batch[i]);
+        }
+      }
+      const results = deduplicateTracks(interleaved).slice(0, 24);
+      if (results.length > 0) {
+        setCached(cacheKey, results, 900);
+        return results;
+      }
+      return this.searchTracks(genreName, 1, 25);
+    } catch {
+      return this.searchTracks(genreName, 1, 25);
     }
   },
 
