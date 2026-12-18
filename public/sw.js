@@ -1,9 +1,10 @@
-const CACHE_NAME = 'clox-app-shell-v2';
+const CACHE_NAME = 'clox-app-shell-v3';
 const SHELL_ASSETS = [
   '/',
   '/index.html',
-  '/manifest.json',
   '/favicon.svg',
+  '/icon-192.png',
+  '/icon-512.png',
   '/clox-logo.svg',
   '/hero-christmas.jpg',
 ];
@@ -31,9 +32,10 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
 
   const url = new URL(request.url);
-  // Never intercept API calls, large binary downloads (.apk), or external origins
+  // Never intercept API calls, manifest.json, large binary downloads, or external origins
   if (
     url.pathname.startsWith('/api/') ||
+    url.pathname === '/manifest.json' ||
     url.pathname.startsWith('/downloads/') ||
     url.pathname.endsWith('.apk') ||
     url.origin !== self.location.origin

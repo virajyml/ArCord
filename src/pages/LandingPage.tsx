@@ -7,13 +7,12 @@ import {
   Search,
   Library,
   Heart,
-  Share,
-  X,
 } from 'lucide-react';
 import { CardDeal, type DealCard } from '@/components/ui/card-deal';
 import { DownloadShowcase } from '@/components/ui/download-options-section';
 import { FooterWordmark } from '@/components/ui/prestige-footer-wordmark';
 import { LegalModal, type LegalTab } from '@/components/LegalModal';
+import { InstallGuideModal } from '@/components/InstallGuideModal';
 import { usePWAInstall } from '@/hooks/usePWAInstall';
 
 interface LandingPageProps {
@@ -694,42 +693,6 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             detectedPlatform={platform}
             isInstalled={isInstalled}
           />
-
-          {guideMode !== 'none' && (
-            <div className="max-w-xl mx-auto p-4 rounded-2xl bg-[#111116] border border-white/15 flex items-start justify-between gap-4">
-              <div className="text-xs text-[#D4D4D8] space-y-1 leading-relaxed">
-                <div className="font-semibold text-white flex items-center gap-1.5">
-                  <Share className="w-3.5 h-3.5 text-[#99FFE4]" />
-                  <span>
-                    {guideMode === 'desktop' ? 'Install Desktop App' : 'Install Mobile Web App'}
-                  </span>
-                </div>
-                {guideMode === 'desktop' ? (
-                  <p>
-                    {platform === 'mac'
-                      ? 'In Brave, Chrome, or Edge click the Install icon in the address bar (or Menu → Save and share → Install Clox). In Safari choose File → Add to Dock.'
-                      : 'In Brave, Chrome, or Edge, click the Install Clox icon on the right side of your address bar (or Menu → Cast, save, and share → Install Clox).'}
-                  </p>
-                ) : platform === 'ios' ? (
-                  <p>
-                    In Safari, tap the <strong>Share</strong> button at the bottom and choose{' '}
-                    <strong>Add to Home Screen</strong>.
-                  </p>
-                ) : (
-                  <p>
-                    Open your browser menu (<strong>⋮</strong>) and tap{' '}
-                    <strong>Install app</strong> or <strong>Add to Home screen</strong>.
-                  </p>
-                )}
-              </div>
-              <button
-                onClick={() => setGuideMode('none')}
-                className="p-1 text-[#71717A] hover:text-white shrink-0"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-          )}
         </section>
       </main>
 
@@ -809,6 +772,13 @@ export const LandingPage: React.FC<LandingPageProps> = ({
         openTab={legalTab}
         onSelectTab={(tab) => setLegalTab(tab)}
         onClose={() => setLegalTab(null)}
+      />
+
+      <InstallGuideModal
+        mode={guideMode}
+        platform={platform}
+        onClose={() => setGuideMode('none')}
+        onOpenPlayer={onOpenPlayer}
       />
     </div>
   );
