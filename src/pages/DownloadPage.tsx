@@ -3,6 +3,7 @@ import { ArrowLeft, Download, Home, Play, Share, X } from 'lucide-react';
 import { usePWAInstall, type DetectedPlatform } from '@/hooks/usePWAInstall';
 import { DownloadShowcase } from '@/components/ui/download-options-section';
 import { FooterWordmark } from '@/components/ui/prestige-footer-wordmark';
+import { LegalModal, type LegalTab } from '@/components/LegalModal';
 
 interface DownloadPageProps {
   onBackToLanding: () => void;
@@ -23,6 +24,7 @@ export const DownloadPage: React.FC<DownloadPageProps> = ({
 }) => {
   const { platform, isInstalled, promptInstall } = usePWAInstall();
   const [guideMode, setGuideMode] = useState<'none' | 'desktop' | 'mobile'>('none');
+  const [legalTab, setLegalTab] = useState<LegalTab | null>(null);
 
   const handleInstallDesktop = async () => {
     const outcome = await promptInstall();
@@ -158,12 +160,18 @@ export const DownloadPage: React.FC<DownloadPageProps> = ({
           {
             title: 'Legal',
             links: [
-              { label: 'Privacy', href: '#' },
-              { label: 'Terms', href: '#' },
-              { label: 'Zero Ads', href: '#' },
+              { label: 'Privacy Policy', href: '#privacy', onClick: () => setLegalTab('privacy') },
+              { label: 'Terms of Service', href: '#terms', onClick: () => setLegalTab('terms') },
+              { label: 'Copyright & DMCA', href: '#dmca', onClick: () => setLegalTab('dmca') },
             ],
           },
         ]}
+      />
+
+      <LegalModal
+        openTab={legalTab}
+        onSelectTab={(tab) => setLegalTab(tab)}
+        onClose={() => setLegalTab(null)}
       />
     </div>
   );

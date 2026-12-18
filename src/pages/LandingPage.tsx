@@ -13,6 +13,7 @@ import {
 import { CardDeal, type DealCard } from '@/components/ui/card-deal';
 import { DownloadShowcase } from '@/components/ui/download-options-section';
 import { FooterWordmark } from '@/components/ui/prestige-footer-wordmark';
+import { LegalModal, type LegalTab } from '@/components/LegalModal';
 import { usePWAInstall } from '@/hooks/usePWAInstall';
 
 interface LandingPageProps {
@@ -94,6 +95,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
   const [previewTab, setPreviewTab] = useState<'discover' | 'kinetic'>('discover');
   const [selectedTrackIdx, setSelectedTrackIdx] = useState<number>(1);
   const [guideMode, setGuideMode] = useState<'none' | 'desktop' | 'mobile'>('none');
+  const [legalTab, setLegalTab] = useState<LegalTab | null>(null);
   const { platform, isInstalled, promptInstall } = usePWAInstall();
   const activePreviewTrack = PREVIEW_TRACKS[selectedTrackIdx] ?? PREVIEW_TRACKS[1];
 
@@ -800,12 +802,18 @@ export const LandingPage: React.FC<LandingPageProps> = ({
           {
             title: 'Legal',
             links: [
-              { label: 'Privacy', href: '#' },
-              { label: 'Terms', href: '#' },
-              { label: 'Zero Ads', href: '#' },
+              { label: 'Privacy Policy', href: '#privacy', onClick: () => setLegalTab('privacy') },
+              { label: 'Terms of Service', href: '#terms', onClick: () => setLegalTab('terms') },
+              { label: 'Copyright & DMCA', href: '#dmca', onClick: () => setLegalTab('dmca') },
             ],
           },
         ]}
+      />
+
+      <LegalModal
+        openTab={legalTab}
+        onSelectTab={(tab) => setLegalTab(tab)}
+        onClose={() => setLegalTab(null)}
       />
     </div>
   );
