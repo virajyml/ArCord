@@ -19,76 +19,145 @@ interface DownloadCardProps {
   note?: string;
 }
 
+const ART = {
+  billie: 'https://c.saavncdn.com/707/HIT-ME-HARD-AND-SOFT-English-2024-20240517063536-500x500.jpg',
+  sabrina: 'https://c.saavncdn.com/111/Espresso-English-2024-20240412064803-500x500.jpg',
+  weeknd: 'https://c.saavncdn.com/396/The-Highlights-English-2021-20240207045714-500x500.jpg',
+  ariana: 'https://c.saavncdn.com/741/hate-that-i-made-you-love-me-English-2026-20260529103543-500x500.jpg',
+};
+
 const DesktopMockup = () => (
-  <div className="w-full max-w-[210px] mx-auto rounded-xl border border-white/10 bg-[#07080D] p-2.5 shadow-[0_18px_40px_rgba(0,0,0,0.65)]">
-    <div className="flex items-center justify-between mb-2">
+  <div className="w-full max-w-[236px] mx-auto rounded-xl border border-white/15 bg-[#070709] overflow-hidden shadow-[0_20px_48px_rgba(0,0,0,0.75)]">
+    {/* Window Bar */}
+    <div className="h-5 px-2.5 bg-[#0E0F14] border-b border-white/[0.06] flex items-center justify-between">
       <div className="flex items-center gap-1">
         <span className="w-1.5 h-1.5 rounded-full bg-white/25" />
         <span className="w-1.5 h-1.5 rounded-full bg-white/25" />
         <span className="w-1.5 h-1.5 rounded-full bg-white/25" />
       </div>
-      <span className="text-[8px] font-mono text-[#99FFE4]">320K</span>
+      <span className="text-[8px] font-bold tracking-tight text-white/80">CLOX</span>
+      <span className="text-[7px] font-mono text-[#99FFE4]">320K</span>
     </div>
-    <div className="grid grid-cols-12 gap-2 items-center rounded-lg bg-[#0E1019] border border-white/[0.06] p-2">
-      <div className="col-span-4 aspect-square rounded-md bg-gradient-to-br from-[#0033FF] to-[#0A1440] flex items-center justify-center">
-        <span className="text-[9px] font-black tracking-tighter text-white">CLOX</span>
+
+    {/* Mini App Body */}
+    <div className="grid grid-cols-12 min-h-[102px]">
+      {/* Mini Sidebar */}
+      <div className="col-span-3 border-r border-white/[0.06] p-1.5 space-y-1 bg-[#08080B]">
+        <div className="px-1.5 py-0.5 rounded bg-[#0033FF] text-[7px] font-bold text-white truncate">
+          Home
+        </div>
+        <div className="px-1.5 py-0.5 text-[7px] text-[#71717A] truncate">Search</div>
+        <div className="px-1.5 py-0.5 text-[7px] text-[#71717A] truncate">Library</div>
+        <div className="px-1.5 py-0.5 text-[7px] text-[#71717A] truncate">Liked</div>
       </div>
-      <div className="col-span-8 space-y-1 text-left">
-        <div className="text-[10px] font-bold text-white truncate">Birds of a Feather</div>
-        <div className="text-[8px] text-[#8F8F99] truncate">Billie Eilish • Standalone</div>
-        <div className="h-1 w-full rounded-full bg-white/10 overflow-hidden mt-1">
-          <div className="h-full w-2/3 rounded-full bg-[#0033FF]" />
+
+      {/* Mini Viewport */}
+      <div className="col-span-9 p-2 space-y-2">
+        <div className="relative h-10 rounded-md overflow-hidden border border-white/10">
+          <img src="/hero-christmas.jpg" alt="Featured" className="w-full h-full object-cover" />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/30 via-black/70 to-[#070709]/95 flex items-center justify-end px-2">
+            <div className="text-right">
+              <div className="text-[7px] text-white/70">Wham!</div>
+              <div className="text-[8px] font-black text-white leading-tight">Last Christmas</div>
+            </div>
+          </div>
+        </div>
+        <div className="grid grid-cols-3 gap-1.5">
+          {[ART.billie, ART.sabrina, ART.weeknd].map((src, i) => (
+            <img
+              key={i}
+              src={src}
+              alt="Album"
+              className="w-full aspect-square rounded object-cover border border-white/10"
+            />
+          ))}
         </div>
       </div>
     </div>
-    <div className="mt-2 flex items-center justify-between px-1">
-      <span className="text-[8px] font-mono text-[#71717A]">DOCK / START MENU</span>
-      <div className="w-5 h-5 rounded-full bg-[#0033FF] flex items-center justify-center">
-        <Play className="w-2.5 h-2.5 fill-white text-white ml-0.5" />
+
+    {/* Mini Bottom Player */}
+    <div className="h-7 px-2 bg-black border-t border-white/[0.08] flex items-center justify-between gap-2">
+      <div className="flex items-center gap-1.5 min-w-0">
+        <img src={ART.billie} alt="Now playing" className="w-4 h-4 rounded object-cover shrink-0" />
+        <div className="min-w-0 text-left">
+          <div className="text-[7px] font-bold text-white truncate">BIRDS OF A FEATHER</div>
+          <div className="text-[6px] text-[#8F8F99] truncate">Billie Eilish</div>
+        </div>
+      </div>
+      <div className="w-4 h-4 rounded-full bg-white text-black flex items-center justify-center shrink-0">
+        <Play className="w-2 h-2 fill-black ml-0.5" />
       </div>
     </div>
   </div>
 );
 
 const MobileMockup = () => (
-  <div className="w-[116px] mx-auto rounded-[22px] border border-white/15 bg-[#07080D] p-2 shadow-[0_18px_40px_rgba(0,0,0,0.65)]">
-    <div className="w-8 h-1 rounded-full bg-white/20 mx-auto mb-2" />
-    <div className="rounded-xl bg-gradient-to-b from-[#0033FF]/30 via-[#0E1018] to-[#090A0F] border border-[#0033FF]/30 p-2 text-center space-y-2">
-      <div className="w-10 h-10 mx-auto rounded-xl bg-[#0033FF] flex items-center justify-center shadow-[0_6px_18px_rgba(0,51,255,0.5)]">
-        <span className="text-[10px] font-black tracking-tight text-white">CLOX</span>
-      </div>
+  <div className="w-[126px] mx-auto rounded-[22px] border border-white/20 bg-[#070709] p-1.5 shadow-[0_20px_48px_rgba(0,0,0,0.75)]">
+    <div className="w-8 h-1 rounded-full bg-white/20 mx-auto mb-1.5" />
+    <div
+      className="rounded-[16px] p-2.5 text-center space-y-2 border border-[#0033FF]/50 overflow-hidden"
+      style={{
+        background: 'radial-gradient(circle at 50% 25%, rgba(0,51,255,0.28) 0%, #070709 75%)',
+      }}
+    >
+      <img
+        src={ART.sabrina}
+        alt="Espresso"
+        className="w-14 h-14 mx-auto rounded-xl object-cover shadow-lg border border-white/15"
+      />
       <div>
-        <div className="text-[9px] font-bold text-white">Clox App</div>
-        <div className="text-[7px] text-[#99FFE4]">In Your Apps</div>
+        <div className="text-[9px] font-bold text-white truncate">Espresso</div>
+        <div className="text-[7px] text-white/60 truncate">Sabrina Carpenter</div>
       </div>
-      <div className="flex items-center justify-center gap-1 pt-0.5">
-        <span className="w-1 h-2.5 rounded-full bg-[#0033FF]" />
-        <span className="w-1 h-4 rounded-full bg-[#99FFE4]" />
-        <span className="w-1 h-3 rounded-full bg-[#0033FF]" />
-        <span className="w-1 h-2 rounded-full bg-white/40" />
+      <div className="flex items-center justify-center gap-1 text-[8px] font-black">
+        <span className="px-1.5 py-0.5 rounded bg-[#0033FF] text-white">me</span>
+        <span className="text-white/85">espresso</span>
+      </div>
+      <div className="space-y-1.5 pt-0.5">
+        <div className="h-0.5 w-full rounded-full bg-white/15 overflow-hidden">
+          <div className="h-full w-3/5 rounded-full bg-white" />
+        </div>
+        <div className="flex items-center justify-center gap-2.5">
+          <span className="w-1.5 h-1.5 rounded-full bg-white/40" />
+          <div className="w-5 h-5 rounded-full bg-white flex items-center justify-center">
+            <Play className="w-2.5 h-2.5 fill-black text-black ml-0.5" />
+          </div>
+          <span className="w-1.5 h-1.5 rounded-full bg-white/40" />
+        </div>
       </div>
     </div>
-    <div className="w-7 h-0.5 rounded-full bg-white/25 mx-auto mt-2" />
+    <div className="w-7 h-0.5 rounded-full bg-white/25 mx-auto mt-1.5" />
   </div>
 );
 
 const WebMockup = () => (
-  <div className="w-full max-w-[210px] mx-auto rounded-xl border border-white/10 bg-[#07080D] p-2.5 shadow-[0_18px_40px_rgba(0,0,0,0.65)]">
-    <div className="flex items-center gap-1.5 rounded-md bg-white/[0.05] px-2 py-1 mb-2.5">
-      <Globe className="w-2.5 h-2.5 text-[#99FFE4]" />
-      <span className="text-[8px] font-mono text-[#A1A1AA] truncate">clox.app/player</span>
+  <div className="w-full max-w-[236px] mx-auto rounded-xl border border-white/15 bg-[#070709] overflow-hidden shadow-[0_20px_48px_rgba(0,0,0,0.75)]">
+    <div className="px-2.5 py-1.5 bg-[#0E0F14] border-b border-white/[0.06] flex items-center gap-1.5">
+      <Globe className="w-2.5 h-2.5 text-[#99FFE4] shrink-0" />
+      <span className="text-[8px] font-mono text-[#A1A1AA] truncate">clox.app</span>
     </div>
-    <div className="space-y-1.5 text-left">
-      <div className="flex items-center justify-between rounded-md bg-[#11131C] px-2 py-1.5 border border-white/[0.05]">
-        <div className="flex items-center gap-1.5 min-w-0">
-          <span className="w-2 h-2 rounded-full bg-[#0033FF] shrink-0" />
-          <span className="text-[9px] font-semibold text-white truncate">Kinetic Stage</span>
-        </div>
-        <span className="text-[8px] font-mono text-[#99FFE4]">LIVE</span>
+    <div className="p-2.5 space-y-2 text-left">
+      <div className="grid grid-cols-4 gap-1.5">
+        {[ART.ariana, ART.billie, ART.sabrina, ART.weeknd].map((src, i) => (
+          <img
+            key={i}
+            src={src}
+            alt="Track"
+            className="w-full aspect-square rounded-md object-cover border border-white/10"
+          />
+        ))}
       </div>
-      <div className="flex items-center justify-between rounded-md bg-[#11131C]/70 px-2 py-1.5 border border-white/[0.04]">
-        <span className="text-[9px] text-[#8F8F99] truncate">Instant Browser Playback</span>
-        <Play className="w-2.5 h-2.5 fill-white text-white shrink-0" />
+      <div className="flex items-center justify-between rounded-lg bg-[#11131C] px-2 py-1.5 border border-white/[0.06]">
+        <div className="flex items-center gap-1.5 min-w-0">
+          <img src={ART.weeknd} alt="Starboy" className="w-5 h-5 rounded object-cover shrink-0" />
+          <div className="min-w-0">
+            <div className="text-[8px] font-bold text-white truncate">Starboy</div>
+            <div className="text-[6px] text-[#8F8F99] truncate">The Weeknd</div>
+          </div>
+        </div>
+        <div className="w-4 h-4 rounded-full bg-[#0033FF] text-white flex items-center justify-center shrink-0">
+          <Play className="w-2 h-2 fill-white ml-0.5" />
+        </div>
       </div>
     </div>
   </div>
