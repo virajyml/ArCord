@@ -5,7 +5,6 @@ import { QueueDrawer } from '@/components/QueueDrawer';
 import { FullscreenPlayer } from '@/components/FullscreenPlayer';
 import { MobileNav } from '@/components/MobileNav';
 import { LandingPage } from '@/pages/LandingPage';
-import { DownloadPage } from '@/pages/DownloadPage';
 import { Home } from '@/pages/Home';
 import { Search } from '@/pages/Search';
 import { Library } from '@/pages/Library';
@@ -14,15 +13,13 @@ import { PlaylistDetail } from '@/pages/PlaylistDetail';
 import { ArtistDetail } from '@/pages/ArtistDetail';
 import { AlbumDetail } from '@/pages/AlbumDetail';
 import { useKeyboardShortcuts } from '@/hooks/useKeyboardShortcuts';
-import { isRunningStandalone } from '@/hooks/usePWAInstall';
 
-type SurfaceMode = 'landing' | 'download' | 'player';
+type SurfaceMode = 'landing' | 'player';
 
 function getInitialSurface(): SurfaceMode {
   if (typeof window === 'undefined') return 'landing';
   const path = window.location.pathname.toLowerCase();
-  if (path === '/download') return 'download';
-  if (path === '/app' || path === '/player' || isRunningStandalone()) return 'player';
+  if (path === '/app' || path === '/player') return 'player';
   return 'landing';
 }
 
@@ -41,7 +38,7 @@ export const App: React.FC = () => {
   const navigateSurface = (next: SurfaceMode) => {
     setSurface(next);
     if (typeof window !== 'undefined') {
-      const targetPath = next === 'landing' ? '/' : next === 'download' ? '/download' : '/app';
+      const targetPath = next === 'landing' ? '/' : '/app';
       if (window.location.pathname !== targetPath) {
         window.history.pushState({ surface: next }, '', targetPath);
       }
@@ -112,16 +109,6 @@ export const App: React.FC = () => {
   if (surface === 'landing') {
     return (
       <LandingPage
-        onOpenPlayer={() => navigateSurface('player')}
-        onOpenDownload={() => navigateSurface('download')}
-      />
-    );
-  }
-
-  if (surface === 'download') {
-    return (
-      <DownloadPage
-        onBackToLanding={() => navigateSurface('landing')}
         onOpenPlayer={() => navigateSurface('player')}
       />
     );

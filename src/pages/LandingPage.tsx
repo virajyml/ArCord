@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import {
   Play,
-  Download,
   ArrowRight,
   Home,
   Search,
@@ -9,15 +8,11 @@ import {
   Heart,
 } from 'lucide-react';
 import { CardDeal, type DealCard } from '@/components/ui/card-deal';
-import { DownloadShowcase } from '@/components/ui/download-options-section';
 import { FooterWordmark } from '@/components/ui/prestige-footer-wordmark';
 import { LegalModal, type LegalTab } from '@/components/LegalModal';
-import { InstallGuideModal } from '@/components/InstallGuideModal';
-import { usePWAInstall } from '@/hooks/usePWAInstall';
 
 interface LandingPageProps {
   onOpenPlayer: () => void;
-  onOpenDownload: () => void;
 }
 
 const PREVIEW_TRACKS = [
@@ -46,8 +41,8 @@ const PREVIEW_TRACKS = [
 const DEAL_ITEMS = [
   {
     index: '01',
-    title: 'Browser & Offline',
-    line: 'Listen instantly in your browser or install Clox as a lightweight web app.',
+    title: 'Instant Web Stream',
+    line: 'Zero downloads, zero installs — press play in any browser and listen immediately.',
   },
   {
     index: '02',
@@ -89,28 +84,11 @@ const DEAL_CARDS: DealCard[] = DEAL_ITEMS.map((item) => ({
 
 export const LandingPage: React.FC<LandingPageProps> = ({
   onOpenPlayer,
-  onOpenDownload,
 }) => {
   const [previewTab, setPreviewTab] = useState<'discover' | 'kinetic'>('discover');
   const [selectedTrackIdx, setSelectedTrackIdx] = useState<number>(1);
-  const [guideMode, setGuideMode] = useState<'none' | 'desktop' | 'mobile'>('none');
   const [legalTab, setLegalTab] = useState<LegalTab | null>(null);
-  const { platform, isInstalled, promptInstall } = usePWAInstall();
   const activePreviewTrack = PREVIEW_TRACKS[selectedTrackIdx] ?? PREVIEW_TRACKS[1];
-
-  const handleInstallDesktop = async () => {
-    const outcome = await promptInstall();
-    if (outcome === 'unavailable') {
-      setGuideMode('desktop');
-    }
-  };
-
-  const handleInstallMobile = async () => {
-    const outcome = await promptInstall();
-    if (outcome === 'unavailable') {
-      setGuideMode('mobile');
-    }
-  };
 
   return (
     <div className="relative min-h-screen overflow-x-clip bg-[#070709] text-[#F4F4F5] font-['Plus_Jakarta_Sans'] antialiased selection:bg-[#0033FF]/35 selection:text-[#99FFE4]">
@@ -359,14 +337,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 className="inline-flex items-center gap-1.5 px-3 sm:px-4 h-8 rounded-full text-[11px] sm:text-xs font-semibold text-[#A1A1AA] hover:text-white hover:bg-white/[0.06] transition-all"
               >
                 <Play className="hidden sm:inline w-3.5 h-3.5" />
-                <span>Player</span>
-              </button>
-              <button
-                onClick={onOpenDownload}
-                className="inline-flex items-center gap-1.5 px-3 sm:px-4 h-8 rounded-full text-[11px] sm:text-xs font-semibold text-[#A1A1AA] hover:text-white hover:bg-white/[0.06] transition-all"
-              >
-                <Download className="hidden sm:inline w-3.5 h-3.5" />
-                <span>Get App</span>
+                <span>Open Player</span>
               </button>
             </div>
           </nav>
@@ -380,35 +351,35 @@ export const LandingPage: React.FC<LandingPageProps> = ({
           <h1 className="text-[38px] sm:text-6xl md:text-[70px] font-black tracking-[-0.038em] leading-[1.02] text-white">
             Pure listening,{' '}
             <span className="bg-gradient-to-r from-white via-[#B8CCFF] to-[#99FFE4] bg-clip-text text-transparent">
-              everywhere you play.
+              straight in your browser.
             </span>
           </h1>
 
           <p className="text-sm sm:text-lg text-[#9A9AA6] max-w-xl mx-auto leading-relaxed font-normal">
-            Stream 320kbps audio with kinetic synced lyrics straight from your browser, or install Clox as a lightweight app on mobile and desktop.
+            Stream 320kbps audio with kinetic synced lyrics online — zero ads, zero downloads, instant playback.
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
             <button
-              onClick={onOpenDownload}
+              onClick={onOpenPlayer}
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#0033FF] hover:bg-[#1947FF] text-white font-bold text-sm shadow-[0_10px_34px_rgba(0,51,255,0.45)] transition-all active:scale-95"
             >
-              <Download className="w-4 h-4" />
-              <span>Install App</span>
-            </button>
-
-            <button
-              onClick={onOpenPlayer}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#111218]/90 hover:bg-[#171923] text-white font-semibold text-sm border border-white/15 hover:border-[#99FFE4]/40 transition-all active:scale-95"
-            >
-              <Play className="w-4 h-4 fill-[#99FFE4] text-[#99FFE4]" />
+              <Play className="w-4 h-4 fill-white" />
               <span>Listen in Browser</span>
             </button>
+
+            <a
+              href="#inside-clox"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#111218]/90 hover:bg-[#171923] text-white font-semibold text-sm border border-white/15 hover:border-[#99FFE4]/40 transition-all active:scale-95"
+            >
+              <span>Preview Player</span>
+              <ArrowRight className="w-4 h-4 text-[#99FFE4]" />
+            </a>
           </div>
         </section>
 
         {/* Live Product Showcase */}
-        <section className="space-y-4">
+        <section id="inside-clox" className="space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 px-1">
             <div>
               <h2 className="text-base font-bold text-white tracking-tight">
@@ -683,17 +654,6 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             </div>
           </div>
         </section>
-
-        {/* Downloads Section (before CardDeal) */}
-        <section id="downloads" className="pt-4 space-y-6">
-          <DownloadShowcase
-            onOpenPlayer={onOpenPlayer}
-            onInstallDesktop={handleInstallDesktop}
-            onInstallMobile={handleInstallMobile}
-            detectedPlatform={platform}
-            isInstalled={isInstalled}
-          />
-        </section>
       </main>
 
       {/* Scroll-Driven CardDeal Showcase */}
@@ -729,32 +689,33 @@ export const LandingPage: React.FC<LandingPageProps> = ({
 
       {/* Footer */}
       <FooterWordmark
+        tagline="No ads. Just music. Stream 320kbps audio with kinetic synced lyrics directly in your browser."
         groups={[
           {
             title: 'Product',
             links: [
               { label: 'Web Player', href: '#player', onClick: onOpenPlayer },
-              { label: 'Downloads', href: '#downloads', onClick: onOpenDownload },
+              { label: 'Discover', href: '#inside-clox', onClick: onOpenPlayer },
               { label: 'Kinetic Stage', href: '#inside-clox', badge: 'Live', onClick: onOpenPlayer },
               { label: '320kbps Audio', href: '#inside-clox', onClick: onOpenPlayer },
             ],
           },
           {
-            title: 'Platforms',
-            links: [
-              { label: 'Windows & Mac', href: '#downloads', onClick: onOpenDownload },
-              { label: 'iPhone & iPad', href: '#downloads', onClick: onOpenDownload },
-              { label: 'Android App', href: '#downloads', onClick: onOpenDownload },
-              { label: 'Browser Player', href: '#player', onClick: onOpenPlayer },
-            ],
-          },
-          {
-            title: 'Experience',
+            title: 'Features',
             links: [
               { label: 'Synced Lyrics', href: '#inside-clox', onClick: onOpenPlayer },
               { label: 'Smart Queue', href: '#player', onClick: onOpenPlayer },
               { label: 'Liked Songs', href: '#player', onClick: onOpenPlayer },
               { label: 'Playlists', href: '#player', onClick: onOpenPlayer },
+            ],
+          },
+          {
+            title: 'Browse',
+            links: [
+              { label: 'Trending Hits', href: '#player', onClick: onOpenPlayer },
+              { label: 'Genres', href: '#player', onClick: onOpenPlayer },
+              { label: 'Artists', href: '#player', onClick: onOpenPlayer },
+              { label: 'Albums', href: '#player', onClick: onOpenPlayer },
             ],
           },
           {
@@ -772,13 +733,6 @@ export const LandingPage: React.FC<LandingPageProps> = ({
         openTab={legalTab}
         onSelectTab={(tab) => setLegalTab(tab)}
         onClose={() => setLegalTab(null)}
-      />
-
-      <InstallGuideModal
-        mode={guideMode}
-        platform={platform}
-        onClose={() => setGuideMode('none')}
-        onOpenPlayer={onOpenPlayer}
       />
     </div>
   );
