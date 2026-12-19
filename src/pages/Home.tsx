@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { ChevronRight, Play } from 'lucide-react';
+import { ChevronRight, Play, ShieldCheck, FileText, X } from 'lucide-react';
 import { Shelf } from '@/components/Shelf';
 import { GenreSection } from '@/components/GenreSection';
 import { HeroCampaignCard } from '@/components/HeroCampaignCard';
@@ -20,6 +20,7 @@ export const Home: React.FC<HomeProps> = ({ onSelectArtist, onSelectGenre, onSho
   const [heroTrack, setHeroTrack] = useState<Track | undefined>(undefined);
   const [history, setHistory] = useState<HistoryEntry[]>([]);
   const [loading, setLoading] = useState(true);
+  const [legalModal, setLegalModal] = useState<'terms' | 'copyright' | null>(null);
   const { user } = useAuth();
   const { playTrack, currentTrack, isPlaying } = useAudioEngine();
 
@@ -213,6 +214,149 @@ export const Home: React.FC<HomeProps> = ({ onSelectArtist, onSelectGenre, onSho
             })}
           </div>
         </section>
+      )}
+
+      {/* Minimal Editorial Footer: Terms, Copyright & DMCA, and @viraj.yml Instagram */}
+      <footer className="mt-10 pt-5 pb-3 border-t border-[#27272A]/70 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#8F8F99]">
+        <div className="flex items-center gap-2.5 flex-wrap">
+          <span className="font-semibold text-[#F4F4F5] tracking-tight">ArCord</span>
+          <span className="text-[#27272A]">•</span>
+          <span>No Ads Just Music</span>
+        </div>
+
+        <div className="flex items-center gap-2.5 flex-wrap">
+          <button
+            onClick={() => setLegalModal('terms')}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#101010] hover:bg-[#171717] border border-[#27272A] text-[#A1A1AA] hover:text-[#F4F4F5] transition-colors"
+          >
+            <FileText className="w-3.5 h-3.5" />
+            <span>Terms &amp; Conditions</span>
+          </button>
+
+          <button
+            onClick={() => setLegalModal('copyright')}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#101010] hover:bg-[#171717] border border-[#27272A] text-[#A1A1AA] hover:text-[#F4F4F5] transition-colors"
+          >
+            <ShieldCheck className="w-3.5 h-3.5 text-[#99FFE4]" />
+            <span>Copyright &amp; DMCA</span>
+          </button>
+
+          <a
+            href="https://www.instagram.com/viraj.yml/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#101010] hover:bg-[#171717] border border-[#27272A] text-[#F4F4F5] hover:border-[#0033FF]/60 transition-colors"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.9"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="w-3.5 h-3.5 text-[#99FFE4]"
+              aria-hidden="true"
+            >
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+            </svg>
+            <span className="font-medium">viraj.yml</span>
+          </a>
+        </div>
+      </footer>
+
+      {/* Terms & Copyright Modal */}
+      {legalModal && (
+        <div
+          onClick={() => setLegalModal(null)}
+          className="fixed inset-0 z-[70] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-lg rounded-2xl bg-[#101010] border border-[#27272A] shadow-2xl overflow-hidden"
+          >
+            <div className="flex items-center justify-between px-5 py-4 border-b border-[#27272A]">
+              <div className="flex items-center gap-2">
+                {legalModal === 'copyright' ? (
+                  <ShieldCheck className="w-4 h-4 text-[#99FFE4]" />
+                ) : (
+                  <FileText className="w-4 h-4 text-[#0033FF]" />
+                )}
+                <h3 className="text-sm font-bold text-[#F4F4F5]">
+                  {legalModal === 'copyright' ? 'Copyright & DMCA Notice' : 'Terms & Conditions'}
+                </h3>
+              </div>
+              <button
+                onClick={() => setLegalModal(null)}
+                className="p-1 rounded-lg text-[#8F8F99] hover:text-[#F4F4F5] hover:bg-[#171717] transition-colors"
+                aria-label="Close"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <div className="p-5 space-y-3 text-xs leading-relaxed text-[#A1A1AA] max-h-[65vh] overflow-y-auto">
+              {legalModal === 'copyright' ? (
+                <>
+                  <p className="text-[#F4F4F5] font-semibold">
+                    Zero Hosting &amp; Third-Party Metadata Disclaimer
+                  </p>
+                  <p>
+                    ArCord does not host, store, upload, or distribute any audio files, album artwork, or lyrics on its own servers. All audio streams, metadata, and artwork are retrieved dynamically in real time from publicly accessible third-party APIs and CDNs.
+                  </p>
+                  <p>
+                    All trademarks, song titles, artist names, album covers, and audio recordings remain the exclusive property of their respective copyright holders, record labels, and licensors.
+                  </p>
+                  <p>
+                    ArCord is a non-commercial, ad-free personal web player interface built for educational and demonstration purposes. No monetization, subscriptions, or advertisements are served on this platform.
+                  </p>
+                  <p>
+                    If you are a copyright owner or authorized agent and believe any linked content infringes your rights, please contact the respective upstream media provider or reach out via Instagram (@viraj.yml) for immediate reference removal.
+                  </p>
+                </>
+              ) : (
+                <>
+                  <p className="text-[#F4F4F5] font-semibold">
+                    1. Acceptance of Terms
+                  </p>
+                  <p>
+                    By accessing and using ArCord, you agree to use this web player strictly for personal, non-commercial listening.
+                  </p>
+                  <p className="text-[#F4F4F5] font-semibold">
+                    2. Service Availability &amp; External Streams
+                  </p>
+                  <p>
+                    Track availability, stream bitrates, and synced lyrics depend on third-party public endpoints and are provided &ldquo;as is&rdquo; without warranties of uninterrupted availability.
+                  </p>
+                  <p className="text-[#F4F4F5] font-semibold">
+                    3. User Data &amp; Privacy
+                  </p>
+                  <p>
+                    Your liked songs, custom playlists, and listening history are stored locally in your browser or synced to your own authenticated session. ArCord does not sell or share personal listening data.
+                  </p>
+                </>
+              )}
+            </div>
+
+            <div className="px-5 py-3 border-t border-[#27272A] flex items-center justify-between bg-[#09090B]">
+              <a
+                href="https://www.instagram.com/viraj.yml/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-xs text-[#8F8F99] hover:text-[#99FFE4] transition-colors"
+              >
+                Contact: @viraj.yml
+              </a>
+              <button
+                onClick={() => setLegalModal(null)}
+                className="px-4 py-1.5 rounded-lg bg-[#0033FF] hover:bg-[#1A4BFF] text-white text-xs font-semibold transition-colors"
+              >
+                Got it
+              </button>
+            </div>
+          </div>
+        </div>
       )}
     </div>
   );

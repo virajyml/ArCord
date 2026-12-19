@@ -122,9 +122,14 @@ function mapRawAlbum(raw: any): Album {
   };
 }
 
-function deduplicateSearchResults(tracks: Track[]): Track[] {
+function deduplicateSearchResults(tracks: Track[], query = ''): Track[] {
   const seen = new Set<string>();
-  return tracks.filter((t) => {
+  const qLower = query.toLowerCase().trim();
+  const qWords = qLower.split(/\s+/).filter((w) => w.length > 1);
+  const spamRe = /\b(karaoke|tribute|ringtone|8d audio|slowed|reverb|sped up|instrumental version|made famous by|originally performed by|cover version)\b/i;
+  const userWantsSpam = spamRe.test(qLower);
+
+  const unique = tracks.filter((t) => {
     if (!t || !t.id || !t.title) return false;
     const cleanTitle = t.title.toLowerCase().replace(/\(.*?\)|\[.*?\]/g, '').trim();
     const primaryArtist = t.artist.split(',')[0].replace(/\(.*?\)/g, '').trim().toLowerCase();
@@ -133,6 +138,35 @@ function deduplicateSearchResults(tracks: Track[]): Track[] {
     seen.add(key);
     return true;
   });
+
+  if (!qLower) return unique;
+
+  const scoreTrack = (t: Track): number => {
+    const title = t.title.toLowerCase();
+    const cleanTitle = title.replace(/\(.*?\)|\[.*?\]/g, '').trim();
+    const artist = t.artist.toLowerCase();
+    let score = 0;
+
+    if (!userWantsSpam && (spamRe.test(title) || spamRe.test(artist))) {
+      score -= 100;
+    }
+    if (cleanTitle === qLower || title === qLower) score += 60;
+    else if (cleanTitle.startsWith(qLower) || qLower.startsWith(cleanTitle)) score += 35;
+    else if (cleanTitle.includes(qLower)) score += 20;
+
+    if (artist.includes(qLower)) score += 30;
+    for (const w of qWords) {
+      if (cleanTitle.includes(w)) score += 6;
+      if (artist.includes(w)) score += 8;
+    }
+    // Boost curated known/niche artists
+    const primary = artist.split(',')[0].trim();
+    if (VIBE_NEIGHBORS[primary]) score += 18;
+    if (t.duration >= 120 && t.duration <= 420) score += 5;
+    return score;
+  };
+
+  return [...unique].sort((a, b) => scoreTrack(b) - scoreTrack(a));
 }
 
 function deduplicateTracks(tracks: Track[]): Track[] {
@@ -273,7 +307,7 @@ export const musicEngine = {
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
         const rawResults = (data.results || []).map(mapRawSong).filter((t: Track) => Boolean(t.id));
-        const results = deduplicateSearchResults(rawResults);
+        const results = deduplicateSearchResults(rawResults, trimmed);
         if (results.length > 0) {
           setCached(cacheKey, results, 600);
           return results;
@@ -412,16 +446,16 @@ export const musicEngine = {
 
     const queries: string[] = [];
     if (related.length > 0) {
-      // Mix 2 tracks from the same artist + 1 from each vibe neighbor
+      // Mix top tracks from the seed artist + vibe-neighbor hits + viral/popular hits
       queries.push(`${primaryArtist}`);
-      related.slice(0, 6).forEach((rel) => queries.push(`${rel} hits`));
+      related.slice(0, 5).forEach((rel) => queries.push(`${rel} hits`));
+      VIRAL_NICHE_POOL.slice(0, 3).forEach((q) => queries.push(q));
     } else if (primaryArtist && primaryArtist.toLowerCase() !== 'unknown artist') {
       queries.push(`${primaryArtist}`);
-      queries.push(`${primaryArtist} radio`);
-      // Mix in curated viral/niche tracks
-      VIRAL_NICHE_POOL.slice(0, 5).forEach((q) => queries.push(q));
-    } else {
+      // Mix popular & viral/niche tracks like Spotify Song Radio
       VIRAL_NICHE_POOL.slice(0, 7).forEach((q) => queries.push(q));
+    } else {
+      VIRAL_NICHE_POOL.slice(0, 8).forEach((q) => queries.push(q));
     }
 
     try {

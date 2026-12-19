@@ -217,7 +217,7 @@ export const Search: React.FC<SearchProps> = ({ initialQuery = '', onSelectArtis
                   Top result
                 </h2>
                 <div
-                  onClick={() => playTrack(topResult, results)}
+                  onClick={() => playTrack(topResult, musicEngine.isGenre(query) ? results : undefined)}
                   className="group relative flex-1 p-5 rounded-xl bg-[#16161A] hover:bg-[#1F1F25] cursor-pointer transition-colors flex flex-col justify-between min-h-[210px]"
                 >
                   <div>
@@ -268,7 +268,7 @@ export const Search: React.FC<SearchProps> = ({ initialQuery = '', onSelectArtis
                       key={track.id}
                       track={track}
                       index={idx}
-                      playlistContext={results}
+                      playlistContext={musicEngine.isGenre(query) ? results : undefined}
                       onSelectArtist={onSelectArtist}
                       onSelectAlbum={onSelectAlbum}
                     />
@@ -290,7 +290,7 @@ export const Search: React.FC<SearchProps> = ({ initialQuery = '', onSelectArtis
                     key={track.id}
                     track={track}
                     index={idx + 5}
-                    playlistContext={results}
+                    playlistContext={musicEngine.isGenre(query) ? results : undefined}
                     onSelectArtist={onSelectArtist}
                   />
                 ))}

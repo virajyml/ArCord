@@ -5,8 +5,6 @@ import {
   Library,
   Heart,
   Plus,
-  LogOut,
-  LogIn,
   ListMusic,
   Check,
 } from 'lucide-react';
@@ -19,7 +17,7 @@ interface SidebarProps {
 }
 
 export const Sidebar: React.FC<SidebarProps> = ({ currentTab, onSelectTab }) => {
-  const { user, playlists, likedSongs, signInWithGoogle, signOut, createPlaylist } = useAuth();
+  const { playlists, likedSongs, createPlaylist } = useAuth();
   const { showToast } = useToast();
   const [isCreating, setIsCreating] = useState(false);
   const [newPlaylistName, setNewPlaylistName] = useState('');
@@ -194,52 +192,6 @@ export const Sidebar: React.FC<SidebarProps> = ({ currentTab, onSelectTab }) => 
             </button>
           ))
         )}
-      </div>
-
-      {/* Sync Status & User Profile Pill */}
-      <div className="p-3 border-t border-[#27272A] bg-[#09090B]">
-        <div className="flex items-center justify-between p-2.5 rounded-xl bg-[#101010] border border-[#27272A]">
-          <div className="flex items-center gap-2.5 min-w-0">
-            {user?.photoURL ? (
-              <img
-                src={user.photoURL}
-                alt="Avatar"
-                className="w-7 h-7 rounded-full object-cover border border-[#27272A] shrink-0"
-              />
-            ) : (
-              <div className="w-7 h-7 rounded-full bg-[#171717] border border-[#27272A] flex items-center justify-center text-[10px] font-bold text-[#99FFE4] shrink-0">
-                {user?.displayName ? user.displayName.slice(0, 2).toUpperCase() : 'GL'}
-              </div>
-            )}
-            <div className="min-w-0">
-              <div className="text-xs font-semibold text-[#F4F4F5] truncate">
-                {user?.displayName || 'Guest Listener'}
-              </div>
-              <div className="flex items-center gap-1.5 text-[10px] text-[#8F8F99]">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#99FFE4] animate-pulse" />
-                <span>{user?.isAnonymous ? 'Local Guest' : 'Cloud Synced'}</span>
-              </div>
-            </div>
-          </div>
-
-          {user?.isAnonymous ? (
-            <button
-              onClick={signInWithGoogle}
-              title="Sign in with Google to sync across devices"
-              className="p-1.5 rounded-lg text-[#0033FF] hover:text-[#99FFE4] hover:bg-[#171717] transition-colors shrink-0"
-            >
-              <LogIn className="w-4 h-4" />
-            </button>
-          ) : (
-            <button
-              onClick={signOut}
-              title="Sign Out"
-              className="p-1.5 rounded-lg text-[#8F8F99] hover:text-[#F4F4F5] hover:bg-[#171717] transition-colors shrink-0"
-            >
-              <LogOut className="w-4 h-4" />
-            </button>
-          )}
-        </div>
       </div>
     </aside>
   );
