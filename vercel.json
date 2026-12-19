@@ -1,23 +1,12 @@
 {
   "regions": ["bom1"],
-  "headers": [
-    {
-      "source": "/sw.js",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "no-cache, no-store, must-revalidate"
-        }
-      ]
-    }
-  ],
   "rewrites": [
     {
       "source": "/api/saavn/api.php",
       "destination": "/api/saavn-proxy"
     },
     {
-      "source": "/((?!api/|assets/|sw\\.js|favicon\\.svg|clox-logo\\.svg|hero-christmas\\.jpg|manifest\\.json|apple-touch-icon\\.png).*)",
+      "source": "/((?!api/|assets/|favicon\\.svg|manifest\\.json|apple-touch-icon\\.png).*)",
       "destination": "/index.html"
     }
   ]

@@ -1,10 +1,9 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { Sidebar } from '@/components/Sidebar';
 import { PlayerBar } from '@/components/PlayerBar';
 import { QueueDrawer } from '@/components/QueueDrawer';
 import { FullscreenPlayer } from '@/components/FullscreenPlayer';
 import { MobileNav } from '@/components/MobileNav';
-import { LandingPage } from '@/pages/LandingPage';
 import { Home } from '@/pages/Home';
 import { Search } from '@/pages/Search';
 import { Library } from '@/pages/Library';
@@ -14,17 +13,7 @@ import { ArtistDetail } from '@/pages/ArtistDetail';
 import { AlbumDetail } from '@/pages/AlbumDetail';
 import { useKeyboardShortcuts } from '@/hooks/useKeyboardShortcuts';
 
-type SurfaceMode = 'landing' | 'player';
-
-function getInitialSurface(): SurfaceMode {
-  if (typeof window === 'undefined') return 'landing';
-  const path = window.location.pathname.toLowerCase();
-  if (path === '/app' || path === '/player') return 'player';
-  return 'landing';
-}
-
 export const App: React.FC = () => {
-  const [surface, setSurface] = useState<SurfaceMode>(getInitialSurface);
   const [currentTab, setCurrentTab] = useState<'home' | 'search' | 'library' | 'liked' | 'playlist' | 'artist' | 'album'>('home');
   const [activePlaylistId, setActivePlaylistId] = useState<string | null>(null);
   const [activeArtistName, setActiveArtistName] = useState<string>('The Weeknd');
@@ -35,30 +24,9 @@ export const App: React.FC = () => {
   const [drawerDefaultTab, setDrawerDefaultTab] = useState<'queue' | 'lyrics'>('queue');
   const [isFullscreen, setIsFullscreen] = useState(false);
 
-  const navigateSurface = (next: SurfaceMode) => {
-    setSurface(next);
-    if (typeof window !== 'undefined') {
-      const targetPath = next === 'landing' ? '/' : '/app';
-      if (window.location.pathname !== targetPath) {
-        window.history.pushState({ surface: next }, '', targetPath);
-      }
-      window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
-    }
-  };
-
-  useEffect(() => {
-    const onPopState = () => {
-      setSurface(getInitialSurface());
-    };
-    window.addEventListener('popstate', onPopState);
-    return () => window.removeEventListener('popstate', onPopState);
-  }, []);
-
-  // Keyboard shortcut: Cmd/Ctrl+K or '/' focuses search (only in player mode)
+  // Keyboard shortcut: Cmd/Ctrl+K or '/' focuses search
   useKeyboardShortcuts(() => {
-    if (surface === 'player') {
-      setCurrentTab('search');
-    }
+    setCurrentTab('search');
   });
 
   const handleSelectTab = (tab: string, meta?: any) => {
@@ -105,14 +73,6 @@ export const App: React.FC = () => {
       setIsQueueOpen(true);
     }
   };
-
-  if (surface === 'landing') {
-    return (
-      <LandingPage
-        onOpenPlayer={() => navigateSurface('player')}
-      />
-    );
-  }
 
   return (
     <div className="flex h-screen w-screen overflow-hidden bg-[#09090B] text-[#F4F4F5] font-['Plus_Jakarta_Sans'] antialiased">
