@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   Grid,
   List,
@@ -7,10 +7,14 @@ import {
   ListMusic,
   Play,
   X,
+  Clock,
 } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 import { useAudioEngine } from '@/context/AudioEngineContext';
+import { dbService } from '@/services/dbService';
 import { useToast } from '@/components/Toast';
+import { formatDuration } from '@/utils/formatters';
+import type { HistoryEntry } from '@/types/music';
 
 interface LibraryProps {
   onSelectPlaylist: (playlistId: string) => void;
@@ -21,13 +25,21 @@ export const Library: React.FC<LibraryProps> = ({
   onSelectPlaylist,
   onSelectLiked,
 }) => {
-  const { playlists, likedSongs, createPlaylist } = useAuth();
+  const { user, playlists, likedSongs, createPlaylist } = useAuth();
   const { showToast } = useToast();
-  const { playTrack } = useAudioEngine();
+  const { playTrack, currentTrack, isPlaying } = useAudioEngine();
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
   const [filter, setFilter] = useState<'all' | 'playlists' | 'liked'>('all');
   const [isCreating, setIsCreating] = useState(false);
   const [newName, setNewName] = useState('');
+  const [history, setHistory] = useState<HistoryEntry[]>([]);
+
+  useEffect(() => {
+    const unsub = dbService.subscribeHistory(user?.uid || 'local_guest', (entries) => {
+      setHistory(entries);
+    });
+    return () => unsub();
+  }, [user?.uid]);
 
   const handleCreateSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -49,15 +61,14 @@ export const Library: React.FC<LibraryProps> = ({
     }
   };
 
-  const likedPreview = likedSongs
-    .slice(0, 3)
-    .map((s) => `${s.title} · ${s.artist}`)
-    .join(' • ');
+  const likedCovers = Array.from(
+    new Set(likedSongs.map((s) => s.artworkUrl).filter(Boolean))
+  ).slice(0, 4) as string[];
 
   return (
-    <div className="p-6 md:p-8 max-w-7xl mx-auto space-y-8 animate-in fade-in duration-200">
+    <div className="p-5 sm:p-6 md:p-8 max-w-7xl mx-auto space-y-8 animate-in fade-in duration-200">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-white/10 pb-6">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-white/10 pb-5">
         <div>
           <h1 className="text-3xl md:text-4xl font-black text-white tracking-tight font-['Plus_Jakarta_Sans']">
             Your Library
@@ -70,10 +81,10 @@ export const Library: React.FC<LibraryProps> = ({
 
         {/* View Toggle & New Playlist */}
         <div className="flex items-center gap-2.5">
-          <div className="flex items-center bg-[#121214] p-1 rounded-lg border border-[#27272A]">
+          <div className="flex items-center bg-[#141418] p-1 rounded-full border border-white/10">
             <button
               onClick={() => setViewMode('grid')}
-              className={`p-1.5 rounded-md transition-colors ${
+              className={`p-1.5 rounded-full transition-colors ${
                 viewMode === 'grid' ? 'bg-white text-black' : 'text-[#8F8F99] hover:text-white'
               }`}
               title="Grid View"
@@ -82,7 +93,7 @@ export const Library: React.FC<LibraryProps> = ({
             </button>
             <button
               onClick={() => setViewMode('list')}
-              className={`p-1.5 rounded-md transition-colors ${
+              className={`p-1.5 rounded-full transition-colors ${
                 viewMode === 'list' ? 'bg-white text-black' : 'text-[#8F8F99] hover:text-white'
               }`}
               title="List View"
@@ -101,11 +112,11 @@ export const Library: React.FC<LibraryProps> = ({
         </div>
       </div>
 
-      {/* Inline Create Playlist Input (replaces old browser prompt) */}
+      {/* Inline Create Playlist Input */}
       {isCreating && (
         <form
           onSubmit={handleCreateSubmit}
-          className="flex items-center gap-3 p-4 rounded-xl bg-[#16161A] border border-white/10 max-w-md animate-in fade-in duration-150"
+          className="flex items-center gap-3 p-4 rounded-2xl bg-[#16161A] border border-white/10 max-w-md animate-in fade-in duration-150"
         >
           <input
             type="text"
@@ -152,39 +163,144 @@ export const Library: React.FC<LibraryProps> = ({
         ))}
       </div>
 
-      {/* Featured Liked Songs Card */}
+      {/* TOP 2-COLUMN BENTO: LIKED SONGS HERO + RECENTLY PLAYED */}
       {(filter === 'all' || filter === 'liked') && (
-        <div
-          onClick={onSelectLiked}
-          className="relative rounded-2xl overflow-hidden bg-gradient-to-br from-[#0022AA]/45 via-[#0C132E] to-[#0E0E14] border border-white/10 p-6 md:p-8 cursor-pointer shadow-xl group transition-colors hover:border-white/20"
-        >
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 relative z-10">
-            <div className="space-y-3 max-w-xl">
-              <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#0033FF] to-[#0A1E6E] flex items-center justify-center text-[#99FFE4] shadow-lg border border-white/10">
-                <Heart className="w-5 h-5 fill-[#99FFE4]" />
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          {/* Left: Rich Compact Liked Songs Card (Spotify 2-col style) */}
+          <div
+            onClick={onSelectLiked}
+            className={`${
+              history.length > 0 && filter === 'all' ? 'lg:col-span-5' : 'lg:col-span-12'
+            } relative rounded-2xl overflow-hidden bg-gradient-to-br from-[#0033FF] via-[#122063] to-[#090D1F] border border-white/10 p-6 cursor-pointer shadow-xl group flex flex-col justify-between min-h-[220px]`}
+          >
+            {/* Top Row: Heart badge + Floating Liked Covers */}
+            <div className="flex items-start justify-between gap-4">
+              <div className="w-11 h-11 rounded-xl bg-white/15 backdrop-blur-md flex items-center justify-center border border-white/15 shadow-md">
+                <Heart className="w-5 h-5 text-[#99FFE4] fill-[#99FFE4]" />
               </div>
 
-              <div>
-                <h2 className="text-2xl md:text-3xl font-extrabold text-white tracking-tight font-['Plus_Jakarta_Sans']">
-                  Liked Songs
-                </h2>
-                <p className="text-xs md:text-sm text-zinc-300 mt-1 line-clamp-1">
-                  {likedSongs.length > 0 ? likedPreview : 'Your favorite tracks in one place.'}
-                </p>
-                <p className="text-xs text-[#8F8F99] mt-1">
-                  {likedSongs.length} {likedSongs.length === 1 ? 'song' : 'songs'}
-                </p>
-              </div>
+              {likedCovers.length > 0 && (
+                <div className="flex items-center -space-x-2.5">
+                  {likedCovers.map((src, i) => (
+                    <img
+                      key={i}
+                      src={src}
+                      alt=""
+                      className="w-10 h-10 rounded-lg object-cover border-2 border-[#0E1844] shadow-lg"
+                    />
+                  ))}
+                </div>
+              )}
             </div>
 
-            <button
-              onClick={handlePlayLiked}
-              className="w-12 h-12 rounded-full bg-white text-black shadow-2xl flex items-center justify-center hover:scale-105 active:scale-95 transition-all shrink-0"
-              title="Play Liked Songs"
-            >
-              <Play className="w-5 h-5 fill-black ml-0.5" />
-            </button>
+            {/* Middle Snippet */}
+            <div className="my-4 space-y-1">
+              {likedSongs.length > 0 ? (
+                <p className="text-xs sm:text-sm text-white/85 line-clamp-2 leading-relaxed">
+                  {likedSongs.slice(0, 4).map((s, idx) => (
+                    <span key={s.id}>
+                      <span className="font-semibold text-white">{s.title}</span>{' '}
+                      <span className="text-white/60">{s.artist}</span>
+                      {idx < Math.min(likedSongs.length, 4) - 1 && (
+                        <span className="mx-1.5 text-white/40">•</span>
+                      )}
+                    </span>
+                  ))}
+                </p>
+              ) : (
+                <p className="text-xs sm:text-sm text-white/65">
+                  Save tracks with the heart icon and they will live here.
+                </p>
+              )}
+            </div>
+
+            {/* Bottom Title + Play Button */}
+            <div className="flex items-end justify-between gap-4">
+              <div>
+                <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight font-['Plus_Jakarta_Sans']">
+                  Liked Songs
+                </h2>
+                <p className="text-xs text-white/75 mt-0.5">
+                  {likedSongs.length} {likedSongs.length === 1 ? 'liked song' : 'liked songs'}
+                </p>
+              </div>
+
+              <button
+                onClick={handlePlayLiked}
+                className="w-12 h-12 rounded-full bg-white text-black shadow-2xl flex items-center justify-center hover:scale-105 active:scale-95 transition-all shrink-0"
+                title="Play Liked Songs"
+              >
+                <Play className="w-5 h-5 fill-black ml-0.5" />
+              </button>
+            </div>
           </div>
+
+          {/* Right: Recently Played Quick-Access Panel */}
+          {history.length > 0 && filter === 'all' && (
+            <div className="lg:col-span-7 rounded-2xl bg-[#111114] border border-white/5 p-5 flex flex-col justify-between">
+              <div className="flex items-center justify-between mb-3">
+                <div className="flex items-center gap-2">
+                  <Clock className="w-4 h-4 text-[#8F8F99]" />
+                  <h3 className="text-sm font-bold text-white tracking-tight font-['Plus_Jakarta_Sans']">
+                    Recently Played
+                  </h3>
+                </div>
+                <span className="text-[11px] text-[#8F8F99]">
+                  Last {Math.min(history.length, 4)} tracks
+                </span>
+              </div>
+
+              <div className="space-y-1.5">
+                {history.slice(0, 4).map((entry) => {
+                  const isCurrent = currentTrack?.id === entry.track.id;
+                  return (
+                    <div
+                      key={entry.id}
+                      onClick={() => playTrack(entry.track, history.map((h) => h.track))}
+                      className={`group flex items-center justify-between p-2 rounded-xl cursor-pointer transition-colors ${
+                        isCurrent ? 'bg-white/10' : 'hover:bg-white/5'
+                      }`}
+                    >
+                      <div className="flex items-center gap-3 min-w-0 flex-1 pr-3">
+                        <div className="relative w-10 h-10 rounded-md overflow-hidden bg-[#18181B] shrink-0">
+                          <img
+                            src={entry.track.artworkUrl || '/favicon.svg'}
+                            alt={entry.track.title}
+                            className="w-full h-full object-cover"
+                          />
+                          {isCurrent && isPlaying && (
+                            <div className="absolute inset-0 bg-black/50 flex items-center justify-center">
+                              <div className="flex items-end gap-[2px] h-3">
+                                <span className="w-[2px] bg-[#99FFE4] rounded-full animate-eq-1" />
+                                <span className="w-[2px] bg-[#99FFE4] rounded-full animate-eq-2" />
+                                <span className="w-[2px] bg-[#99FFE4] rounded-full animate-eq-3" />
+                              </div>
+                            </div>
+                          )}
+                        </div>
+                        <div className="min-w-0">
+                          <div
+                            className={`text-sm font-semibold truncate ${
+                              isCurrent ? 'text-[#99FFE4]' : 'text-white'
+                            }`}
+                          >
+                            {entry.track.title}
+                          </div>
+                          <div className="text-xs text-[#8F8F99] truncate">
+                            {entry.track.artist}
+                          </div>
+                        </div>
+                      </div>
+
+                      <span className="text-xs font-mono tabular-nums text-[#8F8F99] shrink-0">
+                        {formatDuration(entry.track.duration)}
+                      </span>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          )}
         </div>
       )}
 
