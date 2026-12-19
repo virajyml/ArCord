@@ -17,26 +17,26 @@ interface BrowseCategory {
   name: string;
   query: string;
   color: string;
-  gradient: string;
+  artwork: string;
 }
 
 const BROWSE_CATEGORIES: BrowseCategory[] = [
-  { id: 'top-hits', name: "Today's Top Hits", query: 'Top Hits 2026', color: '#E11D48', gradient: 'from-[#BE123C] to-[#E11D48]' },
-  { id: 'hip-hop', name: 'Hip-Hop & Rap', query: 'Hip Hop Rap Hits', color: '#D97706', gradient: 'from-[#B45309] to-[#D97706]' },
-  { id: 'pop', name: 'Pop Essentials', query: 'Pop Global Hits', color: '#2563EB', gradient: 'from-[#1D4ED8] to-[#2563EB]' },
-  { id: 'rb-soul', name: 'R&B / Soul', query: 'R&B Soul Hits', color: '#7C3AED', gradient: 'from-[#6D28D9] to-[#7C3AED]' },
-  { id: 'rock', name: 'Rock & Alt', query: 'Rock Alternative Classics', color: '#DC2626', gradient: 'from-[#B91C1C] to-[#DC2626]' },
-  { id: 'electronic', name: 'Electronic & Dance', query: 'EDM Dance Club', color: '#0D9488', gradient: 'from-[#0F766E] to-[#0D9488]' },
-  { id: 'indie', name: 'Indie & Bedroom Pop', query: 'Indie Bedroom Pop', color: '#059669', gradient: 'from-[#047857] to-[#059669]' },
-  { id: 'late-night', name: 'Late Night Drive', query: 'Late Night Drive Vibes', color: '#1E40AF', gradient: 'from-[#1E3A8A] to-[#1E40AF]' },
-  { id: 'chill-lofi', name: 'Chill & Lo-Fi', query: 'Lofi Chill Beats', color: '#6D28D9', gradient: 'from-[#5B21B6] to-[#6D28D9]' },
-  { id: 'workout', name: 'Workout & Energy', query: 'Workout Gym Hype', color: '#EA580C', gradient: 'from-[#C2410C] to-[#EA580C]' },
-  { id: 'focus', name: 'Focus & Study', query: 'Deep Focus Acoustic', color: '#0891B2', gradient: 'from-[#0E7490] to-[#0891B2]' },
-  { id: 'metal', name: 'Metal & Heavy', query: 'Metal Heavy Rock', color: '#374151', gradient: 'from-[#1F2937] to-[#374151]' },
-  { id: 'ambient', name: 'Ambient & Sleep', query: 'Ambient Calm Sleep', color: '#0284C7', gradient: 'from-[#0369A1] to-[#0284C7]' },
-  { id: 'party', name: 'Party Starters', query: 'Party Anthems', color: '#DB2777', gradient: 'from-[#BE185D] to-[#DB2777]' },
-  { id: 'acoustic', name: 'Acoustic & Folk', query: 'Acoustic Folk Live', color: '#C026D3', gradient: 'from-[#A21CAF] to-[#C026D3]' },
-  { id: 'classics', name: '80s & 90s Classics', query: '80s 90s Greatest Hits', color: '#4338CA', gradient: 'from-[#3730A3] to-[#4338CA]' },
+  { id: 'pop', name: 'Pop Essentials', query: 'pop', color: '#2563EB', artwork: 'https://c.saavncdn.com/artists/Ariana_Grande_007_20260616180049_500x500.jpg' },
+  { id: 'hip-hop', name: 'Hip-Hop & Rap', query: 'hip-hop', color: '#B45309', artwork: 'https://c.saavncdn.com/artists/Kendrick_Lamar_500x500.jpg' },
+  { id: 'rb-soul', name: 'Late Night R&B', query: 'The Weeknd', color: '#4338CA', artwork: 'https://c.saavncdn.com/artists/The_Weeknd_002_20241003071400_500x500.jpg' },
+  { id: 'indie', name: 'Indie & Bedroom Pop', query: 'indie', color: '#047857', artwork: 'https://c.saavncdn.com/artists/Billie_Eilish_20190211151539_500x500.jpg' },
+  { id: 'rock', name: 'Rock & Alt', query: 'rock', color: '#991B1B', artwork: 'https://c.saavncdn.com/artists/Post_Malone_004_20190911070147_500x500.jpg' },
+  { id: 'electronic', name: 'Electronic & Dance', query: 'electronic', color: '#0F766E', artwork: 'https://c.saavncdn.com/artists/Travis_Scott_20190823072138_500x500.jpg' },
+  { id: 'alternative', name: 'Alternative', query: 'alternative', color: '#1E40AF', artwork: 'https://c.saavncdn.com/artists/Drake_006_20260520062317_500x500.jpg' },
+  { id: 'jazz', name: 'Jazz & Soul', query: 'jazz', color: '#86198F', artwork: 'https://c.saavncdn.com/artists/Eminem_003_20240403152835_500x500.jpg' },
+  { id: 'ambient', name: 'Ambient & Dream', query: 'ambient', color: '#0369A1', artwork: 'https://c.saavncdn.com/artists/Billie_Eilish_20190211151539_500x500.jpg' },
+  { id: 'folk', name: 'Acoustic & Folk', query: 'folk', color: '#6D28D9', artwork: 'https://c.saavncdn.com/artists/Post_Malone_004_20190911070147_500x500.jpg' },
+  { id: 'metal', name: 'Metal & Heavy', query: 'metal', color: '#27272A', artwork: 'https://c.saavncdn.com/artists/Travis_Scott_20190823072138_500x500.jpg' },
+  { id: 'dance', name: 'Club & Dance', query: 'dance', color: '#C2410C', artwork: 'https://c.saavncdn.com/artists/Ariana_Grande_007_20260616180049_500x500.jpg' },
+  { id: 'punk', name: 'Punk & Pop-Punk', query: 'punk', color: '#BE123C', artwork: 'https://c.saavncdn.com/artists/Eminem_003_20240403152835_500x500.jpg' },
+  { id: 'hard-rock', name: 'Hard Rock', query: 'hard rock', color: '#3F3F46', artwork: 'https://c.saavncdn.com/artists/Kendrick_Lamar_500x500.jpg' },
+  { id: 'singer', name: 'Singer-Songwriter', query: 'singer & songwriter', color: '#0E7490', artwork: 'https://c.saavncdn.com/artists/The_Weeknd_002_20241003071400_500x500.jpg' },
+  { id: 'holiday', name: 'Holiday Classics', query: 'Last Christmas Wham', color: '#14532D', artwork: '/hero-christmas.jpg' },
 ];
 
 const POPULAR_ARTISTS = [
@@ -149,9 +149,9 @@ export const Search: React.FC<SearchProps> = ({ initialQuery = '', onSelectArtis
 
   return (
     <div className="p-6 md:p-8 max-w-7xl mx-auto space-y-8 animate-in fade-in duration-200">
-      {/* Search Input Bar (Refined & Minimalist) */}
-      <div className="relative max-w-2xl">
-        <SearchIcon className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-[#8F8F99] pointer-events-none" />
+      {/* Search Input Bar (Sleek Spotify/Apple Pill) */}
+      <div className="relative max-w-xl">
+        <SearchIcon className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#8F8F99] pointer-events-none" />
         <input
           ref={inputRef}
           type="text"
@@ -163,7 +163,7 @@ export const Search: React.FC<SearchProps> = ({ initialQuery = '', onSelectArtis
             }
           }}
           placeholder="What do you want to listen to?"
-          className="w-full pl-12 pr-12 py-3.5 rounded-xl bg-[#121214] border border-[#27272A] text-[#F4F4F5] placeholder-[#8F8F99] focus:outline-none focus:border-[#52525B] focus:bg-[#16161A] text-sm md:text-base shadow-sm transition-all"
+          className="w-full pl-11 pr-14 py-3 rounded-full bg-[#18181C] border border-white/10 text-white placeholder-[#8F8F99] focus:outline-none focus:bg-[#202026] focus:border-white/25 text-sm shadow-sm transition-all"
         />
         {query ? (
           <button
@@ -171,13 +171,13 @@ export const Search: React.FC<SearchProps> = ({ initialQuery = '', onSelectArtis
               setQuery('');
               inputRef.current?.focus();
             }}
-            className="absolute right-4 top-1/2 -translate-y-1/2 p-1 text-[#8F8F99] hover:text-[#F4F4F5] transition-colors"
+            className="absolute right-4 top-1/2 -translate-y-1/2 p-1 text-[#8F8F99] hover:text-white transition-colors"
           >
             <X className="w-4 h-4" />
           </button>
         ) : (
-          <span className="hidden sm:inline absolute right-4 top-1/2 -translate-y-1/2 text-[10px] text-[#8F8F99] border border-[#27272A] rounded px-1.5 py-0.5 font-mono">
-            /
+          <span className="hidden sm:inline absolute right-4 top-1/2 -translate-y-1/2 text-[10px] text-[#8F8F99] bg-white/5 border border-white/10 rounded-full px-2 py-0.5 font-mono">
+            Ctrl K
           </span>
         )}
       </div>
@@ -347,12 +347,12 @@ export const Search: React.FC<SearchProps> = ({ initialQuery = '', onSelectArtis
             </div>
           )}
 
-          {/* Popular Artists (Circular Spotify-style Artist Cards) */}
+          {/* Popular Artists (Clean borderless Spotify-style Artist Cards with hover Play) */}
           <div className="space-y-4">
-            <h2 className="text-xl md:text-2xl font-bold tracking-tight text-[#F4F4F5] font-['Plus_Jakarta_Sans']">
+            <h2 className="text-xl md:text-2xl font-bold tracking-tight text-white font-['Plus_Jakarta_Sans']">
               Popular artists
             </h2>
-            <div className="flex gap-4 overflow-x-auto pb-2 scrollbar-none">
+            <div className="flex gap-3 overflow-x-auto pb-2 scrollbar-none snap-x snap-mandatory">
               {POPULAR_ARTISTS.map((artist) => (
                 <div
                   key={artist.name}
@@ -364,16 +364,23 @@ export const Search: React.FC<SearchProps> = ({ initialQuery = '', onSelectArtis
                       setQuery(artist.name);
                     }
                   }}
-                  className="group w-36 sm:w-40 shrink-0 p-3 rounded-lg bg-[#121214] hover:bg-[#18181C] cursor-pointer transition-colors flex flex-col items-center text-center"
+                  className="group w-36 sm:w-40 shrink-0 snap-start p-3 rounded-xl hover:bg-white/5 cursor-pointer transition-colors flex flex-col items-start text-left"
                 >
-                  <div className="relative w-28 h-28 sm:w-32 sm:h-32 rounded-full overflow-hidden bg-[#181818] shadow-md mb-3">
+                  <div className="relative w-28 h-28 sm:w-32 sm:h-32 rounded-full overflow-hidden bg-[#18181B] shadow-[0_8px_24px_rgba(0,0,0,0.5)] mb-3 self-center">
                     <img
                       src={artist.image}
                       alt={artist.name}
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover"
                     />
+                    <div className="absolute right-1.5 bottom-1.5 opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200">
+                      <div className="w-9 h-9 rounded-full bg-white text-black flex items-center justify-center shadow-xl">
+                        <Play className="w-4 h-4 fill-black ml-0.5" />
+                      </div>
+                    </div>
                   </div>
-                  <div className="text-sm font-semibold text-[#F4F4F5] truncate w-full group-hover:underline">
+                  <div className="text-sm font-semibold text-white truncate w-full group-hover:underline">
                     {artist.name}
                   </div>
                   <div className="text-xs text-[#8F8F99] mt-0.5">Artist</div>
@@ -382,27 +389,35 @@ export const Search: React.FC<SearchProps> = ({ initialQuery = '', onSelectArtis
             </div>
           </div>
 
-          {/* Browse All (16 Curated Vibrant Exploration Cards) */}
+          {/* Browse All (Spotify-style tilted cover art cards) */}
           <div className="space-y-4">
-            <h2 className="text-xl md:text-2xl font-bold tracking-tight text-[#F4F4F5] font-['Plus_Jakarta_Sans']">
+            <h2 className="text-xl md:text-2xl font-bold tracking-tight text-white font-['Plus_Jakarta_Sans']">
               Browse All
             </h2>
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3.5 sm:gap-4">
               {BROWSE_CATEGORIES.map((cat) => (
                 <div
                   key={cat.id}
                   onClick={() => setQuery(cat.query)}
                   style={{ backgroundColor: cat.color }}
-                  className="group relative h-28 rounded-xl overflow-hidden p-4 cursor-pointer shadow-md transition-all duration-200 hover:brightness-110 active:brightness-95 flex items-end justify-start"
+                  className="group relative h-28 sm:h-32 rounded-xl overflow-hidden p-4 cursor-pointer shadow-md transition-all duration-200 hover:brightness-110 active:scale-[0.98] flex items-start justify-start"
                 >
-                  {/* Subtle Gradient & Texture */}
-                  <div className={`absolute inset-0 bg-gradient-to-br ${cat.gradient} opacity-90`} />
-                  <div className="absolute inset-0 opacity-15 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px] pointer-events-none" />
+                  {/* Subtle top-left depth gradient */}
+                  <div className="absolute inset-0 bg-gradient-to-br from-black/15 via-transparent to-black/35 pointer-events-none" />
 
                   {/* Category Title */}
-                  <span className="relative z-10 text-base md:text-lg font-bold text-white tracking-tight drop-shadow-sm">
+                  <span className="relative z-10 text-base sm:text-lg font-extrabold text-white tracking-tight leading-tight max-w-[75%] drop-shadow-sm">
                     {cat.name}
                   </span>
+
+                  {/* Tilted Album Artwork in bottom-right corner (Spotify Browse All style) */}
+                  <img
+                    src={cat.artwork}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                    className="absolute -right-3 -bottom-2 w-20 h-20 sm:w-22 sm:h-22 rounded-lg object-cover rotate-[25deg] shadow-[0_6px_18px_rgba(0,0,0,0.45)] transition-transform duration-300 group-hover:rotate-[20deg] pointer-events-none"
+                  />
                 </div>
               ))}
             </div>
