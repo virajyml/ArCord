@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { ChevronRight, Play, ShieldCheck, FileText, X } from 'lucide-react';
+import { ChevronRight, Play, X } from 'lucide-react';
 import { Shelf } from '@/components/Shelf';
 import { GenreSection } from '@/components/GenreSection';
 import { HeroCampaignCard } from '@/components/HeroCampaignCard';
@@ -264,94 +264,177 @@ export const Home: React.FC<HomeProps> = ({ onSelectArtist, onSelectGenre, onSho
         </div>
       </footer>
 
-      {/* Terms & Copyright Modal */}
+      {/* Terms & Copyright Textured Monitor Screen Modal */}
       {legalModal && (
         <div
           onClick={() => setLegalModal(null)}
-          className="fixed inset-0 z-[70] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4"
+          className="fixed inset-0 z-[70] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 animate-in fade-in duration-150"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-lg rounded-2xl bg-[#101010] border border-[#27272A] shadow-2xl overflow-hidden"
+            className="w-full max-w-lg rounded-2xl bg-[#0B0C10] border border-white/10 p-1.5 shadow-[0_32px_90px_rgba(0,0,0,0.9)]"
           >
-            <div className="flex items-center justify-between px-5 py-4 border-b border-[#27272A]">
-              <div className="flex items-center gap-2">
-                {legalModal === 'copyright' ? (
-                  <ShieldCheck className="w-4 h-4 text-[#99FFE4]" />
-                ) : (
-                  <FileText className="w-4 h-4 text-[#0033FF]" />
-                )}
-                <h3 className="text-sm font-bold text-[#F4F4F5]">
+            {/* Inner Monitor Screen */}
+            <div
+              className="relative rounded-xl overflow-hidden border border-white/[0.08]"
+              style={{
+                background:
+                  legalModal === 'copyright'
+                    ? 'radial-gradient(120% 80% at 50% 0%, rgba(16, 185, 129, 0.14) 0%, rgba(0, 51, 255, 0.08) 42%, #080A0C 100%)'
+                    : 'radial-gradient(120% 80% at 50% 0%, rgba(0, 51, 255, 0.18) 0%, rgba(153, 255, 228, 0.05) 45%, #080A0F 100%)',
+              }}
+            >
+              {/* Subtle CRT / Studio Monitor Scanline Texture */}
+              <div
+                className="pointer-events-none absolute inset-0 opacity-[0.22]"
+                style={{
+                  backgroundImage:
+                    'repeating-linear-gradient(0deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 1px, transparent 1px, transparent 3px)',
+                }}
+              />
+
+              {/* Monitor Top Status Bar */}
+              <div className="relative z-10 flex items-center justify-between px-5 py-3.5 border-b border-white/[0.08] bg-black/30">
+                <div className="flex items-center gap-2.5">
+                  <span
+                    className={`w-2 h-2 rounded-full ${
+                      legalModal === 'copyright'
+                        ? 'bg-[#99FFE4] shadow-[0_0_8px_#99FFE4]'
+                        : 'bg-[#3B82F6] shadow-[0_0_8px_#3B82F6]'
+                    }`}
+                  />
+                  <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#8F8F99]">
+                    {legalModal === 'copyright' ? 'ARC_SHIELD // DMCA.02' : 'ARC_SYS // TERMS.01'}
+                  </span>
+                </div>
+                <button
+                  onClick={() => setLegalModal(null)}
+                  className="p-1 rounded-md text-[#8F8F99] hover:text-white hover:bg-white/10 transition-colors"
+                  aria-label="Close"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+
+              {/* Screen Header */}
+              <div className="relative z-10 px-6 pt-5 pb-2">
+                <h3
+                  className={`text-lg font-bold tracking-tight text-[#F4F4F5] inline-block underline underline-offset-[6px] decoration-2 ${
+                    legalModal === 'copyright' ? 'decoration-[#99FFE4]/70' : 'decoration-[#3B82F6]/80'
+                  }`}
+                >
                   {legalModal === 'copyright' ? 'Copyright & DMCA Notice' : 'Terms & Conditions'}
                 </h3>
               </div>
-              <button
-                onClick={() => setLegalModal(null)}
-                className="p-1 rounded-lg text-[#8F8F99] hover:text-[#F4F4F5] hover:bg-[#171717] transition-colors"
-                aria-label="Close"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
 
-            <div className="p-5 space-y-3 text-xs leading-relaxed text-[#A1A1AA] max-h-[65vh] overflow-y-auto">
-              {legalModal === 'copyright' ? (
-                <>
-                  <p className="text-[#F4F4F5] font-semibold">
-                    Zero Hosting &amp; Third-Party Metadata Disclaimer
-                  </p>
-                  <p>
-                    ArCord does not host, store, upload, or distribute any audio files, album artwork, or lyrics on its own servers. All audio streams, metadata, and artwork are retrieved dynamically in real time from publicly accessible third-party APIs and CDNs.
-                  </p>
-                  <p>
-                    All trademarks, song titles, artist names, album covers, and audio recordings remain the exclusive property of their respective copyright holders, record labels, and licensors.
-                  </p>
-                  <p>
-                    ArCord is a non-commercial, ad-free personal web player interface built for educational and demonstration purposes. No monetization, subscriptions, or advertisements are served on this platform.
-                  </p>
-                  <p>
-                    If you are a copyright owner or authorized agent and believe any linked content infringes your rights, please contact the respective upstream media provider or reach out via Instagram (@viraj.yml) for immediate reference removal.
-                  </p>
-                </>
-              ) : (
-                <>
-                  <p className="text-[#F4F4F5] font-semibold">
-                    1. Acceptance of Terms
-                  </p>
-                  <p>
-                    By accessing and using ArCord, you agree to use this web player strictly for personal, non-commercial listening.
-                  </p>
-                  <p className="text-[#F4F4F5] font-semibold">
-                    2. Service Availability &amp; External Streams
-                  </p>
-                  <p>
-                    Track availability, stream bitrates, and synced lyrics depend on third-party public endpoints and are provided &ldquo;as is&rdquo; without warranties of uninterrupted availability.
-                  </p>
-                  <p className="text-[#F4F4F5] font-semibold">
-                    3. User Data &amp; Privacy
-                  </p>
-                  <p>
-                    Your liked songs, custom playlists, and listening history are stored locally in your browser or synced to your own authenticated session. ArCord does not sell or share personal listening data.
-                  </p>
-                </>
-              )}
-            </div>
+              {/* Screen Body */}
+              <div className="relative z-10 px-6 py-4 space-y-4 text-[13px] leading-relaxed text-[#B4B4BE] max-h-[60vh] overflow-y-auto">
+                {legalModal === 'copyright' ? (
+                  <>
+                    <div className="space-y-1.5">
+                      <p className="text-xs font-mono uppercase tracking-wider text-[#99FFE4] underline decoration-[#99FFE4]/40 underline-offset-4">
+                        Zero Hosting &amp; Third-Party APIs
+                      </p>
+                      <p>
+                        <span className="text-[#F4F4F5] font-medium">ArCord</span> does{' '}
+                        <span className="text-[#F4F4F5] underline decoration-white/30 underline-offset-4">
+                          not host, store, upload, or distribute
+                        </span>{' '}
+                        any audio files, artwork, or lyrics on its own servers. All media is streamed dynamically in real time from publicly accessible third-party APIs and CDNs.
+                      </p>
+                    </div>
 
-            <div className="px-5 py-3 border-t border-[#27272A] flex items-center justify-between bg-[#09090B]">
-              <a
-                href="https://www.instagram.com/viraj.yml/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-xs text-[#8F8F99] hover:text-[#99FFE4] transition-colors"
-              >
-                Contact: @viraj.yml
-              </a>
-              <button
-                onClick={() => setLegalModal(null)}
-                className="px-4 py-1.5 rounded-lg bg-[#0033FF] hover:bg-[#1A4BFF] text-white text-xs font-semibold transition-colors"
-              >
-                Got it
-              </button>
+                    <div className="space-y-1.5">
+                      <p className="text-xs font-mono uppercase tracking-wider text-[#99FFE4] underline decoration-[#99FFE4]/40 underline-offset-4">
+                        Intellectual Property Rights
+                      </p>
+                      <p>
+                        All trademarks, song titles, artist names, album covers, and audio recordings remain the{' '}
+                        <span className="text-[#F4F4F5] underline decoration-white/30 underline-offset-4">
+                          exclusive property of their respective copyright holders
+                        </span>
+                        , record labels, and licensors.
+                      </p>
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <p className="text-xs font-mono uppercase tracking-wider text-[#99FFE4] underline decoration-[#99FFE4]/40 underline-offset-4">
+                        Non-Commercial &amp; Takedown
+                      </p>
+                      <p>
+                        ArCord is a free, ad-free personal web player built strictly for educational and demonstration use. Copyright owners may reach out via{' '}
+                        <a
+                          href="https://www.instagram.com/viraj.yml/"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-[#99FFE4] font-medium underline decoration-[#99FFE4]/60 underline-offset-4 hover:text-white transition-colors"
+                        >
+                          Instagram (@viraj.yml)
+                        </a>{' '}
+                        for immediate reference removal.
+                      </p>
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    <div className="space-y-1.5">
+                      <p className="text-xs font-mono uppercase tracking-wider text-[#60A5FA] underline decoration-[#3B82F6]/50 underline-offset-4">
+                        01. Acceptance of Terms
+                      </p>
+                      <p>
+                        By accessing ArCord, you agree to use this player strictly for{' '}
+                        <span className="text-[#F4F4F5] underline decoration-white/30 underline-offset-4">
+                          personal, non-commercial listening
+                        </span>
+                        .
+                      </p>
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <p className="text-xs font-mono uppercase tracking-wider text-[#60A5FA] underline decoration-[#3B82F6]/50 underline-offset-4">
+                        02. External Streams &amp; Availability
+                      </p>
+                      <p>
+                        Track availability, stream bitrates, and synced lyrics rely on external public endpoints and are provided{' '}
+                        <span className="text-[#F4F4F5] underline decoration-white/30 underline-offset-4">
+                          &ldquo;as is&rdquo;
+                        </span>{' '}
+                        without uptime guarantees.
+                      </p>
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <p className="text-xs font-mono uppercase tracking-wider text-[#60A5FA] underline decoration-[#3B82F6]/50 underline-offset-4">
+                        03. User Data &amp; Privacy
+                      </p>
+                      <p>
+                        Liked songs, playlists, and listening history stay in your own browser or authenticated session.{' '}
+                        <span className="text-[#F4F4F5] underline decoration-white/30 underline-offset-4">
+                          Zero tracking, zero ads, zero data selling.
+                        </span>
+                      </p>
+                    </div>
+                  </>
+                )}
+              </div>
+
+              {/* Monitor Bottom Bar */}
+              <div className="relative z-10 px-6 py-3.5 border-t border-white/[0.08] flex items-center justify-between bg-black/40">
+                <a
+                  href="https://www.instagram.com/viraj.yml/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-xs font-mono text-[#8F8F99] hover:text-[#99FFE4] underline decoration-white/20 hover:decoration-[#99FFE4] underline-offset-4 transition-colors"
+                >
+                  @viraj.yml
+                </a>
+                <button
+                  onClick={() => setLegalModal(null)}
+                  className="px-4 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 border border-white/15 text-white text-xs font-semibold transition-colors"
+                >
+                  Close
+                </button>
+              </div>
             </div>
           </div>
         </div>
