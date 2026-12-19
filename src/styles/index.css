@@ -152,4 +152,5 @@
 }
 .animate-edge-breathe {
   animation: edgeBreathe 3.2s ease-in-out infinite;
+  will-change: opacity;
 }

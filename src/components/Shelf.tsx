@@ -85,6 +85,8 @@ export const Shelf: React.FC<ShelfProps> = ({ shelf, onSelectArtist, onShowAll }
                 <img
                   src={track.artworkUrl || '/favicon.svg'}
                   alt={track.title}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover"
                 />
 

@@ -62,17 +62,6 @@ export const QueueDrawer: React.FC<QueueDrawerProps> = ({
     };
   }, [currentTrack?.id]);
 
-  useEffect(() => {
-    if (activeTab === 'lyrics' && activeLineRef.current) {
-      activeLineRef.current.scrollIntoView({
-        behavior: 'smooth',
-        block: 'center',
-      });
-    }
-  }, [currentTime, activeTab]);
-
-  if (!isOpen) return null;
-
   const currentMs = currentTime * 1000;
   let activeLyricIndex = -1;
   if (lyricsData?.synced && lyricsData.lines.length > 0) {
@@ -84,6 +73,17 @@ export const QueueDrawer: React.FC<QueueDrawerProps> = ({
       }
     }
   }
+
+  useEffect(() => {
+    if (activeTab === 'lyrics' && activeLyricIndex >= 0 && activeLineRef.current) {
+      activeLineRef.current.scrollIntoView({
+        behavior: 'smooth',
+        block: 'center',
+      });
+    }
+  }, [activeLyricIndex, activeTab]);
+
+  if (!isOpen) return null;
 
   return (
     <div className="fixed top-0 right-0 bottom-0 md:bottom-[72px] w-full sm:w-96 bg-[#09090B]/98 border-l border-[#1F1F23] backdrop-blur-2xl z-[70] flex flex-col shadow-2xl animate-in slide-in-from-right duration-200">

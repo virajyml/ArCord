@@ -177,17 +177,6 @@ export const FullscreenPlayer: React.FC<FullscreenPlayerProps> = ({
     };
   }, [currentTrack?.id, isOpen]);
 
-  useEffect(() => {
-    if (viewMode === 'scroll' && activeLineRef.current) {
-      activeLineRef.current.scrollIntoView({
-        behavior: 'smooth',
-        block: 'center',
-      });
-    }
-  }, [currentTime, isOpen, viewMode]);
-
-  if (!isOpen || !currentTrack) return null;
-
   const currentMs = currentTime * 1000;
   let activeLyricIndex = -1;
   if (lyricsData?.synced && lyricsData.lines.length > 0) {
@@ -199,6 +188,17 @@ export const FullscreenPlayer: React.FC<FullscreenPlayerProps> = ({
       }
     }
   }
+
+  useEffect(() => {
+    if (viewMode === 'scroll' && activeLyricIndex >= 0 && activeLineRef.current) {
+      activeLineRef.current.scrollIntoView({
+        behavior: 'smooth',
+        block: 'center',
+      });
+    }
+  }, [activeLyricIndex, isOpen, viewMode]);
+
+  if (!isOpen || !currentTrack) return null;
 
   const activeLine =
     lyricsData?.synced && activeLyricIndex >= 0

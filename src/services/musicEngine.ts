@@ -447,7 +447,6 @@ export const musicEngine = {
     const targetVibeArtist = vibe?.name || 'The Weeknd';
 
     try {
-      // 1. Today's Top Hits (Matching user reference: Ariana Grande, ADÉLA, Sam Fender, Noah Kahan, plus Billie Eilish, Sabrina Carpenter, Bruno Mars, Benson Boone, Teddy Swims, The Weeknd, Kendrick Lamar)
       const trendingQueries = [
         'hate that i made you love me Ariana Grande',
         'Aint In LA ADELA',
@@ -464,17 +463,6 @@ export const musicEngine = {
         'Houdini Dua Lipa',
         'Too Sweet Hozier',
       ];
-      const trendingSongs = await this.fetchDiverseTracks(trendingQueries);
-      shelves.push({
-        id: 'trending-now',
-        title: "Today's Top Hits",
-        subtitle: 'The hottest global records dominating streaming charts right now',
-        type: 'track',
-        badge: 'TRENDING',
-        items: trendingSongs.length > 0 ? trendingSongs : this.getFallbackCatalog().slice(0, 8),
-      });
-
-      // 2. English GOATs / Hall of Fame (Titans of global music, strictly 1 top song per distinct legend)
       const goatQueries = [
         'Starboy The Weeknd',
         'Gods Plan Drake',
@@ -490,21 +478,6 @@ export const musicEngine = {
         'Levitating Dua Lipa',
         'Shape of You Ed Sheeran',
       ];
-      const goatedSongs = await this.fetchDiverseTracks(goatQueries);
-      shelves.push({
-        id: 'english-goats',
-        title: 'English GOATs / Hall of Fame',
-        subtitle: 'The certified titans of global music: Drake, The Weeknd, Travis Scott, Taylor Swift, Post Malone & more',
-        type: 'track',
-        badge: 'GOATED',
-        items: goatedSongs.length > 0 ? goatedSongs : this.getFallbackCatalog(),
-      });
-
-      // 3. Dynamic Vibe Match: "Because You Listened to [Artist]"
-      const vibeShelf = await this.getVibeShelf(targetVibeArtist);
-      shelves.push(vibeShelf);
-
-      // 4. All-Time Favorites
       const allTimeQueries = [
         'Bohemian Rhapsody Queen',
         'Billie Jean Michael Jackson',
@@ -517,7 +490,35 @@ export const musicEngine = {
         'Hotel California Eagles',
         'Sweet Child O Mine Guns N Roses',
       ];
-      const allTimeSongs = await this.fetchDiverseTracks(allTimeQueries);
+
+      // Fetch all 4 discover shelves concurrently for 3-4x faster initial load
+      const [trendingSongs, goatedSongs, vibeShelf, allTimeSongs] = await Promise.all([
+        this.fetchDiverseTracks(trendingQueries),
+        this.fetchDiverseTracks(goatQueries),
+        this.getVibeShelf(targetVibeArtist),
+        this.fetchDiverseTracks(allTimeQueries),
+      ]);
+
+      shelves.push({
+        id: 'trending-now',
+        title: "Today's Top Hits",
+        subtitle: 'The hottest global records dominating streaming charts right now',
+        type: 'track',
+        badge: 'TRENDING',
+        items: trendingSongs.length > 0 ? trendingSongs : this.getFallbackCatalog().slice(0, 8),
+      });
+
+      shelves.push({
+        id: 'english-goats',
+        title: 'English GOATs / Hall of Fame',
+        subtitle: 'The certified titans of global music: Drake, The Weeknd, Travis Scott, Taylor Swift, Post Malone & more',
+        type: 'track',
+        badge: 'GOATED',
+        items: goatedSongs.length > 0 ? goatedSongs : this.getFallbackCatalog(),
+      });
+
+      shelves.push(vibeShelf);
+
       shelves.push({
         id: 'all-time-favorites',
         title: 'All-Time Favorites',

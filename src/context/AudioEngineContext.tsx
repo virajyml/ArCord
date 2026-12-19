@@ -440,10 +440,12 @@ export const AudioEngineProvider: React.FC<{ children: React.ReactNode }> = ({ c
       if (details.seekTime !== undefined) seek(details.seekTime);
     });
     navigator.mediaSession.setActionHandler('seekbackward', (details) => {
-      seek(currentTime - (details.seekOffset || 10));
+      const t = primaryAudio.current?.currentTime || 0;
+      seek(t - (details.seekOffset || 10));
     });
     navigator.mediaSession.setActionHandler('seekforward', (details) => {
-      seek(currentTime + (details.seekOffset || 10));
+      const t = primaryAudio.current?.currentTime || 0;
+      seek(t + (details.seekOffset || 10));
     });
 
     return () => {
@@ -455,7 +457,7 @@ export const AudioEngineProvider: React.FC<{ children: React.ReactNode }> = ({ c
       navigator.mediaSession.setActionHandler('seekbackward', null);
       navigator.mediaSession.setActionHandler('seekforward', null);
     };
-  }, [currentTrack, currentTime, togglePlayPause, prevTrack, nextTrack, seek]);
+  }, [currentTrack, togglePlayPause, prevTrack, nextTrack, seek]);
 
   const toggleCrossfade = useCallback(() => {
     setCrossfadeEnabled((prev) => {
