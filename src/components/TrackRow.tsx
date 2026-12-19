@@ -15,7 +15,7 @@ interface TrackRowProps {
   onRemoveFromPlaylist?: () => void;
 }
 
-export const TrackRow: React.FC<TrackRowProps> = ({
+export const TrackRow: React.FC<TrackRowProps> = React.memo(({
   track,
   index,
   playlistContext,
@@ -107,6 +107,8 @@ export const TrackRow: React.FC<TrackRowProps> = ({
         <img
           src={track.artworkUrl || '/favicon.svg'}
           alt={track.title}
+          loading="lazy"
+          decoding="async"
           className="w-10 h-10 rounded-lg object-cover shrink-0 border border-[#27272A]"
         />
 
@@ -225,4 +227,4 @@ export const TrackRow: React.FC<TrackRowProps> = ({
       </div>
     </div>
   );
-};
+});

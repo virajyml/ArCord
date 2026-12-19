@@ -17,7 +17,7 @@ import {
   Moon,
   Waves,
 } from 'lucide-react';
-import { useAudioEngine } from '@/context/AudioEngineContext';
+import { useAudioEngine, useAudioTime } from '@/context/AudioEngineContext';
 import { useAuth } from '@/context/AuthContext';
 import { formatDuration } from '@/utils/formatters';
 import type { AudioQuality } from '@/types/music';
@@ -42,7 +42,6 @@ export const PlayerBar: React.FC<PlayerBarProps> = ({
   const {
     currentTrack,
     isPlaying,
-    currentTime,
     duration,
     togglePlayPause,
     seek,
@@ -63,6 +62,7 @@ export const PlayerBar: React.FC<PlayerBarProps> = ({
     sleepRemainingSec,
     setSleepTimer,
   } = useAudioEngine();
+  const { currentTime } = useAudioTime();
 
   const { likedSongIds, toggleLike } = useAuth();
   const [hoverTime, setHoverTime] = useState<number | null>(null);

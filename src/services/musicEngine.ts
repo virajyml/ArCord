@@ -5,8 +5,34 @@ import { storage } from '@/utils/storage';
 
 const API_BASE = typeof window !== 'undefined' ? '/api/saavn/api.php' : 'https://www.jiosaavn.com/api.php';
 
-// In-memory cache
+// In-memory cache & in-flight request deduplication
 const memCache = new Map<string, { data: any; expiresAt: number }>();
+const inFlightSearches = new Map<string, Promise<Track[]>>();
+
+// Simple concurrency semaphore so cold loads don't flood the browser connection pool
+const MAX_CONCURRENT_REQUESTS = 6;
+let activeRequests = 0;
+const requestQueue: Array<() => void> = [];
+
+function runWithLimit<T>(fn: () => Promise<T>): Promise<T> {
+  return new Promise<T>((resolve, reject) => {
+    const run = () => {
+      activeRequests++;
+      fn()
+        .then(resolve, reject)
+        .finally(() => {
+          activeRequests--;
+          const next = requestQueue.shift();
+          if (next) next();
+        });
+    };
+    if (activeRequests < MAX_CONCURRENT_REQUESTS) {
+      run();
+    } else {
+      requestQueue.push(run);
+    }
+  });
+}
 
 function getCached<T>(key: string): T | null {
   const now = Date.now();
@@ -227,7 +253,7 @@ export const musicEngine = {
     }
   },
   /**
-   * Search tracks
+   * Search tracks (with in-flight deduplication + concurrency limiting)
    */
   async searchTracks(query: string, page = 1, count = 20): Promise<Track[]> {
     const trimmed = query.trim();
@@ -237,27 +263,37 @@ export const musicEngine = {
     const cached = getCached<Track[]>(cacheKey);
     if (cached) return cached;
 
-    try {
-      const url = `${API_BASE}?__call=search.getResults&_format=json&_marker=0&api_version=4&ctx=web6dot0&n=${count}&p=${page}&q=${encodeURIComponent(trimmed)}`;
-      const res = await fetch(url, { signal: AbortSignal.timeout(6000) });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const data = await res.json();
-      const rawResults = (data.results || []).map(mapRawSong).filter((t: Track) => Boolean(t.id));
-      const results = deduplicateSearchResults(rawResults);
-      if (results.length > 0) {
-        setCached(cacheKey, results, 600);
-        return results;
+    const existing = inFlightSearches.get(cacheKey);
+    if (existing) return existing;
+
+    const reqPromise = runWithLimit(async () => {
+      try {
+        const url = `${API_BASE}?__call=search.getResults&_format=json&_marker=0&api_version=4&ctx=web6dot0&n=${count}&p=${page}&q=${encodeURIComponent(trimmed)}`;
+        const res = await fetch(url, { signal: AbortSignal.timeout(6000) });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        const rawResults = (data.results || []).map(mapRawSong).filter((t: Track) => Boolean(t.id));
+        const results = deduplicateSearchResults(rawResults);
+        if (results.length > 0) {
+          setCached(cacheKey, results, 600);
+          return results;
+        }
+        throw new Error('Empty search results');
+      } catch (err) {
+        console.warn('[ArCord MusicEngine] Search network error:', err);
+        return this.getFallbackCatalog().filter(
+          (t) =>
+            t.title.toLowerCase().includes(trimmed.toLowerCase()) ||
+            t.artist.toLowerCase().includes(trimmed.toLowerCase()) ||
+            t.album.toLowerCase().includes(trimmed.toLowerCase())
+        );
+      } finally {
+        inFlightSearches.delete(cacheKey);
       }
-      throw new Error('Empty search results');
-    } catch (err) {
-      console.warn('[Zunio MusicEngine] Search network error:', err);
-      return this.getFallbackCatalog().filter(
-        (t) =>
-          t.title.toLowerCase().includes(trimmed.toLowerCase()) ||
-          t.artist.toLowerCase().includes(trimmed.toLowerCase()) ||
-          t.album.toLowerCase().includes(trimmed.toLowerCase())
-      );
-    }
+    });
+
+    inFlightSearches.set(cacheKey, reqPromise);
+    return reqPromise;
   },
 
   /**
@@ -440,18 +476,21 @@ export const musicEngine = {
    * 4. Vibe Match (dynamic based on last searched/played artist)
    */
   async getDiscoverShelves(): Promise<Shelf[]> {
-    const shelves: Shelf[] = [];
-
     // Check user's recent vibe artist
     const vibe = storage.get<{ name: string; timestamp: number } | null>('vibe_artist', null);
     const targetVibeArtist = vibe?.name || 'The Weeknd';
 
+    const shelfCacheKey = `discover_shelves_v2_${targetVibeArtist.toLowerCase()}`;
+    const cachedShelves = getCached<Shelf[]>(shelfCacheKey);
+    if (cachedShelves && cachedShelves.length > 0) {
+      return cachedShelves;
+    }
+
+    const shelves: Shelf[] = [];
+
     try {
       const trendingQueries = [
         'hate that i made you love me Ariana Grande',
-        'Aint In LA ADELA',
-        'Rein Me In Sam Fender',
-        'Orbiter Noah Kahan',
         'Birds of a feather Billie Eilish',
         'Espresso Sabrina Carpenter',
         'Die With A Smile Bruno Mars',
@@ -459,9 +498,7 @@ export const musicEngine = {
         'Lose Control Teddy Swims',
         'Timeless The Weeknd',
         'Not Like Us Kendrick Lamar',
-        'Cruel Summer Taylor Swift',
         'Houdini Dua Lipa',
-        'Too Sweet Hozier',
       ];
       const goatQueries = [
         'Starboy The Weeknd',
@@ -472,10 +509,6 @@ export const musicEngine = {
         'Circles Post Malone',
         'Flashing Lights Kanye West',
         'Stay Justin Bieber',
-        'Locked Out of Heaven Bruno Mars',
-        'bad guy Billie Eilish',
-        'Blank Space Taylor Swift',
-        'Levitating Dua Lipa',
         'Shape of You Ed Sheeran',
       ];
       const allTimeQueries = [
@@ -486,12 +519,11 @@ export const musicEngine = {
         'Get Lucky Daft Punk',
         'Viva La Vida Coldplay',
         'Do I Wanna Know Arctic Monkeys',
-        'Back In Black AC DC',
         'Hotel California Eagles',
         'Sweet Child O Mine Guns N Roses',
       ];
 
-      // Fetch all 4 discover shelves concurrently for 3-4x faster initial load
+      // Fetch all 4 discover shelves concurrently (throttled safely by runWithLimit)
       const [trendingSongs, goatedSongs, vibeShelf, allTimeSongs] = await Promise.all([
         this.fetchDiverseTracks(trendingQueries),
         this.fetchDiverseTracks(goatQueries),
@@ -527,6 +559,8 @@ export const musicEngine = {
         badge: 'ALL TIME',
         items: allTimeSongs.length > 0 ? allTimeSongs : this.getFallbackCatalog(),
       });
+
+      setCached(shelfCacheKey, shelves, 600);
 
       return shelves;
     } catch (err) {

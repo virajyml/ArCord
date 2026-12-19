@@ -9,7 +9,7 @@ interface ShelfProps {
   onShowAll?: (shelf: ShelfType) => void;
 }
 
-export const Shelf: React.FC<ShelfProps> = ({ shelf, onSelectArtist, onShowAll }) => {
+export const Shelf: React.FC<ShelfProps> = React.memo(({ shelf, onSelectArtist, onShowAll }) => {
   const scrollRef = useRef<HTMLDivElement>(null);
   const { playTrack, togglePlayPause, currentTrack, isPlaying } = useAudioEngine();
 
@@ -78,7 +78,7 @@ export const Shelf: React.FC<ShelfProps> = ({ shelf, onSelectArtist, onShowAll }
             <div
               key={track.id}
               onClick={() => playTrack(track, tracks)}
-              className="group w-36 sm:w-44 md:w-48 shrink-0 snap-start p-2.5 sm:p-3 rounded-lg bg-[#121214] hover:bg-[#18181C] border border-transparent hover:border-[#27272A]/50 cursor-pointer transition-all duration-200"
+              className="group w-36 sm:w-44 md:w-48 shrink-0 snap-start p-2.5 sm:p-3 rounded-lg bg-[#121214] hover:bg-[#18181C] border border-transparent hover:border-[#27272A]/50 cursor-pointer transition-colors duration-150"
             >
               {/* Artwork Container */}
               <div className="relative aspect-square w-full rounded-md overflow-hidden bg-[#101010] shadow-md">
@@ -146,4 +146,4 @@ export const Shelf: React.FC<ShelfProps> = ({ shelf, onSelectArtist, onShowAll }
       </div>
     </section>
   );
-};
+});

@@ -20,7 +20,7 @@ import {
   X,
 } from 'lucide-react';
 import { WorkflowIcon, type WorkflowIconHandle } from '@/components/WorkflowIcon';
-import { useAudioEngine } from '@/context/AudioEngineContext';
+import { useAudioEngine, useAudioTime } from '@/context/AudioEngineContext';
 import { useAuth } from '@/context/AuthContext';
 import { useToast } from '@/components/Toast';
 import { lyricsService } from '@/services/lyricsService';
@@ -62,7 +62,6 @@ export const FullscreenPlayer: React.FC<FullscreenPlayerProps> = ({
   const {
     currentTrack,
     isPlaying,
-    currentTime,
     duration,
     togglePlayPause,
     seek,
@@ -79,6 +78,7 @@ export const FullscreenPlayer: React.FC<FullscreenPlayerProps> = ({
     quality,
     queue,
   } = useAudioEngine();
+  const { currentTime } = useAudioTime();
 
   const { likedSongIds, toggleLike, playlists, addTrackToPlaylist, createPlaylist } = useAuth();
   const { showToast } = useToast();

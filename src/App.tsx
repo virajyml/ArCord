@@ -1,18 +1,30 @@
-import React, { useState } from 'react';
+import React, { useState, lazy, Suspense } from 'react';
 import { Sidebar } from '@/components/Sidebar';
 import { PlayerBar } from '@/components/PlayerBar';
-import { QueueDrawer } from '@/components/QueueDrawer';
-import { FullscreenPlayer } from '@/components/FullscreenPlayer';
 import { MobileNav } from '@/components/MobileNav';
 import { Home } from '@/pages/Home';
-import { Search } from '@/pages/Search';
-import { Library } from '@/pages/Library';
-import { LikedSongs } from '@/pages/LikedSongs';
-import { PlaylistDetail } from '@/pages/PlaylistDetail';
-import { ArtistDetail } from '@/pages/ArtistDetail';
-import { AlbumDetail } from '@/pages/AlbumDetail';
-import { CommandPalette } from '@/components/CommandPalette';
 import { useKeyboardShortcuts } from '@/hooks/useKeyboardShortcuts';
+
+const Search = lazy(() => import('@/pages/Search').then((m) => ({ default: m.Search })));
+const Library = lazy(() => import('@/pages/Library').then((m) => ({ default: m.Library })));
+const LikedSongs = lazy(() => import('@/pages/LikedSongs').then((m) => ({ default: m.LikedSongs })));
+const PlaylistDetail = lazy(() => import('@/pages/PlaylistDetail').then((m) => ({ default: m.PlaylistDetail })));
+const ArtistDetail = lazy(() => import('@/pages/ArtistDetail').then((m) => ({ default: m.ArtistDetail })));
+const AlbumDetail = lazy(() => import('@/pages/AlbumDetail').then((m) => ({ default: m.AlbumDetail })));
+const QueueDrawer = lazy(() => import('@/components/QueueDrawer').then((m) => ({ default: m.QueueDrawer })));
+const FullscreenPlayer = lazy(() => import('@/components/FullscreenPlayer').then((m) => ({ default: m.FullscreenPlayer })));
+const CommandPalette = lazy(() => import('@/components/CommandPalette').then((m) => ({ default: m.CommandPalette })));
+
+const PageLoader = () => (
+  <div className="p-6 md:p-8 max-w-7xl mx-auto space-y-6 animate-in fade-in duration-150">
+    <div className="h-10 w-64 bg-[#171717] rounded-xl animate-shimmer" />
+    <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+      {[1, 2, 3, 4].map((i) => (
+        <div key={i} className="h-48 bg-[#171717] rounded-xl animate-shimmer" />
+      ))}
+    </div>
+  </div>
+);
 
 export const App: React.FC = () => {
   const [currentTab, setCurrentTab] = useState<'home' | 'search' | 'library' | 'liked' | 'playlist' | 'artist' | 'album'>('home');
@@ -93,56 +105,58 @@ export const App: React.FC = () => {
 
       {/* 2. Main Fluid Viewport (Scrollable, padded for player bar + mobile mini-player) */}
       <main className="flex-1 overflow-y-auto pb-36 md:pb-24 bg-[#09090B]">
-        {currentTab === 'home' && (
-          <Home
-            onSelectArtist={handleSelectArtist}
-            onSelectGenre={handleSelectGenre}
-            onShowAll={(shelf) => {
-              setSearchInitialQuery(shelf.title);
-              setCurrentTab('search');
-            }}
-          />
-        )}
-        {currentTab === 'search' && (
-          <Search
-            initialQuery={searchInitialQuery}
-            onSelectArtist={handleSelectArtist}
-            onSelectAlbum={handleSelectAlbum}
-          />
-        )}
-        {currentTab === 'library' && (
-          <Library
-            onSelectPlaylist={(plId) => handleSelectTab('playlist', { playlistId: plId })}
-            onSelectLiked={() => handleSelectTab('liked')}
-          />
-        )}
-        {currentTab === 'liked' && (
-          <LikedSongs onSelectArtist={handleSelectArtist} />
-        )}
-        {currentTab === 'playlist' && activePlaylistId && (
-          <PlaylistDetail
-            playlistId={activePlaylistId}
-            onNavigateBack={() => setCurrentTab('library')}
-            onSelectArtist={handleSelectArtist}
-          />
-        )}
-        {currentTab === 'artist' && activeArtistName && (
-          <ArtistDetail
-            artistName={activeArtistName}
-            onSelectArtist={handleSelectArtist}
-            onSelectAlbum={handleSelectAlbum}
-            onNavigateBack={() => setCurrentTab('home')}
-          />
-        )}
-        {currentTab === 'album' && activeAlbumId && (
-          <AlbumDetail
-            albumId={activeAlbumId}
-            fallbackMeta={activeAlbumMeta}
-            onSelectArtist={handleSelectArtist}
-            onSelectAlbum={handleSelectAlbum}
-            onNavigateBack={() => setCurrentTab('artist')}
-          />
-        )}
+        <Suspense fallback={<PageLoader />}>
+          {currentTab === 'home' && (
+            <Home
+              onSelectArtist={handleSelectArtist}
+              onSelectGenre={handleSelectGenre}
+              onShowAll={(shelf) => {
+                setSearchInitialQuery(shelf.title);
+                setCurrentTab('search');
+              }}
+            />
+          )}
+          {currentTab === 'search' && (
+            <Search
+              initialQuery={searchInitialQuery}
+              onSelectArtist={handleSelectArtist}
+              onSelectAlbum={handleSelectAlbum}
+            />
+          )}
+          {currentTab === 'library' && (
+            <Library
+              onSelectPlaylist={(plId) => handleSelectTab('playlist', { playlistId: plId })}
+              onSelectLiked={() => handleSelectTab('liked')}
+            />
+          )}
+          {currentTab === 'liked' && (
+            <LikedSongs onSelectArtist={handleSelectArtist} />
+          )}
+          {currentTab === 'playlist' && activePlaylistId && (
+            <PlaylistDetail
+              playlistId={activePlaylistId}
+              onNavigateBack={() => setCurrentTab('library')}
+              onSelectArtist={handleSelectArtist}
+            />
+          )}
+          {currentTab === 'artist' && activeArtistName && (
+            <ArtistDetail
+              artistName={activeArtistName}
+              onSelectArtist={handleSelectArtist}
+              onSelectAlbum={handleSelectAlbum}
+              onNavigateBack={() => setCurrentTab('home')}
+            />
+          )}
+          {currentTab === 'album' && activeAlbumId && (
+            <AlbumDetail
+              albumId={activeAlbumId}
+              fallbackMeta={activeAlbumMeta}
+              onSelectArtist={handleSelectArtist}
+              onSelectAlbum={handleSelectAlbum}
+              onNavigateBack={() => setCurrentTab('artist')}
+            />
+          )}
+        </Suspense>
       </main>
 
       {/* 3. Persistent Bottom Player Bar (84px fixed, desktop) */}
@@ -157,30 +171,42 @@ export const App: React.FC = () => {
         />
       </div>
 
-      {/* 4. Slide-Over Queue & Synced Lyrics Drawer */}
-      <QueueDrawer
-        isOpen={isQueueOpen}
-        onClose={() => setIsQueueOpen(false)}
-        defaultTab={drawerDefaultTab}
-      />
+      {/* 4. Slide-Over Queue & Synced Lyrics Drawer (mounted only when open) */}
+      {isQueueOpen && (
+        <Suspense fallback={null}>
+          <QueueDrawer
+            isOpen={isQueueOpen}
+            onClose={() => setIsQueueOpen(false)}
+            defaultTab={drawerDefaultTab}
+          />
+        </Suspense>
+      )}
 
-      {/* 5. Fullscreen Immersive Stage */}
-      <FullscreenPlayer
-        isOpen={isFullscreen}
-        onClose={() => setIsFullscreen(false)}
-        onSelectArtist={handleSelectArtist}
-        onOpenQueue={() => {
-          setDrawerDefaultTab('queue');
-          setIsQueueOpen(true);
-        }}
-      />
+      {/* 5. Fullscreen Immersive Stage (mounted only when open) */}
+      {isFullscreen && (
+        <Suspense fallback={null}>
+          <FullscreenPlayer
+            isOpen={isFullscreen}
+            onClose={() => setIsFullscreen(false)}
+            onSelectArtist={handleSelectArtist}
+            onOpenQueue={() => {
+              setDrawerDefaultTab('queue');
+              setIsQueueOpen(true);
+            }}
+          />
+        </Suspense>
+      )}
 
       {/* 6. Spotlight Quick-Play Palette (Cmd/Ctrl + K or /) */}
-      <CommandPalette
-        isOpen={isCommandOpen}
-        onClose={() => setIsCommandOpen(false)}
-        onSelectArtist={handleSelectArtist}
-      />
+      {isCommandOpen && (
+        <Suspense fallback={null}>
+          <CommandPalette
+            isOpen={isCommandOpen}
+            onClose={() => setIsCommandOpen(false)}
+            onSelectArtist={handleSelectArtist}
+          />
+        </Suspense>
+      )}
 
       {/* 7. Mobile Experience (< 768px) */}
       <MobileNav

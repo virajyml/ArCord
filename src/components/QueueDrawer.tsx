@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { X, Trash2, ChevronUp, ChevronDown, Music, Play, Mic2, ListOrdered } from 'lucide-react';
-import { useAudioEngine } from '@/context/AudioEngineContext';
+import { useAudioEngine, useAudioTime } from '@/context/AudioEngineContext';
 import { lyricsService } from '@/services/lyricsService';
 import type { LyricsData } from '@/types/music';
 
@@ -19,13 +19,13 @@ export const QueueDrawer: React.FC<QueueDrawerProps> = ({
     queue,
     queueIndex,
     currentTrack,
-    currentTime,
     playTrack,
     removeFromQueue,
     reorderQueue,
     clearQueue,
     seek,
   } = useAudioEngine();
+  const { currentTime } = useAudioTime();
 
   const [activeTab, setActiveTab] = useState<'queue' | 'lyrics'>(defaultTab);
   const [lyricsData, setLyricsData] = useState<LyricsData | null>(null);

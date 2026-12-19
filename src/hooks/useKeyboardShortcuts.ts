@@ -6,7 +6,7 @@ export function useKeyboardShortcuts(onFocusSearch?: () => void) {
   const {
     togglePlayPause,
     seek,
-    currentTime,
+    getCurrentTime,
     duration,
     toggleMute,
     nextTrack,
@@ -45,14 +45,14 @@ export function useKeyboardShortcuts(onFocusSearch?: () => void) {
       // Seek backward 5s: Left Arrow
       if (e.key === 'ArrowLeft') {
         e.preventDefault();
-        seek(Math.max(0, currentTime - 5));
+        seek(Math.max(0, getCurrentTime() - 5));
         return;
       }
 
       // Seek forward 5s: Right Arrow
       if (e.key === 'ArrowRight') {
         e.preventDefault();
-        seek(Math.min(duration, currentTime + 5));
+        seek(Math.min(duration, getCurrentTime() + 5));
         return;
       }
 
@@ -90,7 +90,7 @@ export function useKeyboardShortcuts(onFocusSearch?: () => void) {
   }, [
     togglePlayPause,
     seek,
-    currentTime,
+    getCurrentTime,
     duration,
     toggleMute,
     nextTrack,

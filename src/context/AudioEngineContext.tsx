@@ -1,15 +1,19 @@
-import React, { createContext, useContext, useEffect, useRef, useState, useCallback } from 'react';
+import React, { createContext, useContext, useEffect, useRef, useState, useCallback, useMemo } from 'react';
 import type { Track, AudioQuality, RepeatMode, PlaybackState } from '@/types/music';
 import { storage } from '@/utils/storage';
 import { dbService } from '@/services/dbService';
 import { authService } from '@/services/authService';
 import { musicEngine } from '@/services/musicEngine';
 
+interface AudioTimeContextValue {
+  currentTime: number;
+  duration: number;
+}
+
 interface AudioEngineContextValue {
   currentTrack: Track | null;
   playbackState: PlaybackState;
   isPlaying: boolean;
-  currentTime: number;
   duration: number;
   volume: number;
   isMuted: boolean;
@@ -22,6 +26,7 @@ interface AudioEngineContextValue {
   sleepRemainingSec: number | null;
   
   // Actions
+  getCurrentTime: () => number;
   playTrack: (track: Track, newQueue?: Track[]) => void;
   togglePlayPause: () => void;
   seek: (seconds: number) => void;
@@ -41,6 +46,7 @@ interface AudioEngineContextValue {
 }
 
 const AudioEngineContext = createContext<AudioEngineContextValue | null>(null);
+const AudioTimeContext = createContext<AudioTimeContextValue>({ currentTime: 0, duration: 0 });
 
 export const AudioEngineProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   // References to primary audio and secondary prebuffering audio
@@ -70,6 +76,25 @@ export const AudioEngineProvider: React.FC<{ children: React.ReactNode }> = ({ c
   const [sleepRemainingSec, setSleepRemainingSec] = useState<number | null>(null);
   const crossfadeTriggeredRef = useRef<string | null>(null);
 
+  // Refs for zero-render crossfade inside timeupdate
+  const crossfadeStateRef = useRef({
+    crossfadeEnabled,
+    currentTrack,
+    repeatMode,
+    volume,
+    isMuted,
+    sleepRemainingSec,
+  });
+  crossfadeStateRef.current = {
+    crossfadeEnabled,
+    currentTrack,
+    repeatMode,
+    volume,
+    isMuted,
+    sleepRemainingSec,
+  };
+  const nextTrackRef = useRef<() => void>(() => {});
+
   // Initialize audio elements
   useEffect(() => {
     if (!primaryAudio.current) {
@@ -85,14 +110,40 @@ export const AudioEngineProvider: React.FC<{ children: React.ReactNode }> = ({ c
     // Logarithmic volume curve: audio.volume = Math.pow(vol, 2)
     audio.volume = isMuted ? 0 : Math.pow(volume, 2);
 
-    const onTimeUpdate = () => setCurrentTime(audio.currentTime);
+    const onTimeUpdate = () => {
+      const t = audio.currentTime;
+      setCurrentTime(t);
+
+      const {
+        crossfadeEnabled: cf,
+        currentTrack: track,
+        repeatMode: rep,
+        volume: vol,
+        isMuted: muted,
+        sleepRemainingSec: sleepSec,
+      } = crossfadeStateRef.current;
+      const dur = audio.duration || 0;
+      if (cf && track && rep !== 'one' && !audio.paused && dur > 15) {
+        const remaining = dur - t;
+        if (remaining <= 3.5 && remaining > 0.4) {
+          const targetVol = muted ? 0 : Math.pow(vol, 2);
+          audio.volume = Math.max(0, targetVol * (remaining / 3.5));
+        } else if (remaining <= 0.4 && crossfadeTriggeredRef.current !== track.id) {
+          crossfadeTriggeredRef.current = track.id;
+          if (!muted) audio.volume = Math.pow(vol, 2);
+          nextTrackRef.current();
+        } else if (remaining > 3.5 && sleepSec === null && !muted) {
+          audio.volume = Math.pow(vol, 2);
+        }
+      }
+    };
     const onDurationChange = () => setDuration(audio.duration || 0);
     const onPlay = () => setPlaybackState('playing');
     const onPause = () => setPlaybackState('paused');
     const onWaiting = () => setPlaybackState('loading');
     const onPlaying = () => setPlaybackState('playing');
     const onError = (e: any) => {
-      console.warn('[Zunio Audio Engine] Audio error:', e);
+      console.warn('[ArCord Audio Engine] Audio error:', e);
       setPlaybackState('error');
     };
 
@@ -501,64 +552,90 @@ export const AudioEngineProvider: React.FC<{ children: React.ReactNode }> = ({ c
     return () => clearTimeout(id);
   }, [sleepRemainingSec, volume, isMuted]);
 
-  // Smooth Crossfade transition when within 3.5s of track end
-  useEffect(() => {
-    if (!crossfadeEnabled || !currentTrack || repeatMode === 'one' || playbackState !== 'playing') {
-      return;
-    }
-    if (duration <= 15) return;
-    const remaining = duration - currentTime;
-    const audio = primaryAudio.current;
-    if (!audio) return;
+  nextTrackRef.current = nextTrack;
 
-    if (remaining <= 3.5 && remaining > 0.4) {
-      const targetVol = isMuted ? 0 : Math.pow(volume, 2);
-      audio.volume = Math.max(0, targetVol * (remaining / 3.5));
-    } else if (remaining <= 0.4 && crossfadeTriggeredRef.current !== currentTrack.id) {
-      crossfadeTriggeredRef.current = currentTrack.id;
-      if (!isMuted) {
-        audio.volume = Math.pow(volume, 2);
-      }
-      nextTrack();
-    } else if (remaining > 3.5 && sleepRemainingSec === null && !isMuted) {
-      audio.volume = Math.pow(volume, 2);
-    }
-  }, [crossfadeEnabled, currentTrack, duration, currentTime, repeatMode, playbackState, volume, isMuted, nextTrack, sleepRemainingSec]);
+  const getCurrentTime = useCallback(() => {
+    return primaryAudio.current?.currentTime || 0;
+  }, []);
 
-  const value: AudioEngineContextValue = {
-    currentTrack,
-    playbackState,
-    isPlaying: playbackState === 'playing',
-    currentTime,
-    duration,
-    volume,
-    isMuted,
-    quality,
-    repeatMode,
-    isShuffled,
-    queue,
-    queueIndex,
-    crossfadeEnabled,
-    sleepRemainingSec,
-    playTrack,
-    togglePlayPause,
-    seek,
-    setVolume,
-    toggleMute,
-    setQuality,
-    toggleShuffle,
-    cycleRepeatMode,
-    toggleCrossfade,
-    setSleepTimer,
-    nextTrack,
-    prevTrack,
-    addToQueue,
-    removeFromQueue,
-    reorderQueue,
-    clearQueue,
-  };
+  const value = useMemo<AudioEngineContextValue>(
+    () => ({
+      currentTrack,
+      playbackState,
+      isPlaying: playbackState === 'playing',
+      duration,
+      volume,
+      isMuted,
+      quality,
+      repeatMode,
+      isShuffled,
+      queue,
+      queueIndex,
+      crossfadeEnabled,
+      sleepRemainingSec,
+      getCurrentTime,
+      playTrack,
+      togglePlayPause,
+      seek,
+      setVolume,
+      toggleMute,
+      setQuality,
+      toggleShuffle,
+      cycleRepeatMode,
+      toggleCrossfade,
+      setSleepTimer,
+      nextTrack,
+      prevTrack,
+      addToQueue,
+      removeFromQueue,
+      reorderQueue,
+      clearQueue,
+    }),
+    [
+      currentTrack,
+      playbackState,
+      duration,
+      volume,
+      isMuted,
+      quality,
+      repeatMode,
+      isShuffled,
+      queue,
+      queueIndex,
+      crossfadeEnabled,
+      sleepRemainingSec,
+      getCurrentTime,
+      playTrack,
+      togglePlayPause,
+      seek,
+      setVolume,
+      toggleMute,
+      setQuality,
+      toggleShuffle,
+      cycleRepeatMode,
+      toggleCrossfade,
+      setSleepTimer,
+      nextTrack,
+      prevTrack,
+      addToQueue,
+      removeFromQueue,
+      reorderQueue,
+      clearQueue,
+    ]
+  );
 
-  return <AudioEngineContext.Provider value={value}>{children}</AudioEngineContext.Provider>;
+  const timeValue = useMemo<AudioTimeContextValue>(
+    () => ({ currentTime, duration }),
+    [currentTime, duration]
+  );
+
+  return (
+    <AudioEngineContext.Provider value={value}>
+      <AudioTimeContext.Provider value={timeValue}>
+        {children}
+      </AudioTimeContext.Provider>
+    </AudioEngineContext.Provider>
+  );
 };
 
 export const useAudioEngine = () => {
@@ -566,3 +643,5 @@ export const useAudioEngine = () => {
   if (!ctx) throw new Error('useAudioEngine must be used within AudioEngineProvider');
   return ctx;
 };
+
+export const useAudioTime = () => useContext(AudioTimeContext);

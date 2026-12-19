@@ -1,6 +1,6 @@
 import React from 'react';
 import { Home, Search, Library, Heart, Play, Pause, SkipForward } from 'lucide-react';
-import { useAudioEngine } from '@/context/AudioEngineContext';
+import { useAudioEngine, useAudioTime } from '@/context/AudioEngineContext';
 
 interface MobileNavProps {
   currentTab: string;
@@ -13,7 +13,8 @@ export const MobileNav: React.FC<MobileNavProps> = ({
   onSelectTab,
   onOpenFullscreen,
 }) => {
-  const { currentTrack, isPlaying, currentTime, duration, togglePlayPause, nextTrack } = useAudioEngine();
+  const { currentTrack, isPlaying, duration, togglePlayPause, nextTrack } = useAudioEngine();
+  const { currentTime } = useAudioTime();
   const progressPct = duration > 0 ? Math.min(100, (currentTime / duration) * 100) : 0;
 
   return (
