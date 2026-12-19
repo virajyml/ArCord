@@ -158,6 +158,25 @@ const VIBE_NEIGHBORS: Record<string, string[]> = {
   'noah kahan': ['Hozier', 'Zach Bryan', 'Sam Fender', 'Gracie Abrams', 'Lizzy McAlpine', 'Lord Huron'],
 };
 
+const GENRE_TRACK_QUERIES: Record<string, string[]> = {
+  'rock': ['Queen Bohemian Rhapsody', 'Arctic Monkeys Do I Wanna Know', 'Nirvana Smells Like Teen Spirit', 'AC DC Back In Black', 'Foo Fighters Everlong', 'Linkin Park Numb', 'Red Hot Chili Peppers Californication', 'The Killers Mr Brightside'],
+  'electronic': ['Daft Punk Get Lucky', 'Calvin Harris Summer', 'Avicii Wake Me Up', 'Fred again Delilah', 'Disclosure Latch', 'ODESZA A Moment Apart', 'Flume Never Be Like You', 'Kygo Firestone'],
+  'alternative': ['Tame Impala The Less I Know The Better', 'Radiohead Creep', 'The Neighbourhood Sweater Weather', 'Gorillaz Feel Good Inc', 'Cage The Elephant Cigarette Daydreams', 'Twenty One Pilots Stressed Out', 'Glass Animals Heat Waves', 'Muse Supermassive Black Hole'],
+  'pop': ['Sabrina Carpenter Espresso', 'Ariana Grande hate that i made you love me', 'Dua Lipa Levitating', 'Taylor Swift Cruel Summer', 'Billie Eilish BIRDS OF A FEATHER', 'Bruno Mars Die With A Smile', 'The Weeknd Blinding Lights', 'Olivia Rodrigo vampire'],
+  'indie': ['Noah Kahan Stick Season', 'Clairo Sofia', 'Sam Fender Rein Me In', 'beabadoobee Glue Song', 'Mac DeMarco Chamber of Reflection', 'Mitski My Love Mine All Mine', 'Phoebe Bridgers Motion Sickness', 'Hozier Too Sweet'],
+  'metal': ['Metallica Master of Puppets', 'Iron Maiden The Trooper', 'Black Sabbath Paranoid', 'Slipknot Duality', 'System Of A Down Chop Suey', 'Avenged Sevenfold Hail to the King', 'Pantera Walk', 'Judas Priest Painkiller'],
+  'jazz': ['Miles Davis So What', 'John Coltrane Blue Train', 'Frank Sinatra Fly Me To The Moon', 'Chet Baker Almost Blue', 'Ella Fitzgerald Dream A Little Dream', 'Laufey From The Start', 'Norah Jones Come Away With Me', 'Nina Simone Feeling Good'],
+  'ambient': ['Brian Eno An Ending', 'Aphex Twin Avril 14th', 'Cigarettes After Sex Apocalypse', 'Beach House Space Song', 'Nils Frahm Says', 'Max Richter On the Nature of Daylight', 'Ludovico Einaudi Experience', 'Olafur Arnalds Near Light'],
+  'folk': ['Hozier Cherry Wine', 'The Lumineers Ophelia', 'Fleet Foxes White Winter Hymnal', 'Bon Iver Skinny Love', 'Vance Joy Riptide', 'Mumford Sons Little Lion Man', 'Noah Kahan Northern Attitude', 'Lord Huron The Night We Met'],
+  'punk': ['Green Day Basket Case', 'Blink 182 All The Small Things', 'The Offspring Self Esteem', 'Paramore Misery Business', 'My Chemical Romance Teenagers', 'Sum 41 In Too Deep', 'Ramones Blitzkrieg Bop', 'Fall Out Boy Sugar Were Goin Down'],
+  'hard rock': ['Guns N Roses Sweet Child O Mine', 'AC DC Highway to Hell', 'Led Zeppelin Stairway to Heaven', 'Deep Purple Smoke on the Water', 'Aerosmith Dream On', 'Bon Jovi Livin On A Prayer', 'Def Leppard Pour Some Sugar On Me', 'Ozzy Osbourne Crazy Train'],
+  'black metal': ['Mayhem Freezing Moon', 'Burzum Dunkelheit', 'Immortal At the Heart of Winter', 'Emperor I Am the Black Wizards', 'Darkthrone Transilvanian Hunger', 'Behemoth O Father O Satan O Sun', 'Bathory A Fine Day to Die', 'Dimmu Borgir Mourning Palace'],
+  'singer & songwriter': ['Ed Sheeran Perfect', 'John Mayer Slow Dancing in a Burning Room', 'Adele Someone Like You', 'Billie Eilish What Was I Made For', 'Lewis Capaldi Someone You Loved', 'Gracie Abrams I Love You Im Sorry', 'James Arthur Say You Wont Let Go', 'Benson Boone Beautiful Things'],
+  'dance': ['Calvin Harris One Kiss', 'David Guetta Titanium', 'Dua Lipa Houdini', 'Swedish House Mafia Dont You Worry Child', 'Zedd Clarity', 'Martin Garrix Animals', 'Peggy Gou Nanana', 'Rihanna We Found Love'],
+  'death metal': ['Death Crystal Mountain', 'Opeth Ghost of Perdition', 'Gojira Stranded', 'Amon Amarth Twilight of the Thunder God', 'Cannibal Corpse Hammer Smashed Face', 'Arch Enemy Nemesis', 'In Flames Only for the Weak', 'Lamb of God Laid to Rest'],
+  'hip-hop': ['Kendrick Lamar Not Like Us', 'Drake Gods Plan', 'Travis Scott FEIN', 'Eminem Mockingbird', 'Kanye West Flashing Lights', '21 Savage Redrum', 'J Cole No Role Modelz', 'Future Mask Off'],
+};
+
 const VIRAL_NICHE_POOL = [
   'Frank Ocean Pink + White',
   'Tame Impala The Less I Know The Better',
@@ -310,15 +329,41 @@ export const musicEngine = {
   recordArtistVibe(artistName: string): void {
     if (!artistName) return;
     const clean = artistName.split(',')[0].replace(/\(.*?\)/g, '').trim();
-    if (clean && clean.toLowerCase() !== 'unknown artist') {
+        if (clean && clean.toLowerCase() !== 'unknown artist') {
       storage.set('vibe_artist', {
         name: clean,
         timestamp: Date.now(),
       });
       if (typeof window !== 'undefined') {
-        window.dispatchEvent(new CustomEvent('clox:vibe-updated', { detail: clean }));
+        window.dispatchEvent(new CustomEvent('arcord:vibe-updated', { detail: clean }));
       }
     }
+  },
+
+  /**
+   * Check if a query matches a curated genre and return real tracks of that genre
+   */
+  isGenre(query: string): boolean {
+    const key = query.trim().toLowerCase();
+    return Boolean(GENRE_TRACK_QUERIES[key]);
+  },
+
+  async getGenreTracks(genreName: string): Promise<Track[]> {
+    const key = genreName.trim().toLowerCase();
+    const queries = GENRE_TRACK_QUERIES[key];
+    if (!queries) {
+      return this.searchTracks(`${genreName} music`, 1, 20);
+    }
+    const cacheKey = `genre_${key}`;
+    const cached = getCached<Track[]>(cacheKey);
+    if (cached && cached.length > 0) return cached;
+
+    const tracks = await this.fetchDiverseTracks(queries);
+    if (tracks.length > 0) {
+      setCached(cacheKey, tracks, 600);
+      return tracks;
+    }
+    return this.getFallbackCatalog();
   },
 
   /**
@@ -559,36 +604,68 @@ export const musicEngine = {
   },
 
   /**
-   * Fetch album details by ID
+   * Fetch album details by ID (with search fallback if upstream album endpoint times out)
    */
-  async getAlbum(albumId: string): Promise<Album | null> {
-    const cacheKey = `album_${albumId}`;
+  async getAlbum(
+    albumId: string,
+    fallbackMeta?: { title?: string; artist?: string; artworkUrl?: string; year?: string }
+  ): Promise<Album | null> {
+    const cacheKey = `album_v2_${albumId}`;
     const cached = getCached<Album>(cacheKey);
     if (cached) return cached;
 
     try {
       const url = `${API_BASE}?__call=content.getAlbumDetails&albumid=${albumId}&api_version=4&_format=json&_marker=0&ctx=web6dot0`;
-      const res = await fetch(url, { signal: AbortSignal.timeout(6000) });
+      const res = await fetch(url, { signal: AbortSignal.timeout(9000) });
       const data = await res.json();
-      if (!data || !data.title) return null;
+      if (data && data.title) {
+        const tracks: Track[] = (data.list || []).map(mapRawSong);
+        const resolvedArtist =
+          sanitizeHtml(
+            data.more_info?.artistMap?.primary_artists?.map((a: any) => a.name).join(', ') ||
+            data.more_info?.music ||
+            data.primary_artists ||
+            data.artist ||
+            fallbackMeta?.artist ||
+            tracks[0]?.artist ||
+            'Artist'
+          );
+        const album: Album = {
+          id: data.id || albumId,
+          title: sanitizeHtml(data.title),
+          artist: resolvedArtist === 'Various Artists' && fallbackMeta?.artist ? fallbackMeta.artist : resolvedArtist,
+          year: data.year || fallbackMeta?.year,
+          artworkUrl: ((data.image || fallbackMeta?.artworkUrl || '') as string).replace(/50x50|150x150/, '500x500'),
+          trackCount: tracks.length,
+          tracks,
+        };
 
-      const tracks: Track[] = (data.list || []).map(mapRawSong);
-      const album: Album = {
-        id: data.id || albumId,
-        title: sanitizeHtml(data.title),
-        artist: sanitizeHtml(data.primary_artists || data.artist || 'Various Artists'),
-        year: data.year,
-        artworkUrl: (data.image || '').replace(/50x50|150x150/, '500x500'),
-        trackCount: tracks.length,
-        tracks,
-      };
-
-      setCached(cacheKey, album, 600);
-      return album;
+        setCached(cacheKey, album, 600);
+        return album;
+      }
     } catch (e) {
-      console.warn('[Zunio MusicEngine] Album fetch error:', e);
-      return null;
+      console.warn('[ArCord MusicEngine] Album endpoint error, trying fallback search:', e);
     }
+
+    // Fallback: search tracks by album title + artist if upstream album endpoint aborted/timed out
+    if (fallbackMeta?.title) {
+      const q = `${fallbackMeta.title} ${fallbackMeta.artist || ''}`.trim();
+      const tracks = await this.searchTracks(q, 1, 15);
+      if (tracks.length > 0) {
+        const fallbackAlbum: Album = {
+          id: albumId,
+          title: fallbackMeta.title,
+          artist: fallbackMeta.artist || tracks[0].artist,
+          year: fallbackMeta.year,
+          artworkUrl: fallbackMeta.artworkUrl || tracks[0].artworkUrl,
+          trackCount: tracks.length,
+          tracks,
+        };
+        setCached(cacheKey, fallbackAlbum, 300);
+        return fallbackAlbum;
+      }
+    }
+    return null;
   },
 
   /**

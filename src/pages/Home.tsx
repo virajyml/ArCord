@@ -62,12 +62,12 @@ export const Home: React.FC<HomeProps> = ({ onSelectArtist, onSelectGenre, onSho
         }
       });
     };
-    window.addEventListener('clox:vibe-updated', handleVibeUpdate);
+    window.addEventListener('arcord:vibe-updated', handleVibeUpdate);
 
     return () => {
       isCancelled = true;
       unsubHistory();
-      window.removeEventListener('clox:vibe-updated', handleVibeUpdate);
+      window.removeEventListener('arcord:vibe-updated', handleVibeUpdate);
     };
   }, [user?.uid]);
 

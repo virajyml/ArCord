@@ -1,18 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
   <rect width="120" height="120" rx="28" fill="#09090B" />
-  <mask id="clox-wave-icon">
-    <rect width="120" height="120" fill="white" />
-    <path d="M10 88 Q38 72 66 86 T115 80 L115 120 L10 120 Z" fill="black" />
-  </mask>
-  <text
-    x="60"
-    y="86"
-    text-anchor="middle"
-    fill="#F4F4F5"
-    font-family="'Plus Jakarta Sans', Inter, Arial, sans-serif"
-    font-weight="900"
-    font-size="76"
-    mask="url(#clox-wave-icon)"
-  >C</text>
-  <circle cx="38" cy="34" r="10" fill="#0033FF" />
+  <!-- Sharp A peak without crossbar -->
+  <path d="M26 92 L60 28 L94 92" stroke="#F4F4F5" stroke-width="13" stroke-linecap="butt" stroke-linejoin="miter" />
+  <!-- Electric Indigo/Cobalt Dot inside the A -->
+  <circle cx="60" cy="76" r="10.5" fill="#4338CA" />
 </svg>

@@ -244,10 +244,12 @@ export const FullscreenPlayer: React.FC<FullscreenPlayerProps> = ({
         }}
       />
 
-      {/* Funky Screen-Edge Neon Glow Outline Overlay */}
+      {/* Funky Screen-Edge Neon Glow Outline Overlay (breathes when playing) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-30 transition-all duration-700"
+        className={`pointer-events-none absolute inset-0 z-30 transition-all duration-700 ${
+          isPlaying ? 'animate-edge-breathe' : 'opacity-50'
+        }`}
         style={{
           border: `3px solid ${glowColor}`,
           boxShadow: `inset 0 0 36px ${glowColor}, inset 0 0 10px ${glowColor}`,
@@ -261,7 +263,7 @@ export const FullscreenPlayer: React.FC<FullscreenPlayerProps> = ({
             {quality.toUpperCase()}
           </span>
           <span className="text-xs text-white/60 font-medium">
-            Clox Stage
+            ArCord Stage
           </span>
         </div>
 

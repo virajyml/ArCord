@@ -18,6 +18,8 @@ interface AudioEngineContextValue {
   isShuffled: boolean;
   queue: Track[];
   queueIndex: number;
+  crossfadeEnabled: boolean;
+  sleepRemainingSec: number | null;
   
   // Actions
   playTrack: (track: Track, newQueue?: Track[]) => void;
@@ -28,6 +30,8 @@ interface AudioEngineContextValue {
   setQuality: (quality: AudioQuality) => void;
   toggleShuffle: () => void;
   cycleRepeatMode: () => void;
+  toggleCrossfade: () => void;
+  setSleepTimer: (minutes: number | null) => void;
   nextTrack: () => void;
   prevTrack: () => void;
   addToQueue: (track: Track) => void;
@@ -60,6 +64,11 @@ export const AudioEngineProvider: React.FC<{ children: React.ReactNode }> = ({ c
   const [queue, setQueue] = useState<Track[]>([]);
   const [originalQueue, setOriginalQueue] = useState<Track[]>([]);
   const [queueIndex, setQueueIndex] = useState(-1);
+  const [crossfadeEnabled, setCrossfadeEnabled] = useState<boolean>(() =>
+    storage.get<boolean>('crossfade_enabled', true)
+  );
+  const [sleepRemainingSec, setSleepRemainingSec] = useState<number | null>(null);
+  const crossfadeTriggeredRef = useRef<string | null>(null);
 
   // Initialize audio elements
   useEffect(() => {
@@ -448,6 +457,72 @@ export const AudioEngineProvider: React.FC<{ children: React.ReactNode }> = ({ c
     };
   }, [currentTrack, currentTime, togglePlayPause, prevTrack, nextTrack, seek]);
 
+  const toggleCrossfade = useCallback(() => {
+    setCrossfadeEnabled((prev) => {
+      const next = !prev;
+      storage.set('crossfade_enabled', next);
+      return next;
+    });
+  }, []);
+
+  const setSleepTimer = useCallback((minutes: number | null) => {
+    if (minutes === null || minutes <= 0) {
+      setSleepRemainingSec(null);
+      return;
+    }
+    setSleepRemainingSec(minutes * 60);
+  }, []);
+
+  // Sleep Timer countdown with gentle 3s volume fade-out
+  useEffect(() => {
+    if (sleepRemainingSec === null) return;
+    if (sleepRemainingSec <= 0) {
+      const audio = primaryAudio.current;
+      if (audio && !audio.paused) {
+        audio.pause();
+      }
+      if (audio && !isMuted) {
+        audio.volume = Math.pow(volume, 2);
+      }
+      setSleepRemainingSec(null);
+      return;
+    }
+
+    const audio = primaryAudio.current;
+    if (audio && !isMuted && sleepRemainingSec <= 3) {
+      audio.volume = Math.pow(volume, 2) * (sleepRemainingSec / 3);
+    }
+
+    const id = setTimeout(() => {
+      setSleepRemainingSec((s) => (s !== null && s > 0 ? s - 1 : null));
+    }, 1000);
+    return () => clearTimeout(id);
+  }, [sleepRemainingSec, volume, isMuted]);
+
+  // Smooth Crossfade transition when within 3.5s of track end
+  useEffect(() => {
+    if (!crossfadeEnabled || !currentTrack || repeatMode === 'one' || playbackState !== 'playing') {
+      return;
+    }
+    if (duration <= 15) return;
+    const remaining = duration - currentTime;
+    const audio = primaryAudio.current;
+    if (!audio) return;
+
+    if (remaining <= 3.5 && remaining > 0.4) {
+      const targetVol = isMuted ? 0 : Math.pow(volume, 2);
+      audio.volume = Math.max(0, targetVol * (remaining / 3.5));
+    } else if (remaining <= 0.4 && crossfadeTriggeredRef.current !== currentTrack.id) {
+      crossfadeTriggeredRef.current = currentTrack.id;
+      if (!isMuted) {
+        audio.volume = Math.pow(volume, 2);
+      }
+      nextTrack();
+    } else if (remaining > 3.5 && sleepRemainingSec === null && !isMuted) {
+      audio.volume = Math.pow(volume, 2);
+    }
+  }, [crossfadeEnabled, currentTrack, duration, currentTime, repeatMode, playbackState, volume, isMuted, nextTrack, sleepRemainingSec]);
+
   const value: AudioEngineContextValue = {
     currentTrack,
     playbackState,
@@ -461,6 +536,8 @@ export const AudioEngineProvider: React.FC<{ children: React.ReactNode }> = ({ c
     isShuffled,
     queue,
     queueIndex,
+    crossfadeEnabled,
+    sleepRemainingSec,
     playTrack,
     togglePlayPause,
     seek,
@@ -469,6 +546,8 @@ export const AudioEngineProvider: React.FC<{ children: React.ReactNode }> = ({ c
     setQuality,
     toggleShuffle,
     cycleRepeatMode,
+    toggleCrossfade,
+    setSleepTimer,
     nextTrack,
     prevTrack,
     addToQueue,

@@ -1,4 +1,4 @@
-const PREFIX = 'clox_';
+const PREFIX = 'arcord_';
 
 export const storage = {
   get<T>(key: string, defaultValue: T): T {

@@ -110,20 +110,25 @@ export const Search: React.FC<SearchProps> = ({ initialQuery = '', onSelectArtis
     setLoading(true);
     const timer = setTimeout(async () => {
       try {
-        let tracks = await musicEngine.searchTracks(trimmed, 1, 25);
-        // If compilation duplicates collapsed results to just a few tracks, enrich with more songs by the top artist
-        if (tracks.length > 0 && tracks.length < 6) {
-          const primaryArtist = tracks[0].artist.split(',')[0].trim();
-          if (primaryArtist && primaryArtist.toLowerCase() !== 'unknown artist') {
-            const artistTracks = await musicEngine.searchTracks(primaryArtist, 1, 12);
-            const seen = new Set(
-              tracks.map((t) => `${t.title.toLowerCase().replace(/\(.*?\)|\[.*?\]/g, '').trim()}::${t.artist.split(',')[0].trim().toLowerCase()}`)
-            );
-            for (const at of artistTracks) {
-              const key = `${at.title.toLowerCase().replace(/\(.*?\)|\[.*?\]/g, '').trim()}::${at.artist.split(',')[0].trim().toLowerCase()}`;
-              if (!seen.has(key)) {
-                seen.add(key);
-                tracks.push(at);
+        let tracks: Track[] = [];
+        if (musicEngine.isGenre(trimmed)) {
+          tracks = await musicEngine.getGenreTracks(trimmed);
+        } else {
+          tracks = await musicEngine.searchTracks(trimmed, 1, 25);
+          // If compilation duplicates collapsed results to just a few tracks, enrich with more songs by the top artist
+          if (tracks.length > 0 && tracks.length < 6) {
+            const primaryArtist = tracks[0].artist.split(',')[0].trim();
+            if (primaryArtist && primaryArtist.toLowerCase() !== 'unknown artist') {
+              const artistTracks = await musicEngine.searchTracks(primaryArtist, 1, 12);
+              const seen = new Set(
+                tracks.map((t) => `${t.title.toLowerCase().replace(/\(.*?\)|\[.*?\]/g, '').trim()}::${t.artist.split(',')[0].trim().toLowerCase()}`)
+              );
+              for (const at of artistTracks) {
+                const key = `${at.title.toLowerCase().replace(/\(.*?\)|\[.*?\]/g, '').trim()}::${at.artist.split(',')[0].trim().toLowerCase()}`;
+                if (!seen.has(key)) {
+                  seen.add(key);
+                  tracks.push(at);
+                }
               }
             }
           }

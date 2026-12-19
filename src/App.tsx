@@ -11,6 +11,7 @@ import { LikedSongs } from '@/pages/LikedSongs';
 import { PlaylistDetail } from '@/pages/PlaylistDetail';
 import { ArtistDetail } from '@/pages/ArtistDetail';
 import { AlbumDetail } from '@/pages/AlbumDetail';
+import { CommandPalette } from '@/components/CommandPalette';
 import { useKeyboardShortcuts } from '@/hooks/useKeyboardShortcuts';
 
 export const App: React.FC = () => {
@@ -18,15 +19,17 @@ export const App: React.FC = () => {
   const [activePlaylistId, setActivePlaylistId] = useState<string | null>(null);
   const [activeArtistName, setActiveArtistName] = useState<string>('The Weeknd');
   const [activeAlbumId, setActiveAlbumId] = useState<string | null>(null);
+  const [activeAlbumMeta, setActiveAlbumMeta] = useState<{ title?: string; artist?: string; artworkUrl?: string; year?: string } | undefined>(undefined);
   const [searchInitialQuery, setSearchInitialQuery] = useState<string>('');
   const [isQueueOpen, setIsQueueOpen] = useState(false);
   const [isLyricsOpen, setIsLyricsOpen] = useState(false);
   const [drawerDefaultTab, setDrawerDefaultTab] = useState<'queue' | 'lyrics'>('queue');
   const [isFullscreen, setIsFullscreen] = useState(false);
+  const [isCommandOpen, setIsCommandOpen] = useState(false);
 
-  // Keyboard shortcut: Cmd/Ctrl+K or '/' focuses search
+  // Keyboard shortcut: Cmd/Ctrl+K or '/' opens Spotlight Quick-Play
   useKeyboardShortcuts(() => {
-    setCurrentTab('search');
+    setIsCommandOpen(true);
   });
 
   const handleSelectTab = (tab: string, meta?: any) => {
@@ -46,8 +49,12 @@ export const App: React.FC = () => {
     setCurrentTab('artist');
   };
 
-  const handleSelectAlbum = (albumId: string) => {
+  const handleSelectAlbum = (
+    albumId: string,
+    meta?: { title?: string; artist?: string; artworkUrl?: string; year?: string }
+  ) => {
     setActiveAlbumId(albumId);
+    setActiveAlbumMeta(meta);
     setCurrentTab('album');
   };
 
@@ -130,6 +137,7 @@ export const App: React.FC = () => {
         {currentTab === 'album' && activeAlbumId && (
           <AlbumDetail
             albumId={activeAlbumId}
+            fallbackMeta={activeAlbumMeta}
             onSelectArtist={handleSelectArtist}
             onSelectAlbum={handleSelectAlbum}
             onNavigateBack={() => setCurrentTab('artist')}
@@ -167,7 +175,14 @@ export const App: React.FC = () => {
         }}
       />
 
-      {/* 6. Mobile Experience (< 768px) */}
+      {/* 6. Spotlight Quick-Play Palette (Cmd/Ctrl + K or /) */}
+      <CommandPalette
+        isOpen={isCommandOpen}
+        onClose={() => setIsCommandOpen(false)}
+        onSelectArtist={handleSelectArtist}
+      />
+
+      {/* 7. Mobile Experience (< 768px) */}
       <MobileNav
         currentTab={currentTab}
         onSelectTab={(tab) => handleSelectTab(tab)}

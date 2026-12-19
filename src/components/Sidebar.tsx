@@ -40,30 +40,36 @@ export const Sidebar: React.FC<SidebarProps> = ({ currentTab, onSelectTab }) => 
 
   return (
     <aside className="w-60 h-[calc(100vh-72px)] flex flex-col bg-[#09090B] border-r border-[#27272A] select-none shrink-0 z-30">
-      {/* Brand Header (Clox Logo matching user's brand mark) */}
+      {/* Brand Header (ArCord Logo matching user's brand mark) */}
       <div className="px-5 py-4 flex items-center justify-between border-b border-[#27272A]/50">
         <div
           onClick={() => onSelectTab('home')}
           className="flex flex-col items-start cursor-pointer group"
         >
-          <svg viewBox="0 0 210 62" className="h-9 w-auto" fill="none">
-            <mask id="sidebar-clox-wave">
-              <rect width="210" height="62" fill="white" />
-              <path d="M4 52 Q36 42 68 48 T136 45 T198 50 L210 47 L210 62 L4 62 Z" fill="black" />
-            </mask>
+          <svg viewBox="0 0 265 56" className="h-8 w-auto" fill="none">
+            {/* Sharp A peak without crossbar */}
+            <path
+              d="M6 44 L23 11 L40 44"
+              stroke="#F4F4F5"
+              strokeWidth="6.5"
+              strokeLinecap="butt"
+              strokeLinejoin="miter"
+            />
+            <circle cx="23" cy="36" r="4.8" fill="#4338CA" />
+            {/* rCord geometric wordmark */}
             <text
-              x="2"
-              y="48"
+              x="46"
+              y="44"
               fill="#F4F4F5"
               fontFamily="'Plus Jakarta Sans', Inter, sans-serif"
-              fontWeight="900"
-              fontSize="50"
-              letterSpacing="-2.5"
-              mask="url(#sidebar-clox-wave)"
-            >CLOX</text>
-            <circle cx="15" cy="14" r="6" fill="#0033FF" />
+              fontWeight="800"
+              fontSize="41"
+              letterSpacing="-1.5"
+            >rCord</text>
+            {/* Diagonal slash cut across C */}
+            <line x1="80" y1="47" x2="97" y2="30" stroke="#09090B" strokeWidth="3.5" />
           </svg>
-          <span className="text-[9px] font-semibold tracking-[0.22em] text-[#8F8F99] group-hover:text-[#F4F4F5] transition-colors mt-0.5 pl-0.5">
+          <span className="text-[9px] font-semibold tracking-[0.22em] text-[#8F8F99] group-hover:text-[#F4F4F5] transition-colors mt-1 pl-0.5">
             NO ADS JUST MUSIC
           </span>
         </div>

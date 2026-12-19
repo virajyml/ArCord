@@ -80,7 +80,11 @@ export const TrackRow: React.FC<TrackRowProps> = ({
       <div className="flex items-center gap-3.5 min-w-0 flex-1">
         <div className="w-6 flex items-center justify-center shrink-0">
           {isCurrent && isPlaying ? (
-            <Volume2 className="w-4 h-4 text-[#99FFE4]" />
+            <div className="flex items-end gap-[2px] h-3.5 w-4 justify-center" aria-label="Playing">
+              <span className="w-[2.5px] bg-[#99FFE4] rounded-full animate-eq-1" />
+              <span className="w-[2.5px] bg-[#99FFE4] rounded-full animate-eq-2" />
+              <span className="w-[2.5px] bg-[#99FFE4] rounded-full animate-eq-3" />
+            </div>
           ) : (
             <>
               <span

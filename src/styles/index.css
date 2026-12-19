@@ -135,3 +135,21 @@
   display: inline-block;
   animation: kineticWordIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
+
+/* Live 3-bar Audio Equalizer */
+@keyframes eqBar {
+  0%, 100% { height: 25%; }
+  50% { height: 100%; }
+}
+.animate-eq-1 { animation: eqBar 0.75s ease-in-out infinite; }
+.animate-eq-2 { animation: eqBar 0.55s ease-in-out 0.15s infinite; }
+.animate-eq-3 { animation: eqBar 0.85s ease-in-out 0.3s infinite; }
+
+/* Subtle Breathing Edge Glow on ArCord Stage */
+@keyframes edgeBreathe {
+  0%, 100% { opacity: 0.78; }
+  50% { opacity: 1; }
+}
+.animate-edge-breathe {
+  animation: edgeBreathe 3.2s ease-in-out infinite;
+}

@@ -14,6 +14,8 @@ import {
   ListMusic,
   Maximize2,
   Heart,
+  Moon,
+  Waves,
 } from 'lucide-react';
 import { useAudioEngine } from '@/context/AudioEngineContext';
 import { useAuth } from '@/context/AuthContext';
@@ -56,12 +58,17 @@ export const PlayerBar: React.FC<PlayerBarProps> = ({
     cycleRepeatMode,
     quality,
     setQuality,
+    crossfadeEnabled,
+    toggleCrossfade,
+    sleepRemainingSec,
+    setSleepTimer,
   } = useAudioEngine();
 
   const { likedSongIds, toggleLike } = useAuth();
   const [hoverTime, setHoverTime] = useState<number | null>(null);
   const [hoverPosition, setHoverPosition] = useState<number>(0);
   const [showQualityMenu, setShowQualityMenu] = useState(false);
+  const [showSleepMenu, setShowSleepMenu] = useState(false);
   const progressBarRef = useRef<HTMLDivElement>(null);
 
   const isLiked = currentTrack ? likedSongIds.has(currentTrack.id) : false;
@@ -239,6 +246,70 @@ export const PlayerBar: React.FC<PlayerBarProps> = ({
 
       {/* RIGHT: Actions */}
       <div className="flex items-center justify-end gap-3.5 w-[30%]">
+        {/* Crossfade Toggle */}
+        <button
+          onClick={toggleCrossfade}
+          title={crossfadeEnabled ? 'Crossfade On (3.5s)' : 'Crossfade Off'}
+          className={`p-1.5 rounded-lg transition-colors ${
+            crossfadeEnabled ? 'text-[#99FFE4]' : 'text-[#8F8F99] hover:text-[#F4F4F5]'
+          }`}
+        >
+          <Waves className="w-4 h-4" />
+        </button>
+
+        {/* Sleep Timer */}
+        <div className="relative">
+          <button
+            onClick={() => setShowSleepMenu((prev) => !prev)}
+            title={
+              sleepRemainingSec !== null
+                ? `Sleep timer: ${Math.ceil(sleepRemainingSec / 60)}m left`
+                : 'Sleep Timer'
+            }
+            className={`flex items-center gap-1 p-1.5 rounded-lg transition-colors ${
+              sleepRemainingSec !== null ? 'text-[#99FFE4]' : 'text-[#8F8F99] hover:text-[#F4F4F5]'
+            }`}
+          >
+            <Moon className="w-4 h-4" />
+            {sleepRemainingSec !== null && (
+              <span className="text-[10px] font-mono tabular-nums">
+                {Math.ceil(sleepRemainingSec / 60)}m
+              </span>
+            )}
+          </button>
+
+          {showSleepMenu && (
+            <div className="absolute bottom-full right-0 mb-2 w-36 bg-[#171717] border border-[#27272A] rounded-xl p-1.5 shadow-2xl z-50 text-xs">
+              <div className="px-2.5 py-1 text-[10px] font-bold uppercase text-[#8F8F99] tracking-wider">
+                Sleep Timer
+              </div>
+              {[15, 30, 60].map((mins) => (
+                <button
+                  key={mins}
+                  onClick={() => {
+                    setSleepTimer(mins);
+                    setShowSleepMenu(false);
+                  }}
+                  className="w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-left text-[#F4F4F5] hover:bg-[#222226] font-mono"
+                >
+                  <span>{mins} min</span>
+                </button>
+              ))}
+              {sleepRemainingSec !== null && (
+                <button
+                  onClick={() => {
+                    setSleepTimer(null);
+                    setShowSleepMenu(false);
+                  }}
+                  className="w-full px-2.5 py-1.5 rounded-lg text-left text-[#99FFE4] hover:bg-[#222226] mt-0.5"
+                >
+                  Turn Off
+                </button>
+              )}
+            </div>
+          )}
+        </div>
+
         {/* Synced Lyrics Toggle */}
         <button
           onClick={onToggleLyrics}

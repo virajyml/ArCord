@@ -19,7 +19,7 @@ import type { ArtistDetails, Album, Track } from '@/types/music';
 
 interface ArtistDetailProps {
   artistName: string;
-  onSelectAlbum?: (albumId: string) => void;
+  onSelectAlbum?: (albumId: string, meta?: { title?: string; artist?: string; artworkUrl?: string; year?: string }) => void;
   onSelectArtist?: (artistName: string) => void;
   onNavigateBack?: () => void;
 }
@@ -344,7 +344,15 @@ export const ArtistDetail: React.FC<ArtistDetailProps> = ({
               artist.albums.map((album) => (
                 <div
                   key={album.id}
-                  onClick={() => onSelectAlbum && onSelectAlbum(album.id)}
+                  onClick={() =>
+                    onSelectAlbum &&
+                    onSelectAlbum(album.id, {
+                      title: album.title,
+                      artist: artist.name,
+                      artworkUrl: album.artworkUrl,
+                      year: album.year ? String(album.year) : undefined,
+                    })
+                  }
                   className="group p-3 rounded-lg bg-[#121214] hover:bg-[#18181C] border border-transparent hover:border-[#27272A]/50 cursor-pointer transition-all flex flex-col"
                 >
                   <div className="relative aspect-square rounded-md overflow-hidden bg-[#181818] mb-2.5 shadow-md">

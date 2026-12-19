@@ -1,9 +1,9 @@
 {
-  "name": "clox",
+  "name": "arcord",
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Clox — No Ads Just Music. High-performance, zero-ad music streaming platform",
+  "description": "ArCord — No Ads Just Music. High-performance, zero-ad music streaming platform",
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",

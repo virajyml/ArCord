@@ -7,6 +7,7 @@ import type { Album } from '@/types/music';
 
 interface AlbumDetailProps {
   albumId: string;
+  fallbackMeta?: { title?: string; artist?: string; artworkUrl?: string; year?: string };
   onNavigateBack?: () => void;
   onSelectArtist?: (artistName: string) => void;
   onSelectAlbum?: (albumId: string) => void;
@@ -14,6 +15,7 @@ interface AlbumDetailProps {
 
 export const AlbumDetail: React.FC<AlbumDetailProps> = ({
   albumId,
+  fallbackMeta,
   onNavigateBack,
   onSelectArtist,
   onSelectAlbum,
@@ -27,7 +29,7 @@ export const AlbumDetail: React.FC<AlbumDetailProps> = ({
     setLoading(true);
 
     musicEngine
-      .getAlbum(albumId)
+      .getAlbum(albumId, fallbackMeta)
       .then((data) => {
         if (!isCancelled) {
           setAlbum(data);

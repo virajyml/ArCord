@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 120" fill="none">
+  <!-- Sharp A peak -->
+  <path d="M24 78 L52 24 L80 78" stroke="#F4F4F5" stroke-width="10.5" stroke-linecap="butt" stroke-linejoin="miter" />
+  <circle cx="52" cy="64" r="8" fill="#4338CA" />
+  <!-- rCord geometric wordmark -->
+  <text
+    x="90"
+    y="78"
+    fill="#F4F4F5"
+    font-family="'Plus Jakarta Sans', Inter, Arial, sans-serif"
+    font-weight="800"
+    font-size="68"
+    letter-spacing="-2.5"
+  >rCord</text>
+  <!-- Diagonal slash cut across C -->
+  <line x1="146" y1="82" x2="174" y2="54" stroke="#09090B" stroke-width="5.5" />
+  <text
+    x="180"
+    y="106"
+    text-anchor="middle"
+    fill="#8F8F99"
+    font-family="'Plus Jakarta Sans', Inter, Arial, sans-serif"
+    font-weight="600"
+    font-size="13"
+    letter-spacing="2.8"
+  >NO ADS JUST MUSIC</text>
+</svg>
