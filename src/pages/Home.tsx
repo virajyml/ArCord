@@ -216,28 +216,35 @@ export const Home: React.FC<HomeProps> = ({ onSelectArtist, onSelectGenre, onSho
         </section>
       )}
 
-      {/* Minimal Editorial Footer: Terms, Copyright & DMCA, and @viraj.yml Instagram */}
-      <footer className="mt-10 pt-5 pb-3 border-t border-[#27272A]/70 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#8F8F99]">
-        <div className="flex items-center gap-2.5 flex-wrap">
-          <span className="font-semibold text-[#F4F4F5] tracking-tight">ArCord</span>
-          <span className="text-[#27272A]">•</span>
-          <span>No Ads Just Music</span>
+      {/* Minimal Editorial Footer: Shaded, compact, Apple-style */}
+      <footer className="mt-8 pt-4 pb-2 border-t border-white/[0.05] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-[11px] text-[#6E6E77]">
+        <div className="flex items-center gap-2">
+          <span className="font-medium text-[#8E8E98] tracking-tight">ArCord</span>
+          <span className="text-white/15">•</span>
+          <span className="text-[#5A5A64]">No Ads Just Music</span>
         </div>
 
-        <div className="flex items-center gap-2.5 flex-wrap">
+        <div className="flex items-center gap-2 flex-wrap">
           <button
             onClick={() => setLegalModal('terms')}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#101010] hover:bg-[#171717] border border-[#27272A] text-[#A1A1AA] hover:text-[#F4F4F5] transition-colors"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/[0.025] hover:bg-white/[0.06] border border-white/[0.05] text-[#787882] hover:text-[#D4D4D8] transition-colors"
           >
-            <FileText className="w-3.5 h-3.5" />
-            <span>Terms &amp; Conditions</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="w-3 h-3 opacity-75" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <path d="M14 2v6h6" />
+              <path d="M8 13h8" />
+              <path d="M8 17h5" />
+            </svg>
+            <span>Terms</span>
           </button>
 
           <button
             onClick={() => setLegalModal('copyright')}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#101010] hover:bg-[#171717] border border-[#27272A] text-[#A1A1AA] hover:text-[#F4F4F5] transition-colors"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/[0.025] hover:bg-white/[0.06] border border-white/[0.05] text-[#787882] hover:text-[#D4D4D8] transition-colors"
           >
-            <ShieldCheck className="w-3.5 h-3.5 text-[#99FFE4]" />
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="w-3 h-3 opacity-75" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            </svg>
             <span>Copyright &amp; DMCA</span>
           </button>
 
@@ -245,23 +252,14 @@ export const Home: React.FC<HomeProps> = ({ onSelectArtist, onSelectGenre, onSho
             href="https://www.instagram.com/viraj.yml/"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#101010] hover:bg-[#171717] border border-[#27272A] text-[#F4F4F5] hover:border-[#0033FF]/60 transition-colors"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/[0.025] hover:bg-white/[0.06] border border-white/[0.05] text-[#787882] hover:text-[#D4D4D8] transition-colors"
           >
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.9"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="w-3.5 h-3.5 text-[#99FFE4]"
-              aria-hidden="true"
-            >
-              <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
-              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="w-3 h-3 opacity-75" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="5" />
+              <circle cx="12" cy="12" r="4" />
+              <circle cx="17.5" cy="6.5" r="0.6" fill="currentColor" stroke="none" />
             </svg>
-            <span className="font-medium">viraj.yml</span>
+            <span>viraj.yml</span>
           </a>
         </div>
       </footer>
