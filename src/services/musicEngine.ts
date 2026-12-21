@@ -514,7 +514,7 @@ export const musicEngine = {
     const vibe = storage.get<{ name: string; timestamp: number } | null>('vibe_artist', null);
     const targetVibeArtist = vibe?.name || 'The Weeknd';
 
-    const shelfCacheKey = `discover_shelves_v2_${targetVibeArtist.toLowerCase()}`;
+    const shelfCacheKey = `discover_shelves_v3_${targetVibeArtist.toLowerCase()}`;
     const cachedShelves = getCached<Shelf[]>(shelfCacheKey);
     if (cachedShelves && cachedShelves.length > 0) {
       return cachedShelves;
@@ -533,6 +533,15 @@ export const musicEngine = {
         'Timeless The Weeknd',
         'Not Like Us Kendrick Lamar',
         'Houdini Dua Lipa',
+        'Too Sweet Hozier',
+        'APT Rose',
+        'Good Luck Babe Chappell Roan',
+        'Sailor Song Gigi Perez',
+        'Thats So True Gracie Abrams',
+        'A Bar Song Tipsy Shaboozey',
+        'Greedy Tate McRae',
+        'Cruel Summer Taylor Swift',
+        'Stick Season Noah Kahan',
       ];
       const goatQueries = [
         'Starboy The Weeknd',
@@ -544,6 +553,15 @@ export const musicEngine = {
         'Flashing Lights Kanye West',
         'Stay Justin Bieber',
         'Shape of You Ed Sheeran',
+        'Locked Out of Heaven Bruno Mars',
+        'Blank Space Taylor Swift',
+        'Levitating Dua Lipa',
+        'bad guy Billie Eilish',
+        'Kill Bill SZA',
+        'Sweater Weather The Neighbourhood',
+        'Do I Wanna Know Arctic Monkeys',
+        'Umbrella Rihanna',
+        'No Role Modelz J Cole',
       ];
       const allTimeQueries = [
         'Bohemian Rhapsody Queen',
