@@ -53,6 +53,27 @@ function getFallbackGlowColor(seed: string): string {
   return VIBRANT_PALETTE[Math.abs(hash) % VIBRANT_PALETTE.length];
 }
 
+function rgbToHex(r: number, g: number, b: number): string {
+  return (
+    '#' +
+    [r, g, b]
+      .map((v) => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0'))
+      .join('')
+  );
+}
+
+function hexToRgb(hex: string): { r: number; g: number; b: number } {
+  const clean = hex.replace('#', '');
+  if (clean.length === 6) {
+    return {
+      r: parseInt(clean.slice(0, 2), 16),
+      g: parseInt(clean.slice(2, 4), 16),
+      b: parseInt(clean.slice(4, 6), 16),
+    };
+  }
+  return { r: 0, g: 51, b: 255 };
+}
+
 export const FullscreenPlayer: React.FC<FullscreenPlayerProps> = ({
   isOpen,
   onClose,
@@ -75,7 +96,6 @@ export const FullscreenPlayer: React.FC<FullscreenPlayerProps> = ({
     setVolume,
     isMuted,
     toggleMute,
-    quality,
     queue,
   } = useAudioEngine();
   const { currentTime } = useAudioTime();
@@ -140,7 +160,7 @@ export const FullscreenPlayer: React.FC<FullscreenPlayerProps> = ({
         }
 
         if (bestScore > 0.8) {
-          setGlowColor(`rgb(${bestR}, ${bestG}, ${bestB})`);
+          setGlowColor(rgbToHex(bestR, bestG, bestB));
         } else {
           setGlowColor(fallback);
         }
@@ -232,15 +252,16 @@ export const FullscreenPlayer: React.FC<FullscreenPlayerProps> = ({
   };
 
   const activeWords = activeLine ? activeLine.text.split(/\s+/).filter(Boolean) : [];
+  const { r: bgR, g: bgG, b: bgB } = hexToRgb(glowColor);
 
   return (
     <div className="fixed inset-0 z-[60] bg-[#050507] flex flex-col justify-between overflow-hidden select-none animate-in fade-in duration-300">
-      {/* Focused Radial Ambient Spotlight behind Artwork (Deep Obsidian edges so outline pops cleanly) */}
+      {/* Dark Song-Matched Tonal Background (derived from current track artwork) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 transition-all duration-1000"
+        className="pointer-events-none absolute inset-0 transition-colors duration-700"
         style={{
-          background: `radial-gradient(circle at 50% 42%, ${glowColor}38 0%, ${glowColor}14 32%, #050507 72%)`,
+          background: `linear-gradient(155deg, rgba(${bgR}, ${bgG}, ${bgB}, 0.28) 0%, rgba(${bgR}, ${bgG}, ${bgB}, 0.11) 45%, #050507 100%)`,
         }}
       />
 
@@ -259,9 +280,6 @@ export const FullscreenPlayer: React.FC<FullscreenPlayerProps> = ({
       {/* Top Bar (Clean & Uncluttered) */}
       <div className="relative z-10 px-4 sm:px-8 pt-4 sm:pt-5 pb-2 flex items-center justify-between shrink-0">
         <div className="hidden sm:flex items-center gap-2.5">
-          <span className="px-2 py-0.5 rounded text-[11px] font-mono font-medium text-white/75 bg-white/10">
-            {quality.toUpperCase()}
-          </span>
           <span className="text-xs text-white/60 font-medium">
             ArCord Stage
           </span>
