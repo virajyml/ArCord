@@ -216,45 +216,53 @@ export const Home: React.FC<HomeProps> = ({ onSelectArtist, onSelectGenre, onSho
         </section>
       )}
 
-      {/* Minimal Editorial Footer: Shaded, compact, Apple-style */}
-      <footer className="mt-8 pt-4 pb-2 border-t border-white/[0.05] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-[11px] text-[#6E6E77]">
-        <div className="flex items-center gap-2">
-          <span className="font-medium text-[#8E8E98] tracking-tight">ArCord</span>
-          <span className="text-white/15">•</span>
-          <span className="text-[#5A5A64]">No Ads Just Music</span>
+      {/* Minimal Editorial Footer: ArCord SVG Logo + Clean Links */}
+      <footer className="mt-10 pt-5 pb-3 border-t border-white/[0.06] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-[11px] text-[#6E6E77]">
+        <div className="flex items-center gap-3">
+          <svg viewBox="0 0 265 56" className="h-4 w-auto opacity-75" fill="none" aria-label="ArCord">
+            <path
+              d="M6 44 L23 11 L40 44"
+              stroke="#D4D4D8"
+              strokeWidth="6.5"
+              strokeLinecap="butt"
+              strokeLinejoin="miter"
+            />
+            <circle cx="23" cy="36" r="4.8" fill="#4338CA" />
+            <text
+              x="46"
+              y="44"
+              fill="#D4D4D8"
+              fontFamily="'Plus Jakarta Sans', Inter, sans-serif"
+              fontWeight="800"
+              fontSize="41"
+              letterSpacing="-1.5"
+            >rCord</text>
+            <line x1="80" y1="47" x2="97" y2="30" stroke="#09090B" strokeWidth="3.5" />
+          </svg>
         </div>
 
-        <div className="flex items-center gap-2 flex-wrap">
+        <div className="flex items-center gap-5 flex-wrap text-[#71717A]">
           <button
             onClick={() => setLegalModal('terms')}
-            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/[0.025] hover:bg-white/[0.06] border border-white/[0.05] text-[#787882] hover:text-[#D4D4D8] transition-colors"
+            className="hover:text-[#E4E4E7] transition-colors cursor-pointer"
           >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="w-3 h-3 opacity-75" aria-hidden="true">
-              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-              <path d="M14 2v6h6" />
-              <path d="M8 13h8" />
-              <path d="M8 17h5" />
-            </svg>
-            <span>Terms</span>
+            Terms
           </button>
 
           <button
             onClick={() => setLegalModal('copyright')}
-            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/[0.025] hover:bg-white/[0.06] border border-white/[0.05] text-[#787882] hover:text-[#D4D4D8] transition-colors"
+            className="hover:text-[#E4E4E7] transition-colors cursor-pointer"
           >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="w-3 h-3 opacity-75" aria-hidden="true">
-              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-            </svg>
-            <span>Copyright &amp; DMCA</span>
+            Copyright &amp; DMCA
           </button>
 
           <a
             href="https://www.instagram.com/viraj.yml/"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/[0.025] hover:bg-white/[0.06] border border-white/[0.05] text-[#787882] hover:text-[#D4D4D8] transition-colors"
+            className="inline-flex items-center gap-1.5 hover:text-[#E4E4E7] transition-colors"
           >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="w-3 h-3 opacity-75" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className="w-3.5 h-3.5" aria-hidden="true">
               <rect x="3" y="3" width="18" height="18" rx="5" />
               <circle cx="12" cy="12" r="4" />
               <circle cx="17.5" cy="6.5" r="0.6" fill="currentColor" stroke="none" />
